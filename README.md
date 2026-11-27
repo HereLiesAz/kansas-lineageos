@@ -1,20 +1,40 @@
-# HereLiesAz Repository Starter
+# motog-kansas-nethunter
 
-General-purpose starter for new HereLiesAz repositories.
+LineageOS 23.2 with full Kali NetHunter (custom kernel) for the Moto G 2025
+(`kansas`, MediaTek Dimensity 6300). Personal device, personal build.
 
-This template deliberately contains **no executable GitHub Actions implementation**. Repository automation is selected from the central `HereLiesAz/workflows` catalog.
+## Status
 
-## Start here
+| Stage | State |
+|---|---|
+| Stock layout captured | Done: [docs/stock-layout.md](docs/stock-layout.md) |
+| Partition backup script | Written, not yet confirmed run: [scripts/backup-partitions.sh](scripts/backup-partitions.sh) |
+| Device tree | Skeleton only: [device/motorola/kansas](device/motorola/kansas) |
+| Kernel | Not started: [kernel/README.md](kernel/README.md) |
 
-1. Rename/update the repository metadata and this README.
-2. Choose automation in `.github/workflow-request.yml`.
-3. Reuse existing central workflows and secrets whenever possible.
-4. If a capability is missing, submit a generalized workflow to `HereLiesAz/workflows`; do not create a one-off local implementation.
-5. Keep `version.properties` as the canonical project version state unless the repository has an established compatible version contract.
+## Blockers
 
-For framework-specific projects, prefer one of the dedicated templates:
+1. Motorola kernel and vendor-module source for build `W1VK36H.9-12-12-2`: not confirmed published.
+2. Stock `boot_a`, `init_boot_a`, `vendor_boot_a` images (boot header, cmdline).
+3. `/vendor/etc/fstab.*` from the device (filesystem types of the logical partitions).
+4. `super` partition size and dynamic-partition group layout.
 
-- `HereLiesAz/android-app-template`
-- `HereLiesAz/compose-multiplatform-template`
-- `HereLiesAz/react-app-template`
-- `HereLiesAz/gradle-library-template`
+## Layout
+
+~~~
+docs/stock-layout.md           stock facts, each marked verified or TODO
+scripts/backup-partitions.sh   Termux (root) backup of identity and boot partitions
+device/motorola/kansas/        Lineage device tree skeleton
+kernel/                        NetHunter-on-GKI notes
+~~~
+
+Never commit partition dumps. `nvram`, `nvdata`, `nvcfg`, `persist`, `proinfo`
+and `protect*` hold IMEI and calibration data.
+
+## Repository automation
+
+Automation comes from the central `HereLiesAz/workflows` catalog. See
+`.github/workflow-request.yml` and `.github/WORKFLOW_POLICY.md`. Do not add
+`.github/workflows` implementations here.
+
+`version.properties` is the canonical project version state.

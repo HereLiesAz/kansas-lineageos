@@ -1,0 +1,4 @@
+# Proprietary blobs for kansas (Moto G 2025).
+# Empty on purpose: generate the list from the running device or from stock images
+# once the device tree boots. Format: see proprietary-files.txt in any LineageOS
+# device tree.
