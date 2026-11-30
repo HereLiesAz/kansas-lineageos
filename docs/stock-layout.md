@@ -173,3 +173,13 @@ the AVB 1.0 header and descriptor layout.
   - `boot_b`: kernel 24996836 B, AVB footer, fingerprint `motorola/kansas_g_hal/kansas:13/W1VK36H.9-12/1590d7`, patch 2024-05-05.
   - `init_boot_b`: Magisk-patched (ramdisk 2792972 B vs 2797568 in `_a`; no autoboot string found).
 - NFC/radio ODM manifests uploaded (`manifest_dn.xml` dual-SIM, `manifest_n.xml` single-SIM): `vendor.nxp.nxpnfc` 2.0, nfc 1.2, secure_element 1.2, radio ISap 1.2, AIDL radio slots. Not yet in `configs/vintf/`.
+
+## Boost W1VKS36H.9-12-12 reference images (lolinet, extracted by range request, 11/30/2026)
+
+Not committed (`.gitignore:13-14`). Pre-unlock firmware per the owner.
+
+- Footer fingerprint `motorola/kansas_g_hal/kansas:13/W1VKS36H.9-12-12/29757`, patch 2026-07-01. Phone is `W1VK36H.9-12-12-2/9e129`, patch 2026-09-01.
+- `vendor_boot`, `init_boot`, `dtbo`: `sha256(salt ‖ first N bytes)` does NOT match the `vbmeta_a` descriptors. Different build, so not verified stock for the phone. `boot.img` differs from `boot_a`.
+- Its `vendor_boot` is a real stock image: header v4, `dtb_size` 183159 (dtb byte-identical to TWRP's), lz4-legacy ramdisk 27593771 B.
+- Its ramdisk cpio has `modules.load`, `modules.load.recovery` and about 196 `.ko` names (regex count, approximate). TWRP's platform ramdisk entry has zero. So the stock `vendor_boot` carries early modules; a Lineage `vendor_boot` build needs them, and the TWRP image cannot supply them.
+- Usable as a module-list and layout reference. Not usable as a flash image.
