@@ -161,3 +161,15 @@ the AVB 1.0 header and descriptor layout.
 - The `init_boot` and `vendor_boot` dumps do not match their descriptors, as expected
   (Magisk and TWRP). `dtbo` was not dumped.
 - Verification is not disabled in either slot, contrary to the root walkthrough.
+
+## Collected 11/30/2026 (batch 2)
+
+- cpuinfo `Features`: `fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp`.
+- `.ko` count on the phone: 194 (`info4.txt`). `/vendor_dlkm/lib/modules` has 198 entries (earlier). The two figures are different counts, not reconciled.
+- `modules.load.vendor_dlkm`: 157 lines (recomputed with `wc -l`).
+- `dtbo_a`: 8388608 B; `sha256(salt ‖ first 250720 B)` equals the `vbmeta_a` dtbo digest. Verified stock, Motorola-signed.
+- Slot `_b`:
+  - `vendor_boot_b` is byte-identical to `vendor_boot_a` (SHA-256 `10fbe44a...a9d8`), so it is TWRP too. No stock `vendor_boot` exists in either slot.
+  - `boot_b`: kernel 24996836 B, AVB footer, fingerprint `motorola/kansas_g_hal/kansas:13/W1VK36H.9-12/1590d7`, patch 2024-05-05.
+  - `init_boot_b`: Magisk-patched (ramdisk 2792972 B vs 2797568 in `_a`; no autoboot string found).
+- NFC/radio ODM manifests uploaded (`manifest_dn.xml` dual-SIM, `manifest_n.xml` single-SIM): `vendor.nxp.nxpnfc` 2.0, nfc 1.2, secure_element 1.2, radio ISap 1.2, AIDL radio slots. Not yet in `configs/vintf/`.

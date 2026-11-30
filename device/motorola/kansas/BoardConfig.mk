@@ -7,13 +7,13 @@ DEVICE_PATH := device/motorola/kansas
 
 # Architecture: 64-bit only (ro.product.cpu.abilist = arm64-v8a, 32-bit lists empty)
 TARGET_ARCH := arm64
-TARGET_ARCH_VARIANT := armv8-a
+TARGET_ARCH_VARIANT := armv8-2a-dotprod
 TARGET_CPU_ABI := arm64-v8a
 # /proc/cpuinfo (11/30/2026): implementer 0x41, 2 cores part 0xd0b (Cortex-A76),
 # 6 cores part 0xd05 (Cortex-A55). The a76 choice mirrors the nevada MT6835 tree.
 TARGET_CPU_VARIANT := cortex-a76
-# TODO: TARGET_ARCH_VARIANT armv8-2a-dotprod (nevada) needs the cpuinfo Features
-#       line (asimddp) from kansas to confirm.
+# Features (11/30/2026): fp asimd aes pmull sha1 sha2 crc32 atomics fphp asimdhp
+# cpuid asimdrdm lrcpc dcpop asimddp. asimddp = dotprod, so armv8-2a-dotprod.
 
 # Platform (ro.board.platform = mt6835, ro.product.board = kansas)
 TARGET_BOARD_PLATFORM := mt6835
