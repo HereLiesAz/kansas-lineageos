@@ -71,6 +71,13 @@ TARGET_COPY_OUT_ODM := vendor/odm
 # Display (getprop ro.sf.lcd_density, 11/30/2026)
 TARGET_SCREEN_DENSITY := 280
 
+# VINTF (verbatim from the live phone, 11/30/2026; see docs/vintf.md).
+# Vendor is Android 13 (target-level 7, vendor-ndk 33). TODO: stock sepolicy
+# 33.0 in manifest.xml may need dropping (sycamore does) since vendor policy is
+# rebuilt; TODO: DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE not yet supplied.
+DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
+DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
+
 # Boot images (vendor_boot header parsed from the uploaded dump; kernel_addr
 # 0x40000000, ramdisk_addr 0x66f00000, tags_addr = dtb_addr 0x47c80000).
 # Partition sizes are the dump sizes: boot 64 MiB, vendor_boot 64 MiB, init_boot 8 MiB.
