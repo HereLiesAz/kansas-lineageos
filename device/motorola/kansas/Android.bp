@@ -1,0 +1,3160 @@
+// Vendor symlinks recreated from stock W1VKS36H.9-12-12 (root `ls -l`).
+// Skipped: vendor/etc/mdota, vendor/lib/modules (runtime/dlkm), dangling arm.mali.platform-service.mediatek.
+
+install_symlink {
+    name: "kansas_vlink_bin__",
+    vendor: true,
+    installed_location: "bin/[",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_acpi",
+    vendor: true,
+    installed_location: "bin/acpi",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_base64",
+    vendor: true,
+    installed_location: "bin/base64",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_basename",
+    vendor: true,
+    installed_location: "bin/basename",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_blockdev",
+    vendor: true,
+    installed_location: "bin/blockdev",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_bootloaderlog",
+    vendor: true,
+    installed_location: "bin/bootloaderlog",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_cal",
+    vendor: true,
+    installed_location: "bin/cal",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_cat",
+    vendor: true,
+    installed_location: "bin/cat",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_chattr",
+    vendor: true,
+    installed_location: "bin/chattr",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_chcon",
+    vendor: true,
+    installed_location: "bin/chcon",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_chgrp",
+    vendor: true,
+    installed_location: "bin/chgrp",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_chmod",
+    vendor: true,
+    installed_location: "bin/chmod",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_chown",
+    vendor: true,
+    installed_location: "bin/chown",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_chroot",
+    vendor: true,
+    installed_location: "bin/chroot",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_chrt",
+    vendor: true,
+    installed_location: "bin/chrt",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_cksum",
+    vendor: true,
+    installed_location: "bin/cksum",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_clear",
+    vendor: true,
+    installed_location: "bin/clear",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_cmp",
+    vendor: true,
+    installed_location: "bin/cmp",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_comm",
+    vendor: true,
+    installed_location: "bin/comm",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_cp",
+    vendor: true,
+    installed_location: "bin/cp",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_cpio",
+    vendor: true,
+    installed_location: "bin/cpio",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_cut",
+    vendor: true,
+    installed_location: "bin/cut",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_date",
+    vendor: true,
+    installed_location: "bin/date",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_dd",
+    vendor: true,
+    installed_location: "bin/dd",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_devmem",
+    vendor: true,
+    installed_location: "bin/devmem",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_df",
+    vendor: true,
+    installed_location: "bin/df",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_diff",
+    vendor: true,
+    installed_location: "bin/diff",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_dirname",
+    vendor: true,
+    installed_location: "bin/dirname",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_dmesg",
+    vendor: true,
+    installed_location: "bin/dmesg",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_dos2unix",
+    vendor: true,
+    installed_location: "bin/dos2unix",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_du",
+    vendor: true,
+    installed_location: "bin/du",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_dumpfaultd",
+    vendor: true,
+    installed_location: "bin/dumpfaultd",
+    symlink_target: "/vendor/bin/mt6835/dumpfaultd.mt6835",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_dumpfaultd_mt6835",
+    vendor: true,
+    installed_location: "bin/dumpfaultd.mt6835",
+    symlink_target: "mt6835/dumpfaultd.mt6835",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_echo",
+    vendor: true,
+    installed_location: "bin/echo",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_egrep",
+    vendor: true,
+    installed_location: "bin/egrep",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_env",
+    vendor: true,
+    installed_location: "bin/env",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_expand",
+    vendor: true,
+    installed_location: "bin/expand",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_expat",
+    vendor: true,
+    installed_location: "bin/expat",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_expr",
+    vendor: true,
+    installed_location: "bin/expr",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_fallocate",
+    vendor: true,
+    installed_location: "bin/fallocate",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_false",
+    vendor: true,
+    installed_location: "bin/false",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_fdrcontrol",
+    vendor: true,
+    installed_location: "bin/fdrcontrol",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_fgrep",
+    vendor: true,
+    installed_location: "bin/fgrep",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_file",
+    vendor: true,
+    installed_location: "bin/file",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_find",
+    vendor: true,
+    installed_location: "bin/find",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_flock",
+    vendor: true,
+    installed_location: "bin/flock",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_fmt",
+    vendor: true,
+    installed_location: "bin/fmt",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_fotacontrol",
+    vendor: true,
+    installed_location: "bin/fotacontrol",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_free",
+    vendor: true,
+    installed_location: "bin/free",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_fsync",
+    vendor: true,
+    installed_location: "bin/fsync",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_getconf",
+    vendor: true,
+    installed_location: "bin/getconf",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_getconfig",
+    vendor: true,
+    installed_location: "bin/getconfig",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_getenforce",
+    vendor: true,
+    installed_location: "bin/getenforce",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_getevent",
+    vendor: true,
+    installed_location: "bin/getevent",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_getfattr",
+    vendor: true,
+    installed_location: "bin/getfattr",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_getprop",
+    vendor: true,
+    installed_location: "bin/getprop",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_grep",
+    vendor: true,
+    installed_location: "bin/grep",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_groups",
+    vendor: true,
+    installed_location: "bin/groups",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_gunzip",
+    vendor: true,
+    installed_location: "bin/gunzip",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_gzip",
+    vendor: true,
+    installed_location: "bin/gzip",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_head",
+    vendor: true,
+    installed_location: "bin/head",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_hostname",
+    vendor: true,
+    installed_location: "bin/hostname",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_hw_android_hardware_graphics_allocator_4_0_service_mediatek",
+    vendor: true,
+    installed_location: "bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek",
+    symlink_target: "/vendor/bin/hw/mt6835/android.hardware.graphics.allocator@4.0-service-mediatek.mt6835",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_hw_android_hardware_graphics_allocator_4_0_service_mediatek_mt6835",
+    vendor: true,
+    installed_location: "bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek.mt6835",
+    symlink_target: "mt6835/android.hardware.graphics.allocator@4.0-service-mediatek.mt6835",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_hw_camerahalserver",
+    vendor: true,
+    installed_location: "bin/hw/camerahalserver",
+    symlink_target: "mt6835/camerahalserver",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_hwclock",
+    vendor: true,
+    installed_location: "bin/hwclock",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_i2cdetect",
+    vendor: true,
+    installed_location: "bin/i2cdetect",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_i2cdump",
+    vendor: true,
+    installed_location: "bin/i2cdump",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_i2cget",
+    vendor: true,
+    installed_location: "bin/i2cget",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_i2cset",
+    vendor: true,
+    installed_location: "bin/i2cset",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_iconv",
+    vendor: true,
+    installed_location: "bin/iconv",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_id",
+    vendor: true,
+    installed_location: "bin/id",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_ifconfig",
+    vendor: true,
+    installed_location: "bin/ifconfig",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_inotifyd",
+    vendor: true,
+    installed_location: "bin/inotifyd",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_insmod",
+    vendor: true,
+    installed_location: "bin/insmod",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_install",
+    vendor: true,
+    installed_location: "bin/install",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_ionice",
+    vendor: true,
+    installed_location: "bin/ionice",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_iorenice",
+    vendor: true,
+    installed_location: "bin/iorenice",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_jpegtool",
+    vendor: true,
+    installed_location: "bin/jpegtool",
+    symlink_target: "mt6835/jpegtool",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_kill",
+    vendor: true,
+    installed_location: "bin/kill",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_killall",
+    vendor: true,
+    installed_location: "bin/killall",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_ln",
+    vendor: true,
+    installed_location: "bin/ln",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_load_policy",
+    vendor: true,
+    installed_location: "bin/load_policy",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_log",
+    vendor: true,
+    installed_location: "bin/log",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_logname",
+    vendor: true,
+    installed_location: "bin/logname",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_losetup",
+    vendor: true,
+    installed_location: "bin/losetup",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_ls",
+    vendor: true,
+    installed_location: "bin/ls",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_lsattr",
+    vendor: true,
+    installed_location: "bin/lsattr",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_lsmod",
+    vendor: true,
+    installed_location: "bin/lsmod",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_lsof",
+    vendor: true,
+    installed_location: "bin/lsof",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_lspci",
+    vendor: true,
+    installed_location: "bin/lspci",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_lsusb",
+    vendor: true,
+    installed_location: "bin/lsusb",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_masterclear",
+    vendor: true,
+    installed_location: "bin/masterclear",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_md5sum",
+    vendor: true,
+    installed_location: "bin/md5sum",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_microcom",
+    vendor: true,
+    installed_location: "bin/microcom",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_mkdir",
+    vendor: true,
+    installed_location: "bin/mkdir",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_mkfifo",
+    vendor: true,
+    installed_location: "bin/mkfifo",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_mknod",
+    vendor: true,
+    installed_location: "bin/mknod",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_mkswap",
+    vendor: true,
+    installed_location: "bin/mkswap",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_mktemp",
+    vendor: true,
+    installed_location: "bin/mktemp",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_modinfo",
+    vendor: true,
+    installed_location: "bin/modinfo",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_modprobe",
+    vendor: true,
+    installed_location: "bin/modprobe",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_more",
+    vendor: true,
+    installed_location: "bin/more",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_mount",
+    vendor: true,
+    installed_location: "bin/mount",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_mountpoint",
+    vendor: true,
+    installed_location: "bin/mountpoint",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_mv",
+    vendor: true,
+    installed_location: "bin/mv",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_nc",
+    vendor: true,
+    installed_location: "bin/nc",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_netcat",
+    vendor: true,
+    installed_location: "bin/netcat",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_netstat",
+    vendor: true,
+    installed_location: "bin/netstat",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_nice",
+    vendor: true,
+    installed_location: "bin/nice",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_nl",
+    vendor: true,
+    installed_location: "bin/nl",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_nohup",
+    vendor: true,
+    installed_location: "bin/nohup",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_nproc",
+    vendor: true,
+    installed_location: "bin/nproc",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_nsenter",
+    vendor: true,
+    installed_location: "bin/nsenter",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_od",
+    vendor: true,
+    installed_location: "bin/od",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_paste",
+    vendor: true,
+    installed_location: "bin/paste",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_patch",
+    vendor: true,
+    installed_location: "bin/patch",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_pgrep",
+    vendor: true,
+    installed_location: "bin/pgrep",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_pidof",
+    vendor: true,
+    installed_location: "bin/pidof",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_pkill",
+    vendor: true,
+    installed_location: "bin/pkill",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_pmap",
+    vendor: true,
+    installed_location: "bin/pmap",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_poweroffcontrol",
+    vendor: true,
+    installed_location: "bin/poweroffcontrol",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_printenv",
+    vendor: true,
+    installed_location: "bin/printenv",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_printf",
+    vendor: true,
+    installed_location: "bin/printf",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_ps",
+    vendor: true,
+    installed_location: "bin/ps",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_ptf",
+    vendor: true,
+    installed_location: "bin/ptf",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_pwd",
+    vendor: true,
+    installed_location: "bin/pwd",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_readelf",
+    vendor: true,
+    installed_location: "bin/readelf",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_readlink",
+    vendor: true,
+    installed_location: "bin/readlink",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_realpath",
+    vendor: true,
+    installed_location: "bin/realpath",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_renice",
+    vendor: true,
+    installed_location: "bin/renice",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_restorecon",
+    vendor: true,
+    installed_location: "bin/restorecon",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_rm",
+    vendor: true,
+    installed_location: "bin/rm",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_rmdir",
+    vendor: true,
+    installed_location: "bin/rmdir",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_rmmod",
+    vendor: true,
+    installed_location: "bin/rmmod",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_rtcwake",
+    vendor: true,
+    installed_location: "bin/rtcwake",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_runcon",
+    vendor: true,
+    installed_location: "bin/runcon",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sed",
+    vendor: true,
+    installed_location: "bin/sed",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sendevent",
+    vendor: true,
+    installed_location: "bin/sendevent",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sendevent2",
+    vendor: true,
+    installed_location: "bin/sendevent2",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_seq",
+    vendor: true,
+    installed_location: "bin/seq",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_setconfig",
+    vendor: true,
+    installed_location: "bin/setconfig",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_setenforce",
+    vendor: true,
+    installed_location: "bin/setenforce",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_setfattr",
+    vendor: true,
+    installed_location: "bin/setfattr",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_setprop",
+    vendor: true,
+    installed_location: "bin/setprop",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_setsid",
+    vendor: true,
+    installed_location: "bin/setsid",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sha1sum",
+    vendor: true,
+    installed_location: "bin/sha1sum",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sha224sum",
+    vendor: true,
+    installed_location: "bin/sha224sum",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sha256sum",
+    vendor: true,
+    installed_location: "bin/sha256sum",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sha384sum",
+    vendor: true,
+    installed_location: "bin/sha384sum",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sha512sum",
+    vendor: true,
+    installed_location: "bin/sha512sum",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sleep",
+    vendor: true,
+    installed_location: "bin/sleep",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sort",
+    vendor: true,
+    installed_location: "bin/sort",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_split",
+    vendor: true,
+    installed_location: "bin/split",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_start",
+    vendor: true,
+    installed_location: "bin/start",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_stat",
+    vendor: true,
+    installed_location: "bin/stat",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_stop",
+    vendor: true,
+    installed_location: "bin/stop",
+    symlink_target: "toolbox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_strings",
+    vendor: true,
+    installed_location: "bin/strings",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_stty",
+    vendor: true,
+    installed_location: "bin/stty",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_swapoff",
+    vendor: true,
+    installed_location: "bin/swapoff",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_swapon",
+    vendor: true,
+    installed_location: "bin/swapon",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sync",
+    vendor: true,
+    installed_location: "bin/sync",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_sysctl",
+    vendor: true,
+    installed_location: "bin/sysctl",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_tac",
+    vendor: true,
+    installed_location: "bin/tac",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_tail",
+    vendor: true,
+    installed_location: "bin/tail",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_tar",
+    vendor: true,
+    installed_location: "bin/tar",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_taskset",
+    vendor: true,
+    installed_location: "bin/taskset",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_tee",
+    vendor: true,
+    installed_location: "bin/tee",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_test",
+    vendor: true,
+    installed_location: "bin/test",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_time",
+    vendor: true,
+    installed_location: "bin/time",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_timeout",
+    vendor: true,
+    installed_location: "bin/timeout",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_top",
+    vendor: true,
+    installed_location: "bin/top",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_touch",
+    vendor: true,
+    installed_location: "bin/touch",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_tr",
+    vendor: true,
+    installed_location: "bin/tr",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_true",
+    vendor: true,
+    installed_location: "bin/true",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_truncate",
+    vendor: true,
+    installed_location: "bin/truncate",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_tty",
+    vendor: true,
+    installed_location: "bin/tty",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_uclampset",
+    vendor: true,
+    installed_location: "bin/uclampset",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_ufsgetsn",
+    vendor: true,
+    installed_location: "bin/ufsgetsn",
+    symlink_target: "motobox",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_ulimit",
+    vendor: true,
+    installed_location: "bin/ulimit",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_umount",
+    vendor: true,
+    installed_location: "bin/umount",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_uname",
+    vendor: true,
+    installed_location: "bin/uname",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_uniq",
+    vendor: true,
+    installed_location: "bin/uniq",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_unix2dos",
+    vendor: true,
+    installed_location: "bin/unix2dos",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_unlink",
+    vendor: true,
+    installed_location: "bin/unlink",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_unshare",
+    vendor: true,
+    installed_location: "bin/unshare",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_uptime",
+    vendor: true,
+    installed_location: "bin/uptime",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_usleep",
+    vendor: true,
+    installed_location: "bin/usleep",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_uudecode",
+    vendor: true,
+    installed_location: "bin/uudecode",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_uuencode",
+    vendor: true,
+    installed_location: "bin/uuencode",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_uuidgen",
+    vendor: true,
+    installed_location: "bin/uuidgen",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_vmstat",
+    vendor: true,
+    installed_location: "bin/vmstat",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_watch",
+    vendor: true,
+    installed_location: "bin/watch",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_wc",
+    vendor: true,
+    installed_location: "bin/wc",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_which",
+    vendor: true,
+    installed_location: "bin/which",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_whoami",
+    vendor: true,
+    installed_location: "bin/whoami",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_xargs",
+    vendor: true,
+    installed_location: "bin/xargs",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_xxd",
+    vendor: true,
+    installed_location: "bin/xxd",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_yes",
+    vendor: true,
+    installed_location: "bin/yes",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_bin_zcat",
+    vendor: true,
+    installed_location: "bin/zcat",
+    symlink_target: "toybox_vendor",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_arm_graphics_V2_ndk_so",
+    vendor: true,
+    installed_location: "lib64/arm.graphics-V2-ndk.so",
+    symlink_target: "mt6835/arm.graphics-V2-ndk.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_arm_graphics_V3_ndk_so",
+    vendor: true,
+    installed_location: "lib64/arm.graphics-V3-ndk.so",
+    symlink_target: "mt6835/arm.graphics-V3-ndk.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_arm_mali_platform_V1_ndk_so",
+    vendor: true,
+    installed_location: "lib64/arm.mali.platform-V1-ndk.so",
+    symlink_target: "mt6835/arm.mali.platform-V1-ndk.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_egl_libGLES_mali_so",
+    vendor: true,
+    installed_location: "lib64/egl/libGLES_mali.so",
+    symlink_target: "mt6835/libGLES_mali.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_android_hardware_camera_provider_2_6_impl_mediatek_so",
+    vendor: true,
+    installed_location: "lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so",
+    symlink_target: "mt6835/android.hardware.camera.provider@2.6-impl-mediatek.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_android_hardware_graphics_allocator_4_0_impl_mediatek_so",
+    vendor: true,
+    installed_location: "lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so",
+    symlink_target: "mt6835/android.hardware.graphics.allocator@4.0-impl-mediatek.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_android_hardware_graphics_mapper_4_0_impl_mediatek_so",
+    vendor: true,
+    installed_location: "lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so",
+    symlink_target: "mt6835/android.hardware.graphics.mapper@4.0-impl-mediatek.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_audio_primary_mt6835_so",
+    vendor: true,
+    installed_location: "lib64/hw/audio.primary.mt6835.so",
+    symlink_target: "audio.primary.mediatek.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_audio_r_submix_mt6835_so",
+    vendor: true,
+    installed_location: "lib64/hw/audio.r_submix.mt6835.so",
+    symlink_target: "audio.r_submix.mediatek.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_gatekeeper_default_so",
+    vendor: true,
+    installed_location: "lib64/hw/gatekeeper.default.so",
+    symlink_target: "libSoftGatekeeper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_gatekeeper_trustonic_so",
+    vendor: true,
+    installed_location: "lib64/hw/gatekeeper.trustonic.so",
+    symlink_target: "libMcGatekeeper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_gralloc_common_so",
+    vendor: true,
+    installed_location: "lib64/hw/gralloc.common.so",
+    symlink_target: "mt6835/gralloc.common.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_sensors_mt6835_so",
+    vendor: true,
+    installed_location: "lib64/hw/sensors.mt6835.so",
+    symlink_target: "sensors.mediatek.V2.0.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_vendor_mediatek_hardware_camera_atms_1_0_impl_so",
+    vendor: true,
+    installed_location: "lib64/hw/vendor.mediatek.hardware.camera.atms@1.0-impl.so",
+    symlink_target: "mt6835/vendor.mediatek.hardware.camera.atms@1.0-impl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_vendor_mediatek_hardware_camera_bgservice_1_1_impl_so",
+    vendor: true,
+    installed_location: "lib64/hw/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so",
+    symlink_target: "mt6835/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_vendor_mediatek_hardware_camera_ccap_1_0_impl_so",
+    vendor: true,
+    installed_location: "lib64/hw/vendor.mediatek.hardware.camera.ccap@1.0-impl.so",
+    symlink_target: "mt6835/vendor.mediatek.hardware.camera.ccap@1.0-impl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_vendor_mediatek_hardware_camera_isphal_1_0_impl_so",
+    vendor: true,
+    installed_location: "lib64/hw/vendor.mediatek.hardware.camera.isphal@1.0-impl.so",
+    symlink_target: "mt6835/vendor.mediatek.hardware.camera.isphal@1.0-impl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_vendor_mediatek_hardware_camera_isphal_1_1_impl_so",
+    vendor: true,
+    installed_location: "lib64/hw/vendor.mediatek.hardware.camera.isphal@1.1-impl.so",
+    symlink_target: "mt6835/vendor.mediatek.hardware.camera.isphal@1.1-impl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_vendor_mediatek_hardware_camera_lomoeffect_1_0_impl_so",
+    vendor: true,
+    installed_location: "lib64/hw/vendor.mediatek.hardware.camera.lomoeffect@1.0-impl.so",
+    symlink_target: "mt6835/vendor.mediatek.hardware.camera.lomoeffect@1.0-impl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_vendor_mediatek_hardware_pq_aidl_impl_so",
+    vendor: true,
+    installed_location: "lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so",
+    symlink_target: "mt6835/vendor.mediatek.hardware.pq_aidl-impl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_hw_vulkan_mali_so",
+    vendor: true,
+    installed_location: "lib64/hw/vulkan.mali.so",
+    symlink_target: "mt6835/vulkan.mali.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_ae_core_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.ae.core.so",
+    symlink_target: "mt6835/lib3a.ae.core.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_ae_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.ae.so",
+    symlink_target: "mt6835/lib3a.ae.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_ae_stat_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.ae.stat.so",
+    symlink_target: "mt6835/lib3a.ae.stat.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_af_assist_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.af.assist.so",
+    symlink_target: "mt6835/lib3a.af.assist.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_af_assist_utils_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.af.assist.utils.so",
+    symlink_target: "mt6835/lib3a.af.assist.utils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_af_core_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.af.core.so",
+    symlink_target: "mt6835/lib3a.af.core.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_af_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.af.so",
+    symlink_target: "mt6835/lib3a.af.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_alsflicker_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.alsflicker.so",
+    symlink_target: "mt6835/lib3a.alsflicker.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_awb_core_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.awb.core.so",
+    symlink_target: "mt6835/lib3a.awb.core.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_ccudrv_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.ccudrv.so",
+    symlink_target: "mt6835/lib3a.ccudrv.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_ccuif_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.ccuif.so",
+    symlink_target: "mt6835/lib3a.ccuif.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_custom_ae_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.custom.ae.so",
+    symlink_target: "mt6835/lib3a.custom.ae.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_dce_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.dce.so",
+    symlink_target: "mt6835/lib3a.dce.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_flash_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.flash.so",
+    symlink_target: "mt6835/lib3a.flash.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_flicker_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.flicker.so",
+    symlink_target: "mt6835/lib3a.flicker.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_gma_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.gma.so",
+    symlink_target: "mt6835/lib3a.gma.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_lce_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.lce.so",
+    symlink_target: "mt6835/lib3a.lce.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_log_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.log.so",
+    symlink_target: "mt6835/lib3a.log.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_n3d3a_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.n3d3a.so",
+    symlink_target: "mt6835/lib3a.n3d3a.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_sensors_color_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.sensors.color.so",
+    symlink_target: "mt6835/lib3a.sensors.color.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_lib3a_sensors_flicker_so",
+    vendor: true,
+    installed_location: "lib64/lib3a.sensors.flicker.so",
+    symlink_target: "mt6835/lib3a.sensors.flicker.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_E2EHDR_Preview_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_E2EHDR_Preview.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_E2EHDR_Preview.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_E2EHDR_Video_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_E2EHDR_Video.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_E2EHDR_Video.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Face_Capture_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Face_Capture.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Face_Capture.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Flash_Capture_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Flash_Capture.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Flash_Capture.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_HDR_Capture_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_HDR_Capture.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_HDR_Capture.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_HDR_Preview_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_HDR_Preview.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_HDR_Preview.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_HDR_Reconfig_Preview_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_HDR_Reconfig_Preview.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_HDR_Reconfig_Preview.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_HDR_Reconfig_Video_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_HDR_Reconfig_Video.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_HDR_Reconfig_Video.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_HDR_Video_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_HDR_Video.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_HDR_Video.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_N3D_Capture_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_N3D_Capture.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_N3D_Capture.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_N3D_Preview_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_N3D_Preview.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_N3D_Preview.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_N3D_Video_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_N3D_Video.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_N3D_Video.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_P1_YUV_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_P1_YUV.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_P1_YUV.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Scene_Capture_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Scene_Capture.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Scene_Capture.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Scene_Capture_4cell_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Scene_Capture_4cell.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Scene_Capture_4cell.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Scene_Preview_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Scene_Preview.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Scene_Preview.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Scene_Preview_4k_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Scene_Preview_4k.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Scene_Preview_4k.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Scene_Preview_ZSD_Flash_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Scene_Preview_ZSD_Flash.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Scene_Preview_ZSD_Flash.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Video_1080_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Video_1080.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Video_1080.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libCamera_mtk000mipiraw_Video_4k_so",
+    vendor: true,
+    installed_location: "lib64/libCamera_mtk000mipiraw_Video_4k.so",
+    symlink_target: "mt6835/libCamera_mtk000mipiraw_Video_4k.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libDR_so",
+    vendor: true,
+    installed_location: "lib64/libDR.so",
+    symlink_target: "mt6835/libDR.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libSonyIMX230PdafLibrary_so",
+    vendor: true,
+    installed_location: "lib64/libSonyIMX230PdafLibrary.so",
+    symlink_target: "mt6835/libSonyIMX230PdafLibrary.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libSonyIMX230PdafLibraryWrapper_so",
+    vendor: true,
+    installed_location: "lib64/libSonyIMX230PdafLibraryWrapper.so",
+    symlink_target: "mt6835/libSonyIMX230PdafLibraryWrapper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libSonyIMX338PdafLibrary_so",
+    vendor: true,
+    installed_location: "lib64/libSonyIMX338PdafLibrary.so",
+    symlink_target: "mt6835/libSonyIMX338PdafLibrary.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libSonyIMX338PdafLibraryWrapper_so",
+    vendor: true,
+    installed_location: "lib64/libSonyIMX338PdafLibraryWrapper.so",
+    symlink_target: "mt6835/libSonyIMX338PdafLibraryWrapper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libSonyIMX386PdafLibrary_so",
+    vendor: true,
+    installed_location: "lib64/libSonyIMX386PdafLibrary.so",
+    symlink_target: "mt6835/libSonyIMX386PdafLibrary.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libSonyIMX386PdafLibraryWrapper_so",
+    vendor: true,
+    installed_location: "lib64/libSonyIMX386PdafLibraryWrapper.so",
+    symlink_target: "mt6835/libSonyIMX386PdafLibraryWrapper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libSonyIMX519PdafLibrary_so",
+    vendor: true,
+    installed_location: "lib64/libSonyIMX519PdafLibrary.so",
+    symlink_target: "mt6835/libSonyIMX519PdafLibrary.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libSonyIMX519PdafLibraryWrapper_so",
+    vendor: true,
+    installed_location: "lib64/libSonyIMX519PdafLibraryWrapper.so",
+    symlink_target: "mt6835/libSonyIMX519PdafLibraryWrapper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaaa_ltm_so",
+    vendor: true,
+    installed_location: "lib64/libaaa_ltm.so",
+    symlink_target: "mt6835/libaaa_ltm.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaaa_ltmx_so",
+    vendor: true,
+    installed_location: "lib64/libaaa_ltmx.so",
+    symlink_target: "mt6835/libaaa_ltmx.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaal_cust_func_so",
+    vendor: true,
+    installed_location: "lib64/libaal_cust_func.so",
+    symlink_target: "mt6835/libaal_cust_func.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaalservice_so",
+    vendor: true,
+    installed_location: "lib64/libaalservice.so",
+    symlink_target: "mt6835/libaalservice.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libacdk_so",
+    vendor: true,
+    installed_location: "lib64/libacdk.so",
+    symlink_target: "mt6835/libacdk.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaiawb_moon_so",
+    vendor: true,
+    installed_location: "lib64/libaiawb_moon.so",
+    symlink_target: "mt6835/libaiawb_moon.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaiawb_moon_model_so",
+    vendor: true,
+    installed_location: "lib64/libaiawb_moon_model.so",
+    symlink_target: "mt6835/libaiawb_moon_model.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaiawb_p1ggm_so",
+    vendor: true,
+    installed_location: "lib64/libaiawb_p1ggm.so",
+    symlink_target: "mt6835/libaiawb_p1ggm.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaiawb_sun_so",
+    vendor: true,
+    installed_location: "lib64/libaiawb_sun.so",
+    symlink_target: "mt6835/libaiawb_sun.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaiawb_sun_model_so",
+    vendor: true,
+    installed_location: "lib64/libaiawb_sun_model.so",
+    symlink_target: "mt6835/libaiawb_sun_model.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaibc_tuning_so",
+    vendor: true,
+    installed_location: "lib64/libaibc_tuning.so",
+    symlink_target: "mt6835/libaibc_tuning.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaibc_tuning_p2_so",
+    vendor: true,
+    installed_location: "lib64/libaibc_tuning_p2.so",
+    symlink_target: "mt6835/libaibc_tuning_p2.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaibc_tuning_p3_so",
+    vendor: true,
+    installed_location: "lib64/libaibc_tuning_p3.so",
+    symlink_target: "mt6835/libaibc_tuning_p3.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaibc_tuning_p4_so",
+    vendor: true,
+    installed_location: "lib64/libaibc_tuning_p4.so",
+    symlink_target: "mt6835/libaibc_tuning_p4.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaidepth_tuning_so",
+    vendor: true,
+    installed_location: "lib64/libaidepth_tuning.so",
+    symlink_target: "mt6835/libaidepth_tuning.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libaiselector_so",
+    vendor: true,
+    installed_location: "lib64/libaiselector.so",
+    symlink_target: "mt6835/libaiselector.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libarm_egl_properties_sysprop_so",
+    vendor: true,
+    installed_location: "lib64/libarm_egl_properties_sysprop.so",
+    symlink_target: "mt6835/libarm_egl_properties_sysprop.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libarm_gralloc_properties_sysprop_so",
+    vendor: true,
+    installed_location: "lib64/libarm_gralloc_properties_sysprop.so",
+    symlink_target: "mt6835/libarm_gralloc_properties_sysprop.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_afhal_so",
+    vendor: true,
+    installed_location: "lib64/libcam.afhal.so",
+    symlink_target: "mt6835/libcam.afhal.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_chdr_so",
+    vendor: true,
+    installed_location: "lib64/libcam.chdr.so",
+    symlink_target: "mt6835/libcam.chdr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_feature_utils_so",
+    vendor: true,
+    installed_location: "lib64/libcam.feature_utils.so",
+    symlink_target: "mt6835/libcam.feature_utils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_cctsvr_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.cctsvr.so",
+    symlink_target: "mt6835/libcam.hal3a.cctsvr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_log_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.log.so",
+    symlink_target: "mt6835/libcam.hal3a.log.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_ae_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.ae.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.ae.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_ai3a_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.ai3a.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.ai3a.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_awb_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.awb.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.awb.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_dng_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.dng.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.dng.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_fsmgr_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.fsmgr.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.fsmgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_lscMgr_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.lscMgr.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.lscMgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_lsctbl_50_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.lsctbl.50.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.lsctbl.50.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_nvram_50_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.nvram.50.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.nvram.50.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_platform_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.platform.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.platform.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_resultpool_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.resultpool.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.resultpool.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_hal3a_v3_so",
+    vendor: true,
+    installed_location: "lib64/libcam.hal3a.v3.so",
+    symlink_target: "mt6835/libcam.hal3a.v3.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_halisp_buf_so",
+    vendor: true,
+    installed_location: "lib64/libcam.halisp.buf.so",
+    symlink_target: "mt6835/libcam.halisp.buf.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_halisp_common_so",
+    vendor: true,
+    installed_location: "lib64/libcam.halisp.common.so",
+    symlink_target: "mt6835/libcam.halisp.common.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_halisp_so",
+    vendor: true,
+    installed_location: "lib64/libcam.halisp.so",
+    symlink_target: "mt6835/libcam.halisp.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_halsensor_hwintegration_so",
+    vendor: true,
+    installed_location: "lib64/libcam.halsensor.hwintegration.so",
+    symlink_target: "mt6835/libcam.halsensor.hwintegration.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_halsensor_so",
+    vendor: true,
+    installed_location: "lib64/libcam.halsensor.so",
+    symlink_target: "mt6835/libcam.halsensor.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_iopipe_so",
+    vendor: true,
+    installed_location: "lib64/libcam.iopipe.so",
+    symlink_target: "mt6835/libcam.iopipe.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_isptuning_so",
+    vendor: true,
+    installed_location: "lib64/libcam.isptuning.so",
+    symlink_target: "mt6835/libcam.isptuning.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_pdtblgen_so",
+    vendor: true,
+    installed_location: "lib64/libcam.pdtblgen.so",
+    symlink_target: "mt6835/libcam.pdtblgen.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_tuning_cache_so",
+    vendor: true,
+    installed_location: "lib64/libcam.tuning.cache.so",
+    symlink_target: "mt6835/libcam.tuning.cache.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_utils_sensorprovider_so",
+    vendor: true,
+    installed_location: "lib64/libcam.utils.sensorprovider.so",
+    symlink_target: "mt6835/libcam.utils.sensorprovider.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcam_vhdr_so",
+    vendor: true,
+    installed_location: "lib64/libcam.vhdr.so",
+    symlink_target: "mt6835/libcam.vhdr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_eis_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.eis.so",
+    symlink_target: "mt6835/libcamalgo.eis.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_fsc_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.fsc.so",
+    symlink_target: "mt6835/libcamalgo.fsc.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_gyro_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.gyro.so",
+    symlink_target: "mt6835/libcamalgo.gyro.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_ispfeature_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.ispfeature.so",
+    symlink_target: "mt6835/libcamalgo.ispfeature.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_lmv_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.lmv.so",
+    symlink_target: "mt6835/libcamalgo.lmv.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_lsc_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.lsc.so",
+    symlink_target: "mt6835/libcamalgo.lsc.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_n3d_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.n3d.so",
+    symlink_target: "mt6835/libcamalgo.n3d.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_platform2_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.platform2.so",
+    symlink_target: "mt6835/libcamalgo.platform2.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_rotate_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.rotate.so",
+    symlink_target: "mt6835/libcamalgo.rotate.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamalgo_vsf_so",
+    vendor: true,
+    installed_location: "lib64/libcamalgo.vsf.so",
+    symlink_target: "mt6835/libcamalgo.vsf.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamdrv_isp_so",
+    vendor: true,
+    installed_location: "lib64/libcamdrv_isp.so",
+    symlink_target: "mt6835/libcamdrv_isp.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamdrv_tuning_mgr_so",
+    vendor: true,
+    installed_location: "lib64/libcamdrv_tuning_mgr.so",
+    symlink_target: "mt6835/libcamdrv_tuning_mgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamdrv_twin_so",
+    vendor: true,
+    installed_location: "lib64/libcamdrv_twin.so",
+    symlink_target: "mt6835/libcamdrv_twin.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamera_custom_pd_buf_mgr_so",
+    vendor: true,
+    installed_location: "lib64/libcamera.custom.pd_buf_mgr.so",
+    symlink_target: "mt6835/libcamera.custom.pd_buf_mgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamera_customae_so",
+    vendor: true,
+    installed_location: "lib64/libcamera.customae.so",
+    symlink_target: "mt6835/libcamera.customae.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamera_customaf_so",
+    vendor: true,
+    installed_location: "lib64/libcamera.customaf.so",
+    symlink_target: "mt6835/libcamera.customaf.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamera_customawb_so",
+    vendor: true,
+    installed_location: "lib64/libcamera.customawb.so",
+    symlink_target: "mt6835/libcamera.customawb.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcamera_customflk_so",
+    vendor: true,
+    installed_location: "lib64/libcamera.customflk.so",
+    symlink_target: "mt6835/libcamera.customflk.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_camera_3a_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.camera.3a.so",
+    symlink_target: "mt6835/libcameracustom.camera.3a.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_camera_isp_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.camera.isp.so",
+    symlink_target: "mt6835/libcameracustom.camera.isp.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_camera_sensors_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.camera.sensors.so",
+    symlink_target: "mt6835/libcameracustom.camera.sensors.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_camera_exif_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.camera_exif.so",
+    symlink_target: "mt6835/libcameracustom.camera_exif.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_eis_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.eis.so",
+    symlink_target: "mt6835/libcameracustom.eis.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_flashlight_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.flashlight.so",
+    symlink_target: "mt6835/libcameracustom.flashlight.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_lens_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.lens.so",
+    symlink_target: "mt6835/libcameracustom.lens.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_plugin_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.plugin.so",
+    symlink_target: "mt6835/libcameracustom.plugin.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libcameracustom_so",
+    vendor: true,
+    installed_location: "lib64/libcameracustom.so",
+    symlink_target: "mt6835/libcameracustom.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libdip_drv_so",
+    vendor: true,
+    installed_location: "lib64/libdip_drv.so",
+    symlink_target: "mt6835/libdip_drv.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libdip_postproc_so",
+    vendor: true,
+    installed_location: "lib64/libdip_postproc.so",
+    symlink_target: "mt6835/libdip_postproc.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libdpframework_so",
+    vendor: true,
+    installed_location: "lib64/libdpframework.so",
+    symlink_target: "mt6835/libdpframework.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libeffecthal_base_so",
+    vendor: true,
+    installed_location: "lib64/libeffecthal.base.so",
+    symlink_target: "mt6835/libeffecthal.base.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeature_face_so",
+    vendor: true,
+    installed_location: "lib64/libfeature.face.so",
+    symlink_target: "mt6835/libfeature.face.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeature_stereo_provider_so",
+    vendor: true,
+    installed_location: "lib64/libfeature.stereo.provider.so",
+    symlink_target: "mt6835/libfeature.stereo.provider.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeature_vsdof_hal_so",
+    vendor: true,
+    installed_location: "lib64/libfeature.vsdof.hal.so",
+    symlink_target: "mt6835/libfeature.vsdof.hal.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeature_3dnr_so",
+    vendor: true,
+    installed_location: "lib64/libfeature_3dnr.so",
+    symlink_target: "mt6835/libfeature_3dnr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeature_eis_so",
+    vendor: true,
+    installed_location: "lib64/libfeature_eis.so",
+    symlink_target: "mt6835/libfeature_eis.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeature_fsc_so",
+    vendor: true,
+    installed_location: "lib64/libfeature_fsc.so",
+    symlink_target: "mt6835/libfeature_fsc.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeature_lmv_so",
+    vendor: true,
+    installed_location: "lib64/libfeature_lmv.so",
+    symlink_target: "mt6835/libfeature_lmv.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeature_rss_so",
+    vendor: true,
+    installed_location: "lib64/libfeature_rss.so",
+    symlink_target: "mt6835/libfeature_rss.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libfeatureiodrv_mem_so",
+    vendor: true,
+    installed_location: "lib64/libfeatureiodrv_mem.so",
+    symlink_target: "mt6835/libfeatureiodrv_mem.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libgpudataproducer_so",
+    vendor: true,
+    installed_location: "lib64/libgpudataproducer.so",
+    symlink_target: "mt6835/libgpudataproducer.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libimageio_so",
+    vendor: true,
+    installed_location: "lib64/libimageio.so",
+    symlink_target: "mt6835/libimageio.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libimageio_plat_drv_so",
+    vendor: true,
+    installed_location: "lib64/libimageio_plat_drv.so",
+    symlink_target: "mt6835/libimageio_plat_drv.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libimageio_plat_pipe_so",
+    vendor: true,
+    installed_location: "lib64/libimageio_plat_pipe.so",
+    symlink_target: "mt6835/libimageio_plat_pipe.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_liblibarm_mali_config_sysprops_so",
+    vendor: true,
+    installed_location: "lib64/liblibarm_mali_config_sysprops.so",
+    symlink_target: "mt6835/liblibarm_mali_config_sysprops.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_liblpcnr_so",
+    vendor: true,
+    installed_location: "lib64/liblpcnr.so",
+    symlink_target: "mt6835/liblpcnr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmmagent_so",
+    vendor: true,
+    installed_location: "lib64/libmmagent.so",
+    symlink_target: "mt6835/libmmagent.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmmlpqImpl_so",
+    vendor: true,
+    installed_location: "lib64/libmmlpqImpl.so",
+    symlink_target: "mt6835/libmmlpqImpl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmnl_so",
+    vendor: true,
+    installed_location: "lib64/libmnl.so",
+    symlink_target: "mt6835/libmnl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmsnr_so",
+    vendor: true,
+    installed_location: "lib64/libmsnr.so",
+    symlink_target: "mt6835/libmsnr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtk_drvb_so",
+    vendor: true,
+    installed_location: "lib64/libmtk_drvb.so",
+    symlink_target: "mt6835/libmtk_drvb.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_atmseventmgr_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam.atmseventmgr.so",
+    symlink_target: "mt6835/libmtkcam.atmseventmgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_debugwrapper_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam.debugwrapper.so",
+    symlink_target: "mt6835/libmtkcam.debugwrapper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_eventcallback_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam.eventcallback.so",
+    symlink_target: "mt6835/libmtkcam.eventcallback.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_featurepipe_capture_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam.featurepipe.capture.so",
+    symlink_target: "mt6835/libmtkcam.featurepipe.capture.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_featurepipe_depthmap_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam.featurepipe.depthmap.so",
+    symlink_target: "mt6835/libmtkcam.featurepipe.depthmap.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_featurepipe_streaming_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam.featurepipe.streaming.so",
+    symlink_target: "mt6835/libmtkcam.featurepipe.streaming.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_featurepipe_vsdof_util_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam.featurepipe.vsdof_util.so",
+    symlink_target: "mt6835/libmtkcam.featurepipe.vsdof_util.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_logicalmodule_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam.logicalmodule.so",
+    symlink_target: "mt6835/libmtkcam.logicalmodule.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_3rdparty_core_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_3rdparty.core.so",
+    symlink_target: "mt6835/libmtkcam_3rdparty.core.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_3rdparty_customer_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_3rdparty.customer.so",
+    symlink_target: "mt6835/libmtkcam_3rdparty.customer.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_3rdparty_mtk_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_3rdparty.mtk.so",
+    symlink_target: "mt6835/libmtkcam_3rdparty.mtk.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_3rdparty_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_3rdparty.so",
+    symlink_target: "mt6835/libmtkcam_3rdparty.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_calibration_convertor_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_calibration_convertor.so",
+    symlink_target: "mt6835/libmtkcam_calibration_convertor.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_calibration_provider_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_calibration_provider.so",
+    symlink_target: "mt6835/libmtkcam_calibration_provider.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_debugutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_debugutils.so",
+    symlink_target: "mt6835/libmtkcam_debugutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_device3_app_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_device3_app.so",
+    symlink_target: "mt6835/libmtkcam_device3_app.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_device3_hal_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_device3_hal.so",
+    symlink_target: "mt6835/libmtkcam_device3_hal.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_device3_hidl_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_device3_hidl.so",
+    symlink_target: "mt6835/libmtkcam_device3_hidl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_device3_hidlutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_device3_hidlutils.so",
+    symlink_target: "mt6835/libmtkcam_device3_hidlutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_device3_utils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_device3_utils.so",
+    symlink_target: "mt6835/libmtkcam_device3_utils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_devicesessionpolicy_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_devicesessionpolicy.so",
+    symlink_target: "mt6835/libmtkcam_devicesessionpolicy.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_diputils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_diputils.so",
+    symlink_target: "mt6835/libmtkcam_diputils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_exif_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_exif.so",
+    symlink_target: "mt6835/libmtkcam_exif.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_fdvt_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_fdvt.so",
+    symlink_target: "mt6835/libmtkcam_fdvt.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_featurepolicy_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_featurepolicy.so",
+    symlink_target: "mt6835/libmtkcam_featurepolicy.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_featureutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_featureutils.so",
+    symlink_target: "mt6835/libmtkcam_featureutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_fwkutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_fwkutils.so",
+    symlink_target: "mt6835/libmtkcam_fwkutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_grallocutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_grallocutils.so",
+    symlink_target: "mt6835/libmtkcam_grallocutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_hwnode_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_hwnode.so",
+    symlink_target: "mt6835/libmtkcam_hwnode.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_hwutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_hwutils.so",
+    symlink_target: "mt6835/libmtkcam_hwutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_imem_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_imem.so",
+    symlink_target: "mt6835/libmtkcam_imem.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_imgbuf_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_imgbuf.so",
+    symlink_target: "mt6835/libmtkcam_imgbuf.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_mapping_mgr_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_mapping_mgr.so",
+    symlink_target: "mt6835/libmtkcam_mapping_mgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_metadata_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_metadata.so",
+    symlink_target: "mt6835/libmtkcam_metadata.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_metastore_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_metastore.so",
+    symlink_target: "mt6835/libmtkcam_metastore.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_mfb_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_mfb.so",
+    symlink_target: "mt6835/libmtkcam_mfb.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_modulefactory_aaa_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_modulefactory_aaa.so",
+    symlink_target: "mt6835/libmtkcam_modulefactory_aaa.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_modulefactory_custom_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_modulefactory_custom.so",
+    symlink_target: "mt6835/libmtkcam_modulefactory_custom.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_modulefactory_drv_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_modulefactory_drv.so",
+    symlink_target: "mt6835/libmtkcam_modulefactory_drv.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_modulefactory_utils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_modulefactory_utils.so",
+    symlink_target: "mt6835/libmtkcam_modulefactory_utils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_modulehelper_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_modulehelper.so",
+    symlink_target: "mt6835/libmtkcam_modulehelper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_owe_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_owe.so",
+    symlink_target: "mt6835/libmtkcam_owe.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipeline_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipeline.so",
+    symlink_target: "mt6835/libmtkcam_pipeline.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipeline_fbm_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipeline_fbm.so",
+    symlink_target: "mt6835/libmtkcam_pipeline_fbm.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinemodel_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinemodel.so",
+    symlink_target: "mt6835/libmtkcam_pipelinemodel.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinemodel_adapter_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinemodel_adapter.so",
+    symlink_target: "mt6835/libmtkcam_pipelinemodel_adapter.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinemodel_capture_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinemodel_capture.so",
+    symlink_target: "mt6835/libmtkcam_pipelinemodel_capture.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinemodel_isp_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinemodel_isp.so",
+    symlink_target: "mt6835/libmtkcam_pipelinemodel_isp.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinemodel_session_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinemodel_session.so",
+    symlink_target: "mt6835/libmtkcam_pipelinemodel_session.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinemodel_utils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinemodel_utils.so",
+    symlink_target: "mt6835/libmtkcam_pipelinemodel_utils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinemodel_zsl_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinemodel_zsl.so",
+    symlink_target: "mt6835/libmtkcam_pipelinemodel_zsl.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinepolicy_security_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinepolicy-security.so",
+    symlink_target: "mt6835/libmtkcam_pipelinepolicy-security.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinepolicy_smvr_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinepolicy-smvr.so",
+    symlink_target: "mt6835/libmtkcam_pipelinepolicy-smvr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinepolicy_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinepolicy.so",
+    symlink_target: "mt6835/libmtkcam_pipelinepolicy.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_pipelinepolicy_factory_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_pipelinepolicy_factory.so",
+    symlink_target: "mt6835/libmtkcam_pipelinepolicy_factory.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_prerelease_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_prerelease.so",
+    symlink_target: "mt6835/libmtkcam_prerelease.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_rsc_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_rsc.so",
+    symlink_target: "mt6835/libmtkcam_rsc.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_scenariorecorder_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_scenariorecorder.so",
+    symlink_target: "mt6835/libmtkcam_scenariorecorder.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_stdutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_stdutils.so",
+    symlink_target: "mt6835/libmtkcam_stdutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_streamutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_streamutils.so",
+    symlink_target: "mt6835/libmtkcam_streamutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_synchelper_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_synchelper.so",
+    symlink_target: "mt6835/libmtkcam_synchelper.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_sysutils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_sysutils.so",
+    symlink_target: "mt6835/libmtkcam_sysutils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_tuning_utils_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_tuning_utils.so",
+    symlink_target: "mt6835/libmtkcam_tuning_utils.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libmtkcam_ulog_so",
+    vendor: true,
+    installed_location: "lib64/libmtkcam_ulog.so",
+    symlink_target: "mt6835/libmtkcam_ulog.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libneuralnetworks_sl_driver_mtk_prebuilt_so",
+    vendor: true,
+    installed_location: "lib64/libneuralnetworks_sl_driver_mtk_prebuilt.so",
+    symlink_target: "mt6835/libneuralnetworks_sl_driver_mtk_prebuilt.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libneuron_adapter_mgvi_so",
+    vendor: true,
+    installed_location: "lib64/libneuron_adapter_mgvi.so",
+    symlink_target: "mt6835/libneuron_adapter_mgvi.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libneuron_runtime_6_so",
+    vendor: true,
+    installed_location: "lib64/libneuron_runtime.6.so",
+    symlink_target: "mt6835/libneuron_runtime.6.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libnir_neon_driver_so",
+    vendor: true,
+    installed_location: "lib64/libnir_neon_driver.so",
+    symlink_target: "mt6835/libnir_neon_driver.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libpq_cust_base_so",
+    vendor: true,
+    installed_location: "lib64/libpq_cust_base.so",
+    symlink_target: "mt6835/libpq_cust_base.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libpq_prot_so",
+    vendor: true,
+    installed_location: "lib64/libpq_prot.so",
+    symlink_target: "mt6835/libpq_prot.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libpqparamparser_so",
+    vendor: true,
+    installed_location: "lib64/libpqparamparser.so",
+    symlink_target: "mt6835/libpqparamparser.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libstereoinfoaccessor_vsdof_so",
+    vendor: true,
+    installed_location: "lib64/libstereoinfoaccessor_vsdof.so",
+    symlink_target: "mt6835/libstereoinfoaccessor_vsdof.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_libvainr_model_so",
+    vendor: true,
+    installed_location: "lib64/libvainr_model.so",
+    symlink_target: "mt6835/libvainr_model.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mot_kansas_s5k3p9_mipi_raw_IdxMgr_so",
+    vendor: true,
+    installed_location: "lib64/mot_kansas_s5k3p9_mipi_raw_IdxMgr.so",
+    symlink_target: "mt6835/mot_kansas_s5k3p9_mipi_raw_IdxMgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mot_kansas_s5k3p9_mipi_raw_tuning_so",
+    vendor: true,
+    installed_location: "lib64/mot_kansas_s5k3p9_mipi_raw_tuning.so",
+    symlink_target: "mt6835/mot_kansas_s5k3p9_mipi_raw_tuning.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mot_kansas_s5kjns_2nd_mipi_raw_IdxMgr_so",
+    vendor: true,
+    installed_location: "lib64/mot_kansas_s5kjns_2nd_mipi_raw_IdxMgr.so",
+    symlink_target: "mt6835/mot_kansas_s5kjns_2nd_mipi_raw_IdxMgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mot_kansas_s5kjns_2nd_mipi_raw_tuning_so",
+    vendor: true,
+    installed_location: "lib64/mot_kansas_s5kjns_2nd_mipi_raw_tuning.so",
+    symlink_target: "mt6835/mot_kansas_s5kjns_2nd_mipi_raw_tuning.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mot_kansas_s5kjns_mipi_raw_IdxMgr_so",
+    vendor: true,
+    installed_location: "lib64/mot_kansas_s5kjns_mipi_raw_IdxMgr.so",
+    symlink_target: "mt6835/mot_kansas_s5kjns_mipi_raw_IdxMgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mot_kansas_s5kjns_mipi_raw_tuning_so",
+    vendor: true,
+    installed_location: "lib64/mot_kansas_s5kjns_mipi_raw_tuning.so",
+    symlink_target: "mt6835/mot_kansas_s5kjns_mipi_raw_tuning.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mot_kansas_sc202acs_mipi_raw_IdxMgr_so",
+    vendor: true,
+    installed_location: "lib64/mot_kansas_sc202acs_mipi_raw_IdxMgr.so",
+    symlink_target: "mt6835/mot_kansas_sc202acs_mipi_raw_IdxMgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mot_kansas_sc202acs_mipi_raw_tuning_so",
+    vendor: true,
+    installed_location: "lib64/mot_kansas_sc202acs_mipi_raw_tuning.so",
+    symlink_target: "mt6835/mot_kansas_sc202acs_mipi_raw_tuning.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mtk000_mipi_raw_IdxMgr_so",
+    vendor: true,
+    installed_location: "lib64/mtk000_mipi_raw_IdxMgr.so",
+    symlink_target: "mt6835/mtk000_mipi_raw_IdxMgr.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mtk000_mipi_raw_tuning_so",
+    vendor: true,
+    installed_location: "lib64/mtk000_mipi_raw_tuning.so",
+    symlink_target: "mt6835/mtk000_mipi_raw_tuning.so",
+}
+
+install_symlink {
+    name: "kansas_vlink_lib64_mtkcam_libmtkcam_streaminfo_plugin_p1stt_so",
+    vendor: true,
+    installed_location: "lib64/mtkcam/libmtkcam_streaminfo_plugin-p1stt.so",
+    symlink_target: "mt6835/libmtkcam_streaminfo_plugin-p1stt.so",
+}
+
