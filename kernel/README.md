@@ -12,9 +12,11 @@ and MediaTek drivers load as vendor modules from `vendor_boot` and `vendor_dlkm`
    No kernel work yet.
 2. NetHunter kernel: USB gadget HID is already built into the stock kernel
    (`USB_F_HID`, `USB_CONFIGFS_F_HID`). RNDIS ships as the vendor module
-   `mtk_usb_f_rndis.ko`. `CONFIG_CFG80211` is not set and no `cfg80211` or
-   `mac80211` module exists, so USB-adapter Wi-Fi injection needs a kernel rebuild
-   (config change), not just extra modules.
+   `mtk_usb_f_rndis.ko`. the GKI core has `CONFIG_CFG80211` unset, but `cfg80211` and
+   `mac80211` are loaded as vendor modules (verified with `lsmod`). USB Wi-Fi
+   adapter drivers can be built out-of-tree as modules against them. Unverified:
+   that the stock `mac80211` allows monitor mode and injection, and that
+   `MODVERSIONS` CRCs and `TRIM_UNUSED_KSYMS` permit it.
 
 ## Open risk (unverified)
 

@@ -18,8 +18,10 @@ LineageOS 23.2 with full Kali NetHunter (custom kernel) for the Moto G 2025
 1. Motorola kernel and vendor-module source for build `W1VK36H.9-12-12-2`: not confirmed published.
 2. A clean stock `vendor_boot` for `W1VK36H.9-12-12-2`. The dumped `vendor_boot_a` is TWRP.
    `boot_a` and `init_boot_a` are not verified stock either (the device is rooted).
-3. Motorola kernel source is now required for NetHunter Wi-Fi injection:
-   `CFG80211` and `MAC80211` are absent from the stock kernel and modules.
+3. Kernel source found: `MotorolaMobilityLLC/kernel-mtk`, branch
+   `android-16-release-w1vks36h.9-12-9-8-5` (5.15.189). Not the same build as
+   `W1VK36H.9-12-12-2`; closeness is unverified. `cfg80211` and `mac80211` are
+   loaded vendor modules on the device (verified).
 4. A Lineage-built `vendor_boot` would overwrite TWRP. Do not flash it.
 
 ## Layout

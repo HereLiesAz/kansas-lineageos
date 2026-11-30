@@ -49,9 +49,11 @@ not verified.
 - `BPF_SYSCALL=y`, `KPROBES=y`, `SECURITY_SELINUX=y`.
 - `MODULES=y`, `MODVERSIONS=y`, `TRIM_UNUSED_KSYMS=y`, `MODULE_SIG=y`,
   `MODULE_SIG_PROTECT=y`, `MODULE_SIG_FORCE` not set.
-- `# CONFIG_CFG80211 is not set`. No `cfg80211` or `mac80211` module exists in
-  `vendor_dlkm` or `system_dlkm`. This is unexplained given the working onboard
-  Wi-Fi. USB Wi-Fi injection adapters need a kernel rebuild.
+- `# CONFIG_CFG80211 is not set` in `/proc/config.gz`, which describes the GKI core
+  image only. `lsmod` (11/29/2026) shows `cfg80211` (1462272 bytes, used by
+  `wlan_drv_gen4m_6835` and `mac80211`) and `mac80211` (1376256 bytes) loaded as
+  vendor modules. Motorola's `mgk_64_k515_defconfig:507,509` sets both to `=m`
+  (kernel-mtk branch `android-16-release-w1vks36h.9-12-9-8-5`).
 
 ## Dynamic partitions (`lpdump`, 11/29/2026)
 
