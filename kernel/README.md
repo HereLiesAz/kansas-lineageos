@@ -1,6 +1,6 @@
 # Kernel: reuse the stock kansas kernel
 
-Scope is LineageOS only. NetHunter is out of scope.
+Scope is LineageOS only.
 
 The stock kernel is `5.15.189-android13-8-00018-g9c82b71884fd-ab14885418`.
 `boot_a` carries it: header v4, `ramdisk_size` 0, a gzip kernel of 21548278 bytes

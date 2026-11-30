@@ -1,7 +1,7 @@
-# motog-kansas-nethunter
+# kansas-lineageos
 
 LineageOS 23.2 for the Moto G 2025 (`kansas`, MediaTek Dimensity 6300). Personal
-device, personal build. NetHunter is out of scope; the repository name predates that.
+device, personal build. NetHunter is out of scope.
 
 ## Status
 
