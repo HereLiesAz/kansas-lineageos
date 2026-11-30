@@ -183,3 +183,9 @@ Not committed (`.gitignore:13-14`). Pre-unlock firmware per the owner.
 - Its `vendor_boot` is a real stock image: header v4, `dtb_size` 183159 (dtb byte-identical to TWRP's), lz4-legacy ramdisk 27593771 B.
 - Its ramdisk cpio has `modules.load`, `modules.load.recovery` and about 196 `.ko` names (regex count, approximate). TWRP's platform ramdisk entry has zero. So the stock `vendor_boot` carries early modules; a Lineage `vendor_boot` build needs them, and the TWRP image cannot supply them.
 - Usable as a module-list and layout reference. Not usable as a flash image.
+
+## Boot state and slot `_b` (11/30/2026)
+
+- Slot `_a` boot props: `ro.boot.flash.locked=1`, `ro.boot.vbmeta.device_state=locked`, `ro.boot.verifiedbootstate=green`, `ro.boot.veritymode=enforcing`, `ro.boot.vbmeta.digest=31791702...c410`, `avb_version` 1.3 (vbmeta 1.2).
+- Slot `_b` was tried via the owner's boot slot switch and did NOT boot; the owner returned to `_a`. Cause unknown (rollback 9 vs 22, mixed `_b` contents, or TWRP/Magisk images are all candidates).
+- `bootctl` is absent on the phone (`not found`), so slot flags cannot be read from Android.
