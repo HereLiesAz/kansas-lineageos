@@ -19,6 +19,8 @@ and tag `MMI-W1VKS36H.9-12-9-8-5` (`git ls-remote`, 11/30/2026). Nothing names
 
 ## Verified: `boot_a` is self-consistent stock
 
+`vbmeta_a` is Motorola-signed and holds the same `boot` digest, and `boot_a` recomputes
+to it (11/30/2026). So `boot_a` is the signed stock image, not only self-consistent.
 The AVB hash descriptor in the `boot_a` footer records
 `5dbfba0b62653b7dabc59cf7f3c0628e3cb6ed10fc0943c66697077a450daf17`. Recomputed as
 `sha256(salt || first 21569536 bytes)`, it matches. The kernel string matches

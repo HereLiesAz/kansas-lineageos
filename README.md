@@ -23,8 +23,9 @@ device, personal build. NetHunter is out of scope.
    `init_boot_a` is Magisk 31.1 plus a custom charger-autoboot script
    ([docs/protected-partitions.md](docs/protected-partitions.md)).
 3. A Lineage-built `vendor_boot` would overwrite TWRP. Do not flash it.
-4. Slot switch: an A/B install flips to the other slot, whose `md1img_b`, `vbmeta_b`
-   and `init_boot_b` may not carry the owner's patches. See
+4. Slot switch: an A/B install flips to the other slot. Slot `_b` is an older build
+   (patch levels 2024-05-05 and 2025-08-01, rollback index 9 against 22) and its
+   `md1img_b` and `init_boot_b` may not carry the owner's patches. See
    [docs/protected-partitions.md](docs/protected-partitions.md).
 
 ## Layout

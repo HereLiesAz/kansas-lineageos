@@ -136,5 +136,28 @@ Do not touch the MediaTek firmware partitions (`lk`, `preloader`, `tee`, `gz`,
   holds no `.ko` files) and a clean stock `init_boot` (the dump is Magisk 31.1) for
   `W1VK36H.9-12-12-2`. `boot_a` is verified self-consistent stock
   ([kernel/README.md](../kernel/README.md)).
-- `vbmeta_a`, `vbmeta_b`, `vbmeta_system_a`, `vbmeta_system_b` were dumped to the
-  phone's Download folder (8388608 bytes each) and have not been analysed yet.
+- Cross-check `kansas-info3.txt`: it holds only the two `lsmod` rows and an unlabelled
+  `353`. The `Features:` line from `/proc/cpuinfo` is still missing.
+
+## vbmeta (dumped and parsed 11/30/2026)
+
+Four dumps, 8388608 bytes each, zero beyond the first 8 KiB. Parsed by hand against
+the AVB 1.0 header and descriptor layout.
+
+| Image | Rollback index | Flags | Algorithm | Build |
+|---|---|---|---|---|
+| `vbmeta_a` | 22 | 0x0 | SHA256_RSA2048 | hal `W1VK36H.9-12-12-2/9e129`, sys `W1VK36M.9-12-12-2/4c9769`, patch 2026-09-01 |
+| `vbmeta_system_a` | 22 | 0x0 | SHA256_RSA2048 | sys `W1VK36M.9-12-12-2/4c9769`, patch 2026-09-01 |
+| `vbmeta_b` | 9 | 0x0 | SHA256_RSA2048 | hal `W1VK36H.9-12/1590d7` (boot patch 2024-05-05), sys `W1VK36M.9-12/aed7c`, vendor and product patch 2025-08-01 |
+| `vbmeta_system_b` | 9 | 0x0 | SHA256_RSA2048 | sys `W1VK36M.9-12/aed7c`, patch 2025-08-01 |
+
+- All four share one public key (520 bytes, SHA-1 `fd29248b78aa9d6427e8f569eda90be62b9fa0ee`).
+- `vbmeta_a` and `vbmeta_b` each have hash descriptors for `boot`, `dtbo`, `init_boot`
+  and `vendor_boot`, four hashtree descriptors, and a chain to `vbmeta_system` at
+  rollback index location 2. `vbmeta_system_*` carries two hashtree descriptors.
+- `boot_a` recomputes to the `vbmeta_a` `boot` digest
+  `5dbfba0b62653b7dabc59cf7f3c0628e3cb6ed10fc0943c66697077a450daf17` (verified), so
+  `boot_a` is the Motorola-signed image.
+- The `init_boot` and `vendor_boot` dumps do not match their descriptors, as expected
+  (Magisk and TWRP). `dtbo` was not dumped.
+- Verification is not disabled in either slot, contrary to the root walkthrough.

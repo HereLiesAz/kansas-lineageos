@@ -22,9 +22,10 @@ TARGET_BOOTLOADER_BOARD_NAME := kansas
 # A/B (ro.boot.slot_suffix = _a). lpdump header flags: virtual_ab_device.
 # Virtual A/B itself is inherited in device.mk.
 AB_OTA_UPDATER := true
-# vbmeta and vbmeta_system are deliberately absent: the owner's devices run them with
-# verification disabled in both slots, and an OTA would re-enable it
-# (docs/protected-partitions.md). lk, md1img and the identity partitions are
+# vbmeta and vbmeta_system are deliberately absent. The dumps (11/30/2026) show stock,
+# Motorola-signed images with flags 0x0 (verification NOT disabled) and rollback
+# indexes 22 in slot _a and 9 in slot _b. A Lineage vbmeta would break that chain and
+# could carry a lower rollback index (docs/protected-partitions.md). lk, md1img and the identity partitions are
 # never listed either. init_boot is absent too: the owner's image carries Magisk 31.1
 # and a custom charger-autoboot script that an OTA would erase.
 # TODO: confirm Lineage boots on the stock init_boot ramdisk (not tested).
@@ -104,7 +105,14 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 # TODO: prebuilt kernel, dtb and vendor module list for first boot.
 
 # Verified boot
-# TODO: vbmeta, vbmeta_system chain and rollback indexes from stock images.
+# Stock chain (vbmeta_a/_b, vbmeta_system_a/_b dumped 11/30/2026): SHA256_RSA2048,
+# 520-byte public key (SHA-1 fd29248b78aa9d6427e8f569eda90be62b9fa0ee) in all four.
+# vbmeta_a holds hash descriptors for boot, dtbo, init_boot, vendor_boot and four
+# hashtree descriptors, and chains vbmeta_system at rollback index location 2.
+# Rollback index: vbmeta_a 22, vbmeta_system_a 22; slot _b holds 9 and 9.
+# TODO: decide whether the build emits a vbmeta at all. If it ever does, its rollback
+#       index must be at least 22 (BOARD_AVB_ROLLBACK_INDEX and
+#       BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX, location 2). Nevada's 20 would be lower.
 
 # Security patch
 # ro.vendor.build.security_patch = 2026-09-01 (getprop, 11/30/2026); the boot_a AVB

@@ -10,7 +10,7 @@ owner uploaded (neither is stored here), and the dumps analysed in this reposito
 |---|---|---|---|
 | `md1img_a` | Modem image patched and re-signed (CERT2) | `unlock_xt2513.sh:100`; the script only touches slot `_a` (lines 15-19, 34, 100) | Stated by owner. Stock backup lives at `/sdcard/modem_work/backup/md1img_a_STOCK.img` on the phone, not in this repository. |
 | `lk` | Patched bootloader used to unlock | Owner's statement | Patch source not seen. Unverified. |
-| `vbmeta`, `vbmeta_system` | Verification disabled, both slots | Root walkthrough section 0 and 5 | Stated by owner. Not read from the device. |
+| `vbmeta`, `vbmeta_system` | None: stock, Motorola-signed, flags 0x0 in both slots | Dumps analysed 11/30/2026 | The root walkthrough says verification is disabled in both slots. The dumps contradict it: all four have flags 0x0. Root works because the bootloader is unlocked, not because vbmeta is disabled (live `init_boot` no longer matches the descriptor in `vbmeta_a`). Keep them out of the package to preserve the signed chain and rollback indexes (`vbmeta_a` 22, `vbmeta_b` 9; see `docs/stock-layout.md`). |
 | `init_boot_a`, `init_boot_b` | Rooted; custom charger autoboot | Dump analysed 11/29/2026 | `init_boot_a` dump (11/27): Magisk 31.1 (version string read from `overlay.d/sbin/magisk.xz`), `KEEPVERITY=true`, `KEEPFORCEENCRYPT=true`, `PREINITDEVICE=sdc18`. Also `overlay.d/init.autoboot.rc` and `sbin/autoboot.sh`: on charger boot, above 5% battery it sets `ro.bootmode=normal` and reboots, else polls every 60 s. Not part of Magisk. `init_boot_b` unverified. The root walkthrough says Magisk v27 and v30.7 bootloop its reference unit and names KernelSU Next; it never tried 31.1. Whether the flashed image is still this one is unverified. |
 
 ### Stock `init_boot` handles
@@ -24,7 +24,17 @@ dump's AVB footer, which is stale stock metadata.
   `sha256(salt ‖ first 3289088 bytes) == digest`. Not yet run on a real stock image.
 - Footer fingerprint `motorola/kansas_g_hal/kansas:13/W1VK36H.9-12-12-2/9e129`, patch 2026-09-01.
 - Ramdisk `build.prop` says `kansas_g_sys:16/W1VK36M.9-12-12-2/4c9769`. The `M` versus
-  `H` difference is unexplained.
+  `H` difference is explained by the signed `vbmeta_a` properties: system, system_ext
+  and product are the `kansas_g_sys` build with letter `M` (incremental `4c9769`);
+  boot, init_boot, vendor, vendor_boot, vendor_dlkm and system_dlkm are the
+  `kansas_g_hal` build with letter `H` (incremental `9e129`). The running fingerprint
+  joins the two.
+- `vbmeta_a` (Motorola-signed) carries the same `init_boot` descriptor digest as the
+  image footer, and a `vendor_boot` descriptor: size 27787264, salt
+  `03eb26fe536a79f6ed591b3298091b3844dfa7cae6fe42621a4a89204c86c054`, digest
+  `b35607d185ff939ecb692d81e4d9f91abe6a98ceb4e69a39dbd895bc25fd1f2a`. A stock
+  `vendor_boot` must satisfy `sha256(salt ‖ first 27787264 bytes) == digest`; the
+  dumped TWRP image does not.
 
 ## Never flash from this repository
 
@@ -45,8 +55,12 @@ dump's AVB footer, which is stale stock metadata.
 ## Slot switch
 
 An A/B or virtual A/B install writes the inactive slot and boots it. That slot's
-`md1img_b`, `vbmeta_b` and `init_boot_b` may not carry the patches above. Whether
-this happens on the owner's TWRP and Lineage install path is unverified.
+`md1img_b` and `init_boot_b` may not carry the patches above. Slot `_b` is also an
+older build: `vbmeta_b` records boot patch level 2024-05-05, vendor and product
+2025-08-01 and fingerprints `W1VK36H.9-12/1590d7` and `W1VK36M.9-12/aed7c`, against
+2026-09-01 and `W1VK36H.9-12-12-2` in slot `_a`. Its rollback indexes are 9, against 22.
+Whether an install lands on `_b`, and with which `boot`, `vendor_boot` and `vendor`,
+is unverified on the owner's TWRP and Lineage install path.
 Before installing, check these on both slots, and keep the stock `md1img_a`
 backup and the patched `patched.padded.img` off the repository. `*.img` is ignored by
 `.gitignore:13`.
