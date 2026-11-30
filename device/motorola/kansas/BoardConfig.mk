@@ -21,10 +21,11 @@ AB_OTA_UPDATER := true
 # vbmeta and vbmeta_system are deliberately absent: the owner's devices run them with
 # verification disabled in both slots, and an OTA would re-enable it
 # (docs/protected-partitions.md). lk, md1img and the identity partitions are
-# never listed either.
+# never listed either. init_boot is absent too: the owner's image carries Magisk 31.1
+# and a custom charger-autoboot script that an OTA would erase.
+# TODO: confirm Lineage boots on the stock init_boot ramdisk (not tested).
 AB_OTA_PARTITIONS += \
     boot \
-    init_boot \
     vendor_boot \
     dtbo \
     product \
