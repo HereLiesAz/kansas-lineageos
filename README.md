@@ -23,11 +23,15 @@ LineageOS 23.2 with full Kali NetHunter (custom kernel) for the Moto G 2025
    `W1VK36H.9-12-12-2`; closeness is unverified. `cfg80211` and `mac80211` are
    loaded vendor modules on the device (verified).
 4. A Lineage-built `vendor_boot` would overwrite TWRP. Do not flash it.
+5. Slot switch: an A/B install flips to the other slot, whose `md1img_b`, `vbmeta_b`
+   and `init_boot_b` may not carry the owner's patches. See
+   [docs/protected-partitions.md](docs/protected-partitions.md).
 
 ## Layout
 
 ~~~
 docs/stock-layout.md           device facts, each marked verified or TODO
+docs/protected-partitions.md   partitions carrying owner patches; never flash list
 scripts/backup-partitions.sh   Termux (root) backup of identity and boot partitions
 device/motorola/kansas/        Lineage device tree skeleton
 kernel/                        NetHunter-on-GKI notes

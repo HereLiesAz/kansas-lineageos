@@ -18,13 +18,15 @@ TARGET_BOOTLOADER_BOARD_NAME := kansas
 # A/B (ro.boot.slot_suffix = _a). lpdump header flags: virtual_ab_device.
 # Virtual A/B itself is inherited in device.mk.
 AB_OTA_UPDATER := true
+# vbmeta and vbmeta_system are deliberately absent: the owner's devices run them with
+# verification disabled in both slots, and an OTA would re-enable it
+# (docs/protected-partitions.md). lk, md1img and the identity partitions are
+# never listed either.
 AB_OTA_PARTITIONS += \
     boot \
     init_boot \
     vendor_boot \
     dtbo \
-    vbmeta \
-    vbmeta_system \
     product \
     system \
     system_dlkm \
