@@ -21,6 +21,8 @@ PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola
 PRODUCT_MODEL := moto g - 2025
 
+# BuildDesc is `getprop ro.build.description` from the phone (11/30/2026), verbatim,
+# including the trailing MW-209.
 PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="kansas_g_sys-user 16 W1VK36H.9-12-12-2 9e129-4c9769 release-keys MW-209" \
     BuildFingerprint=motorola/kansas_g_sys/kansas:16/W1VK36H.9-12-12-2/9e129-4c9769:user/release-keys
-# TODO: BuildDesc (getprop ro.build.description was not captured)

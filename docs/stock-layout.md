@@ -30,9 +30,9 @@ not verified.
 
 ## Filesystems (from `/vendor/etc/fstab.mt6835`)
 
-- Logical partitions `system`, `system_ext`, `vendor`, `product`, `vendor_dlkm`,
-  `system_dlkm`: fstab lists both `erofs` and `ext4`. The type actually in use is
-  not determined.
+- Logical partitions `system` (mounted at `/`), `system_ext`, `vendor`, `product`,
+  `vendor_dlkm`, `system_dlkm`: fstab lists both `erofs` and `ext4`; `mount`
+  (11/30/2026) shows all six as `erofs`, read-only, on `dm-7` to `dm-12`.
 - `userdata`: `f2fs`, `fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0`,
   `metadata_encryption=aes-256-xts:wrappedkey_v0`.
 - `metadata`: `f2fs`.
@@ -120,12 +120,21 @@ dumped `vendor_boot_a_1.img` contains TWRP strings in that ramdisk.
 Do not touch the MediaTek firmware partitions (`lk`, `preloader`, `tee`, `gz`,
 `scp`, `sspm`, `mcupm`, `dpm`, `vcp`, `spmfw`, `md1img`, `connsys_*`).
 
-## TODO: collect from the device
+## Collected 11/30/2026 (Termux, root)
 
-~~~
-getprop ro.build.description
-getprop ro.vendor.build.security_patch
-~~~
+- `ro.build.description`: `kansas_g_sys-user 16 W1VK36H.9-12-12-2 9e129-4c9769 release-keys MW-209`
+- `ro.vendor.build.security_patch`: `2026-09-01`
+- `ro.sf.lcd_density`: `280`
+- `/proc/cpuinfo`: 8 cores, implementer `0x41`; 6 with part `0xd05` (A55), 2 with `0xd0b` (A76)
+- `/dev/wmtWifi` exists (`crw-rw---- wifi wifi 470,0`)
+- `/vendor_dlkm/lib/modules`: 198 entries (not split into `.ko` and other files)
+- `/vendor/odm`: a directory containing `etc`
 
-Also needed: a clean stock `vendor_boot`, and verified-stock `boot_a` and
-`init_boot_a`, from factory firmware for `W1VK36H.9-12-12-2`.
+## TODO
+
+- A clean stock `vendor_boot` (the dump is TWRP, and its platform ramdisk entry
+  holds no `.ko` files) and a clean stock `init_boot` (the dump is Magisk 31.1) for
+  `W1VK36H.9-12-12-2`. `boot_a` is verified self-consistent stock
+  ([kernel/README.md](../kernel/README.md)).
+- `vbmeta_a`, `vbmeta_b`, `vbmeta_system_a`, `vbmeta_system_b` were dumped to the
+  phone's Download folder (8388608 bytes each) and have not been analysed yet.
