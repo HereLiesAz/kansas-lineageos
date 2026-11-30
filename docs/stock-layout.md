@@ -1,15 +1,22 @@
-# Stock layout: Moto G 2025 (`kansas`)
+# Device layout: Moto G 2025 (`kansas`)
 
-Source of every "verified" row: output the device owner pasted on 11/27/2026
-(`getprop` subset, `uname -a`, `su -c ls -l /dev/block/by-name`). Rows marked
-inferred or TODO are not verified.
+Source of every "verified" row: output the device owner pasted or attached on
+11/27/2026 and 11/29/2026 (`getprop` subset, `uname -a`, `su -c ls -l
+/dev/block/by-name`, `/vendor/etc/fstab.*`, `/proc/config.gz`, `blockdev`,
+`lsmod`) and image dumps the owner uploaded. Rows marked inferred or TODO are
+not verified.
 
 ## Verified
 
 | Item | Value |
 |---|---|
-| `ro.product.vendor.device` | `kansas` |
-| Build number (user-reported) | `W1VK36H.9-12-12-2` |
+| `ro.product.vendor.device` / `ro.product.board` | `kansas` |
+| `ro.board.platform` | `mt6835` |
+| `ro.product.model` | `moto g - 2025` |
+| `ro.boot.hardware.sku` | `XT2513-1` |
+| `ro.build.fingerprint` | `motorola/kansas_g_sys/kansas:16/W1VK36H.9-12-12-2/9e129-4c9769:user/release-keys` |
+| `ro.build.version.security_patch` | `2026-09-01` |
+| `ro.product.first_api_level` | `35` |
 | `ro.build.version.sdk` / `sdk_full` | `36` / `36.0` |
 | `ro.product.cpu.abilist` | `arm64-v8a` (32-bit lists empty: 64-bit only) |
 | `ro.treble.enabled` | `true` |
@@ -17,13 +24,83 @@ inferred or TODO are not verified.
 | `ro.boot.dynamic_partitions` | `true` |
 | `ro.boot.slot_suffix` | `_a` (A/B) |
 | Kernel | `5.15.189-android13-8-00018-g9c82b71884fd-ab14885418`, built Fri Feb 13 15:46:08 UTC 2026 |
-| Marketing name (Geekbench listing) | `motorola moto g - 2025` |
+| `super` size | `8355053568` bytes (`blockdev --getsize64 /dev/block/by-name/super`) |
+| `vendor_dlkm` modules in `modules.load` | 157 |
+| Onboard Wi-Fi driver (loaded) | `wlan_drv_gen4m_6835` (MediaTek vendor module) |
+
+## Filesystems (from `/vendor/etc/fstab.mt6835`)
+
+- Logical partitions `system`, `system_ext`, `vendor`, `product`, `vendor_dlkm`,
+  `system_dlkm`: fstab lists both `erofs` and `ext4`. The type actually in use is
+  not determined.
+- `userdata`: `f2fs`, `fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0`,
+  `metadata_encryption=aes-256-xts:wrappedkey_v0`.
+- `metadata`: `f2fs`.
+- `ext4`: `protect1`, `protect2`, `nvdata`, `nvcfg`, `persist`, `prodpersist`, `logks`, `tzapp_a`.
+
+## Kernel config (from `/proc/config.gz`)
+
+- Built in: `USB_F_HID`, `USB_CONFIGFS_F_HID`, `USB_CONFIGFS`, ACM, ECM, NCM, EEM,
+  mass storage, `HID`, `USB_HID`, `UHID`.
+- Not set: `USB_CONFIGFS_RNDIS`. The RNDIS gadget function ships as the vendor
+  module `mtk_usb_f_rndis.ko` (also `moto_f_usbnet.ko`) in `vendor_dlkm`.
+- USB host Ethernet built in: `RTL8152`, `RTL8150`, `AX88179`, `AQC111`, CDC ECM/EEM/NCM.
+  Not set: `USB_SERIAL`, `USB_NET_RNDIS_HOST`.
+- `BPF_SYSCALL=y`, `KPROBES=y`, `SECURITY_SELINUX=y`.
+- `MODULES=y`, `MODVERSIONS=y`, `TRIM_UNUSED_KSYMS=y`, `MODULE_SIG=y`,
+  `MODULE_SIG_PROTECT=y`, `MODULE_SIG_FORCE` not set.
+- `# CONFIG_CFG80211 is not set`. No `cfg80211` or `mac80211` module exists in
+  `vendor_dlkm` or `system_dlkm`. This is unexplained given the working onboard
+  Wi-Fi. USB Wi-Fi injection adapters need a kernel rebuild.
+
+## Dynamic partitions (`lpdump`, 11/29/2026)
+
+- Virtual A/B (`virtual_ab_device`), metadata version 10.2, slot count 3.
+- `super` 8355053568 bytes. Groups `main_a` and `main_b`, each max 8352956416
+  (2 MiB under `super`).
+- Partitions: `product`, `system`, `system_dlkm`, `system_ext`, `vendor`,
+  `vendor_dlkm`. No `odm`. `_b` copies other than `system_b` have no extents.
+
+## Runtime kernel cmdline (`/proc/cmdline`, 11/29/2026)
+
+Includes `kvm-arm.mode=protected`, `bootconfig`, `root=/dev/ram`, `loop.max_part=7`,
+`firmware_class.path=/vendor/firmware`, and `bootopt=64S3,32N2,64N2`. The
+`vendor_boot` header carries only `bootopt`; the bootloader adds the rest.
+
+## Boot images
+
+Parsed from the uploaded dumps. `vendor_boot_a_1.img` is TWRP (see Recovery), not
+stock. The header and dtb are unchanged by TWRP; the ramdisks are not.
+
+| Item | Value |
+|---|---|
+| `vendor_boot` header version | `4` |
+| `vendor_boot` cmdline | `bootopt=64S3,32N2,64N2` |
+| `kernel_addr` / `ramdisk_addr` / `tags_addr` = `dtb_addr` | `0x40000000` / `0x66f00000` / `0x47c80000` |
+| `vendor_boot` `dtb_size` | `183159` |
+| `vendor_boot` ramdisk table | entry 0 type 1 (platform) 2689074 bytes; entry 1 type 2 `recovery` 53813675 bytes |
+| Dump sizes | `boot_a` 64 MiB, `vendor_boot_a` 64 MiB, `init_boot_a` 8 MiB |
+| `boot_a`, `init_boot_a` | header v4 (parsed 11/27). Not verified stock: the device is rooted and they may be patched. |
+
+## Recovery
+
+TWRP 3.7.1-12-0 for Android 16, XDA thread "[RECOVERY] Moto G 5G 2025 (Kansas) TWRP"
+by RomLord14495. It is installed in `vendor_boot_a`: recovery lives in the
+`recovery` vendor ramdisk (type 2) of the header v4 `vendor_boot` image. The
+dumped `vendor_boot_a_1.img` contains TWRP strings in that ramdisk.
+
+- Dump SHA-256: `10fbe44a410c7f073c69f4520350619eeeebd3af57fde2f2c07bdf2877e6a9d8`.
+- Lineage's own recovery is not used. The TWRP `vendor_boot` is a prebuilt flash
+  step, not a build output.
+- No clean stock `vendor_boot` exists in this repo's inputs. Extract one from
+  factory firmware for `W1VK36H.9-12-12-2`.
 
 ## Inferred (confirm)
 
 - GKI kernel: the `android13-5.15` suffix follows Google's GKI naming.
-- Boot header v4: `init_boot` and `vendor_boot` exist. Confirm with `unpack_bootimg`.
-- SoC is Dimensity 6300 (MT6835): taken from public spec listings, not from the device.
+- SoC is Dimensity 6300 (MT6835): public spec listings plus `ro.board.platform`.
+- The `evoxdl/android_device_motorola_kansas` reference tree targets
+  `W1VKS36M.9-12-9-8-3` with a 2026-03-05 patch level, a different build from this device.
 
 ## Physical partitions (from `/dev/block/by-name`)
 
@@ -36,7 +113,7 @@ inferred or TODO are not verified.
   `nvcfg`, `sec1`, `seccfg`, `efuse`, `efuseBackup`, `utags`, `utagsBackup`,
   `cid`, `hw`, `carrier`, `frp`, `expdb`, `flashinfo`, `kpan`, `logs`, `logks`,
   `otp`, `pstore`, `sp`, `dram_para`, `pad0` to `pad5`.
-- Logical partitions live inside `super`. Their names and sizes are not yet known.
+- Logical partitions live inside `super`. Their sizes and group layout are not yet known.
 
 Do not touch the MediaTek firmware partitions (`lk`, `preloader`, `tee`, `gz`,
 `scp`, `sspm`, `mcupm`, `dpm`, `vcp`, `spmfw`, `md1img`, `connsys_*`).
@@ -44,15 +121,9 @@ Do not touch the MediaTek firmware partitions (`lk`, `preloader`, `tee`, `gz`,
 ## TODO: collect from the device
 
 ~~~
-adb shell getprop ro.board.platform
-adb shell getprop ro.product.board
-adb shell getprop ro.product.first_api_level
-adb shell getprop ro.build.fingerprint
-adb shell getprop ro.build.version.security_patch
-adb shell su -c 'cat /proc/cmdline'
-adb shell su -c 'cat /vendor/etc/fstab.*'
-adb shell su -c 'lptools dump || true'
+getprop ro.build.description
+getprop ro.vendor.build.security_patch
 ~~~
 
-Also needed: `boot_a`, `init_boot_a`, `vendor_boot_a` images, to read the boot
-header version and the kernel cmdline.
+Also needed: a clean stock `vendor_boot`, and verified-stock `boot_a` and
+`init_boot_a`, from factory firmware for `W1VK36H.9-12-12-2`.

@@ -7,3 +7,8 @@
 build/
 dist/
 out/
+
+# Partition dumps and firmware: never commit. nvram, nvdata, nvcfg, persist,
+# proinfo and protect* hold IMEI and radio calibration data.
+*.img
+*.bin

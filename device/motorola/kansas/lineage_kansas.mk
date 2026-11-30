@@ -4,9 +4,9 @@
 #
 
 # Inherit from those products. Most specific first.
-# TODO: kansas is 64-bit only (ro.product.cpu.abilist32 is empty). Confirm core_64_bit.mk
-# is the right base or whether a 64-bit-only variant is needed.
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+# kansas is 64-bit only (ro.product.cpu.abilist32 is empty). The evoxdl kansas tree
+# (lineage_kansas.mk) inherits core_64_bit_only.mk.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit from kansas device
@@ -21,4 +21,6 @@ PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola
 PRODUCT_MODEL := moto g - 2025
 
-# TODO: BuildDesc / BuildFingerprint / DeviceProduct from `getprop ro.build.fingerprint`
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildFingerprint=motorola/kansas_g_sys/kansas:16/W1VK36H.9-12-12-2/9e129-4c9769:user/release-keys
+# TODO: BuildDesc (getprop ro.build.description was not captured)

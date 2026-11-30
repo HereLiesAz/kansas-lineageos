@@ -7,11 +7,19 @@ and MediaTek drivers load as vendor modules from `vendor_boot` and `vendor_dlkm`
 ## Stages
 
 1. First boot with the stock kernel: stock `boot`, `init_boot` and `vendor_boot`
-   with a Lineage `system`. No kernel work yet.
-2. NetHunter kernel: add USB gadget (HID) and USB-adapter Wi-Fi injection drivers.
+   (extracted from factory firmware for `W1VK36H.9-12-12-2`; the dumped
+   `vendor_boot_a` is TWRP and is not a stock source) with a Lineage `system`.
+   No kernel work yet.
+2. NetHunter kernel: USB gadget HID is already built into the stock kernel
+   (`USB_F_HID`, `USB_CONFIGFS_F_HID`). RNDIS ships as the vendor module
+   `mtk_usb_f_rndis.ko`. `CONFIG_CFG80211` is not set and no `cfg80211` or
+   `mac80211` module exists, so USB-adapter Wi-Fi injection needs a kernel rebuild
+   (config change), not just extra modules.
 
 ## Open risk (unverified)
 
+The stock kernel has `MODVERSIONS=y` and `TRIM_UNUSED_KSYMS=y`, so out-of-tree
+modules can only use symbols the kernel still exports (inferred, not tested).
 Changing the generic kernel can change the kernel module interface (KMI) that
 Motorola's prebuilt vendor modules were built against, and they would then fail
 to load. Preferred approach: build the NetHunter pieces as separate modules and

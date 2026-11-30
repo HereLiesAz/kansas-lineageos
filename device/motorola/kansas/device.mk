@@ -8,7 +8,13 @@ LOCAL_PATH := device/motorola/kansas
 # Dynamic partitions (ro.boot.dynamic_partitions = true)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# TODO: PRODUCT_SHIPPING_API_LEVEL (getprop ro.product.first_api_level)
+# Virtual A/B (lpdump header flags: virtual_ab_device). Same inherit as
+# evoxdl/android_device_motorola_kansas device.mk:13.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+
+# ro.product.first_api_level = 35
+PRODUCT_SHIPPING_API_LEVEL := 35
+
 # TODO: boot animation size, PRODUCT_AAPT_* (display is 1604x720 per public specs)
 # TODO: overlays, HALs, init scripts, props, fstab, sensors, audio, camera, IMS
 

@@ -7,7 +7,8 @@ LineageOS 23.2 with full Kali NetHunter (custom kernel) for the Moto G 2025
 
 | Stage | State |
 |---|---|
-| Stock layout captured | Done: [docs/stock-layout.md](docs/stock-layout.md) |
+| Device facts captured | Done: [docs/stock-layout.md](docs/stock-layout.md) |
+| Recovery | TWRP (XDA, RomLord14495) installed in `vendor_boot`: see [docs/stock-layout.md](docs/stock-layout.md#recovery) |
 | Partition backup script | Written, not yet confirmed run: [scripts/backup-partitions.sh](scripts/backup-partitions.sh) |
 | Device tree | Skeleton only: [device/motorola/kansas](device/motorola/kansas) |
 | Kernel | Not started: [kernel/README.md](kernel/README.md) |
@@ -15,14 +16,16 @@ LineageOS 23.2 with full Kali NetHunter (custom kernel) for the Moto G 2025
 ## Blockers
 
 1. Motorola kernel and vendor-module source for build `W1VK36H.9-12-12-2`: not confirmed published.
-2. Stock `boot_a`, `init_boot_a`, `vendor_boot_a` images (boot header, cmdline).
-3. `/vendor/etc/fstab.*` from the device (filesystem types of the logical partitions).
-4. `super` partition size and dynamic-partition group layout.
+2. A clean stock `vendor_boot` for `W1VK36H.9-12-12-2`. The dumped `vendor_boot_a` is TWRP.
+   `boot_a` and `init_boot_a` are not verified stock either (the device is rooted).
+3. Motorola kernel source is now required for NetHunter Wi-Fi injection:
+   `CFG80211` and `MAC80211` are absent from the stock kernel and modules.
+4. A Lineage-built `vendor_boot` would overwrite TWRP. Do not flash it.
 
 ## Layout
 
 ~~~
-docs/stock-layout.md           stock facts, each marked verified or TODO
+docs/stock-layout.md           device facts, each marked verified or TODO
 scripts/backup-partitions.sh   Termux (root) backup of identity and boot partitions
 device/motorola/kansas/        Lineage device tree skeleton
 kernel/                        NetHunter-on-GKI notes
