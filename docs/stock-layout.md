@@ -179,7 +179,7 @@ the AVB 1.0 header and descriptor layout.
 Not committed (`.gitignore:13-14`). Pre-unlock firmware per the owner.
 
 - Footer fingerprint `motorola/kansas_g_hal/kansas:13/W1VKS36H.9-12-12/29757`, patch 2026-07-01. Phone is `W1VK36H.9-12-12-2/9e129`, patch 2026-09-01.
-- `vendor_boot`, `init_boot`, `dtbo`: `sha256(salt ‖ first N bytes)` does NOT match the `vbmeta_a` descriptors. Different build, so not verified stock for the phone. `boot.img` differs from `boot_a`.
+- `vendor_boot`, `init_boot`, `dtbo`: `sha256(salt ‖ first N bytes)` does NOT match the `vbmeta_a` descriptors. Different build, so not verified stock for the phone. `boot.img` differs from `boot_a` only in the AVB footer and padding: the first 21569536 bytes (the kernel region hashed by both vbmeta files) are byte-identical, so the kernel is the same in both builds.
 - Its `vendor_boot` is a real stock image: header v4, `dtb_size` 183159 (dtb byte-identical to TWRP's), lz4-legacy ramdisk 27593771 B.
 - Its ramdisk cpio has `modules.load`, `modules.load.recovery` and about 196 `.ko` names (regex count, approximate). TWRP's platform ramdisk entry has zero. So the stock `vendor_boot` carries early modules; a Lineage `vendor_boot` build needs them, and the TWRP image cannot supply them.
 - Usable as a module-list and layout reference. Not usable as a flash image.
@@ -204,5 +204,5 @@ LP metadata v10.2, 3 metadata slots (identical), groups `default`, `main_a`, `ma
 | vendor_dlkm | 13795328 | 0 |
 
 - Slot `_b` has only a `system_b`; `vendor_b`, `product_b`, `system_ext_b`, `vendor_dlkm_b`, `system_dlkm_b` are zero length. It cannot boot Android.
-- `system_b` (581763072 B) is an unidentified image; probably what the owner flashed. Its contents are unread.
+- `system_b` (581763072 B) is an unidentified image. The Boost `super` also ships a populated `system_b` (578514944 B) with every other `_b` partition empty, so a populated `system_b` alone is normal factory layout; the size difference means this one is not the Boost `system_b`. Its contents are unread.
 - Consequence: slot `_b` is effectively unused. It is free for a Lineage install, but every `_b` logical partition must be flashed in fastbootd; there is no `_b` vendor to inherit.
