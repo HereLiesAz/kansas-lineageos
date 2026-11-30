@@ -77,6 +77,30 @@ TARGET_SCREEN_DENSITY := 280
 # rebuilt; TODO: DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE not yet supplied.
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
+# ODM NFC/radio manifests (phone, 11/30/2026) are stored in configs/vintf/odm/
+# (manifest_dsds.xml, manifest_ss.xml) and NOT wired: the merged manifest has no
+# NFC HAL, and which variant applies per SKU is unknown. TODO: pick via
+# DEVICE_MANIFEST_SKUS once the SKU property is captured.
+
+# Recovery lives in vendor_boot (boot is kernel only, ramdisk_size 0; header v4).
+# TODO: TARGET_RECOVERY_FSTAB and UI settings need kansas values (none captured).
+BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
+
+# userdata and metadata are f2fs (fstab, 11/30/2026)
+TARGET_USERIMAGES_USE_F2FS := true
+
+# Wi-Fi: MediaTek gen4m, /dev/wmtWifi present on the phone (11/30/2026).
+# Paths and WPA version mirror nevada (same SoC). TODO: nevada's
+# WIFI_FEATURE_*_11AX and WIFI_HAL_INTERFACE_COMBINATIONS are unverified on kansas.
+WPA_SUPPLICANT_VERSION := VER_0_8_X
+WIFI_DRIVER_FW_PATH_PARAM := "/dev/wmtWifi"
+WIFI_DRIVER_FW_PATH_STA := "STA"
+WIFI_DRIVER_FW_PATH_AP := "AP"
+WIFI_DRIVER_FW_PATH_P2P := "P2P"
+WIFI_DRIVER_STATE_CTRL_PARAM := "/dev/wmtWifi"
+WIFI_DRIVER_STATE_ON := "1"
+WIFI_DRIVER_STATE_OFF := "0"
 
 # Boot images (vendor_boot header parsed from the uploaded dump; kernel_addr
 # 0x40000000, ramdisk_addr 0x66f00000, tags_addr = dtb_addr 0x47c80000).
