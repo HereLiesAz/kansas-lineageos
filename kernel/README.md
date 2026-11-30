@@ -1,45 +1,49 @@
-# Kernel: NetHunter on the kansas GKI kernel
+# Kernel: reuse the stock kansas kernel
+
+Scope is LineageOS only. NetHunter is out of scope.
 
 The stock kernel is `5.15.189-android13-8-00018-g9c82b71884fd-ab14885418`.
-The `android13-5.15` suffix indicates a Generic Kernel Image (inferred). Motorola
-and MediaTek drivers load as vendor modules from `vendor_boot` and `vendor_dlkm`.
+`boot_a` carries it: header v4, `ramdisk_size` 0, a gzip kernel of 21548278 bytes
+that decompresses to 47512064 bytes. The version string in the decompressed image
+matches the running kernel (verified 11/30/2026). Motorola and MediaTek drivers
+load as vendor modules from `vendor_boot` and `vendor_dlkm`.
+
+## Why no kernel build
+
+Motorola has published no source for this build. The newest kansas refs on
+`MotorolaMobilityLLC/kernel-mtk` are branch `android-16-release-w1vks36h.9-12-9-8-5`
+and tag `MMI-W1VKS36H.9-12-9-8-5` (`git ls-remote`, 11/30/2026). Nothing names
+`W1VK36H.9-12-12-2`. A rebuilt kernel could also break the module interface
+(KMI) that Motorola's prebuilt vendor modules need (`MODVERSIONS=y`,
+`TRIM_UNUSED_KSYMS=y`). So the plan ships the stock kernel unchanged.
+
+## Verified: `boot_a` is self-consistent stock
+
+The AVB hash descriptor in the `boot_a` footer records
+`5dbfba0b62653b7dabc59cf7f3c0628e3cb6ed10fc0943c66697077a450daf17`. Recomputed as
+`sha256(salt || first 21569536 bytes)`, it matches. The kernel string matches
+`uname`, and the image contains no `magisk` marker. A footer can be regenerated, so
+this shows the image is intact and unpatched, not that Motorola signed it.
 
 ## Stages
 
-1. First boot with the stock kernel: stock `boot`, `init_boot` and `vendor_boot`
-   (extracted from factory firmware for `W1VK36H.9-12-12-2`; the dumped
-   `vendor_boot_a` is TWRP and is not a stock source) with a Lineage `system`.
-   No kernel work yet.
-2. NetHunter kernel: USB gadget HID is already built into the stock kernel
-   (`USB_F_HID`, `USB_CONFIGFS_F_HID`). RNDIS ships as the vendor module
-   `mtk_usb_f_rndis.ko`. the GKI core has `CONFIG_CFG80211` unset, but `cfg80211` and
-   `mac80211` are loaded as vendor modules (verified with `lsmod`). USB Wi-Fi
-   adapter drivers can be built out-of-tree as modules against them. Unverified:
-   that the stock `mac80211` allows monitor mode and injection, and that
-   `MODVERSIONS` CRCs and `TRIM_UNUSED_KSYMS` permit it.
+1. Prebuilt kernel. Point the device tree at the kernel extracted from `boot_a`,
+   or leave `boot` out of the package and keep the stock one. Take the `vendor_dlkm`
+   modules from the live phone, not from firmware. The variable name
+   `TARGET_FORCE_PREBUILT_KERNEL` comes from the research report's description of
+   the nevada tree; that tree has not been opened here. Do not commit the kernel
+   or any module. `*.img` and `*.bin` are ignored at `.gitignore:13-14`; an
+   extracted kernel file is not covered.
+2. First boot: Lineage `system`, `system_ext` and `product` on the stock kernel,
+   stock `vendor`, `vendor_dlkm`, `vendor_boot` and `init_boot`. Not yet tried.
+3. Only if stage 2 fails on a kernel-level gap: reconsider a build. Needs source
+   for the right build (not published) and 32 GB RAM plus swap and about 400 GB
+   disk for a Lineage 23.2 tree, per the research report.
 
-## Open risk (unverified)
+## Open items (unverified)
 
-The stock kernel has `MODVERSIONS=y` and `TRIM_UNUSED_KSYMS=y`, so out-of-tree
-modules can only use symbols the kernel still exports (inferred, not tested).
-Changing the generic kernel can change the kernel module interface (KMI) that
-Motorola's prebuilt vendor modules were built against, and they would then fail
-to load. Preferred approach: build the NetHunter pieces as separate modules and
-leave the GKI image alone. Whether that covers everything NetHunter needs is not
-yet checked.
-
-Kali's kernel project had an open question about GKI (5.10+) support. Check its
-current state before starting.
-
-## Needed
-
-- Kernel and vendor-module source matching build `W1VK36H.9-12-12-2`
-  (Motorola publishes MediaTek kernel source under `MotorolaMobilityLLC/kernel-mtk`;
-  a tag for kansas is not confirmed).
-- A USB Wi-Fi adapter with a supported chipset. The onboard MediaTek Wi-Fi is not
-  expected to support injection (assumption).
-
-## References
-
-- Kali NetHunter kernel builder: `kali-nethunter-kernel-builder` on Kali's GitLab.
-- Porting guide: kali.org/docs/nethunter/porting-nethunter-kernel-builder
+- Whether Lineage 23.2 `system` boots on the stock Android 13 vendor and this
+  kernel.
+- Whether the stock `vendor_boot` is needed unmodified, given it currently holds
+  TWRP (see `docs/protected-partitions.md`).
+- `vendor_dlkm` filesystem type and module load order.
