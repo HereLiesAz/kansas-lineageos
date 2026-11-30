@@ -187,5 +187,22 @@ Not committed (`.gitignore:13-14`). Pre-unlock firmware per the owner.
 ## Boot state and slot `_b` (11/30/2026)
 
 - Slot `_a` boot props: `ro.boot.flash.locked=1`, `ro.boot.vbmeta.device_state=locked`, `ro.boot.verifiedbootstate=green`, `ro.boot.veritymode=enforcing`, `ro.boot.vbmeta.digest=31791702...c410`, `avb_version` 1.3 (vbmeta 1.2).
-- Slot `_b` was tried via the owner's boot slot switch and did NOT boot; the owner returned to `_a`. Cause unknown (rollback 9 vs 22, mixed `_b` contents, or TWRP/Magisk images are all candidates).
+- Slot `_b` was tried via the owner's boot slot switch and did NOT boot (bootloop, no warning screen); the owner returned to `_a`. The owner believes a wrong ROM was flashed there. The super metadata (below) explains the failure without any rollback check.
 - `bootctl` is absent on the phone (`not found`), so slot flags cannot be read from Android.
+
+## `super` metadata, first 1 MiB (parsed 11/30/2026, `super_head.bin`, not committed)
+
+LP metadata v10.2, 3 metadata slots (identical), groups `default`, `main_a`, `main_b` (8352956416 each). Sizes in bytes:
+
+| Partition | `_a` | `_b` |
+|---|---|---|
+| product | 4096765952 | 0 |
+| system | 685568000 | 581763072 |
+| system_dlkm | 348160 | 0 |
+| system_ext | 642031616 | 0 |
+| vendor | 553607168 | 0 |
+| vendor_dlkm | 13795328 | 0 |
+
+- Slot `_b` has only a `system_b`; `vendor_b`, `product_b`, `system_ext_b`, `vendor_dlkm_b`, `system_dlkm_b` are zero length. It cannot boot Android.
+- `system_b` (581763072 B) is an unidentified image; probably what the owner flashed. Its contents are unread.
+- Consequence: slot `_b` is effectively unused. It is free for a Lineage install, but every `_b` logical partition must be flashed in fastbootd; there is no `_b` vendor to inherit.
