@@ -1,0 +1,11 @@
+# Recovery fstab for kansas. Source: docs/stock-layout.md:31-40 (stock /vendor/etc/fstab.mt6835).
+# Only the entries documented there are listed; block names are by-name paths.
+# <src>                               <mnt_point>   <type>  <mnt_flags and options>                     <fs_mgr_flags>
+system                                /system       erofs   ro                                          wait,slotselect,logical,first_stage_mount
+system_ext                            /system_ext   erofs   ro                                          wait,slotselect,logical,first_stage_mount
+vendor                                /vendor       erofs   ro                                          wait,slotselect,logical,first_stage_mount
+product                               /product      erofs   ro                                          wait,slotselect,logical,first_stage_mount
+vendor_dlkm                           /vendor_dlkm  erofs   ro                                          wait,slotselect,logical,first_stage_mount
+system_dlkm                           /system_dlkm  erofs   ro                                          wait,slotselect,logical,first_stage_mount
+/dev/block/by-name/metadata           /metadata     f2fs    noatime,nosuid,nodev,discard                wait,check,formattable,first_stage_mount
+/dev/block/by-name/userdata           /data         f2fs    noatime,nosuid,nodev,discard                latemount,wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,quota,reservedsize=128M

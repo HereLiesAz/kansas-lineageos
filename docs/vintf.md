@@ -60,6 +60,7 @@ Fragments below are `/vendor/etc/vintf/manifest/*.xml`; count recomputed from th
 Precedent: sycamore (`BoardConfig.mk:30,190-194`, `device.mk:31,230`).
 
 - `BOARD_SHIPPING_API_LEVEL`, `PRODUCT_SHIPPING_API_LEVEL` must be set (else hwservicemanager is dropped, boot hangs). Unapplied: kansas `device.mk` has 35.
-- `PRODUCT_EXTRA_VNDK_VERSIONS += 33`. Unapplied, suggested.
-- Stock sepolicy 33.0 in the manifest: unresolved.
+- `PRODUCT_EXTRA_VNDK_VERSIONS := 33`. Applied in `device.mk`. Without it the OTA VINTF check failed (12/03/2026): "Vndk version 33 is not supported. Supported versions in framework manifest are: []".
+- Stock `<sepolicy><version>33.0</version></sepolicy>` removed from `configs/vintf/manifest.xml`. Without removal `assemble_vintf` failed (12/03/2026): "Cannot override existing value 33.0 with BOARD_SEPOLICY_VERS (which is 202504)".
+- Stock-vendor HALs absent from the framework matrices (49 instances: radio ims/se slots, MediaTek, Trustonic) are declared optional in `configs/vintf/framework_compatibility_matrix.xml`, wired by `DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE` in `BoardConfig.mk`. Without it `check_target_files_vintf.py` reported INCOMPATIBLE (12/03/2026); with it the check reports COMPATIBLE. The file was generated from that check's output; it was not checked against the stock vendor manifest on the phone.
 - Merged manifest declares HIDL boot 1.0; fragment declares `@1.2::IBootControl/default`. Unreconciled.
