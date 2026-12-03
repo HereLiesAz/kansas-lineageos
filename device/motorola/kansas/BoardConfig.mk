@@ -67,6 +67,9 @@ BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 # No odm partition. /vendor/odm exists as a directory inside vendor (contains etc).
 TARGET_COPY_OUT_ODM := vendor/odm
+TARGET_COPY_OUT_VENDOR := vendor
+TARGET_COPY_OUT_PRODUCT := product
+TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 
 # Display (getprop ro.sf.lcd_density, 11/30/2026)
 TARGET_SCREEN_DENSITY := 280
@@ -133,7 +136,16 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 # Kernel
 # Stock kernel is 5.15.189-android13-8-00018-... See kernel/README.md.
-# TODO: prebuilt kernel, dtb and vendor module list for first boot.
+# Prebuilt stock kernel (Image.gz from boot_a, 21548278 B) and dtb (from vendor_boot_a,
+# 183159 B, header v4 keeps the dtb in vendor_boot). Source: stock firmware
+# W1VKS36H.9-12-12 boot.img/vendor_boot.img/dtbo.img, unpacked with unpack_bootimg.py.
+TARGET_KERNEL_ARCH := arm64
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilts/Image.gz
+BOARD_KERNEL_IMAGE_NAME := Image.gz
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilts
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
+# TODO: vendor module list for first boot.
 
 # Verified boot
 # Stock chain (vbmeta_a/_b, vbmeta_system_a/_b dumped 11/30/2026): SHA256_RSA2048,
