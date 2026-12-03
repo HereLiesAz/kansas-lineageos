@@ -30,8 +30,9 @@ AB_OTA_UPDATER := true
 # and a custom charger-autoboot script that an OTA would erase.
 # TODO: confirm Lineage boots on the stock init_boot ramdisk (not tested).
 # Install model: Lineage system on the stock vendor (README.md). The OTA payload
-# carries only the three partitions Lineage owns. boot, vendor_boot (TWRP), dtbo,
-# vendor, vendor_dlkm and system_dlkm stay stock and are never written.
+# carries only the three partitions Lineage owns. boot, dtbo, vendor, vendor_dlkm and
+# system_dlkm stay stock and are never written. vendor_boot is not flashed in the
+# default install (TWRP stays); flashing the Lineage one is the opt-in (README.md).
 AB_OTA_PARTITIONS += \
     product \
     system \
@@ -81,7 +82,7 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/frame
 # NFC HAL, and which variant applies per SKU is unknown. TODO: pick via
 # DEVICE_MANIFEST_SKUS once the SKU property is captured.
 
-# Recovery lives in vendor_boot (boot is kernel only, ramdisk_size 0; header v4).
+# Lineage Recovery lives in vendor_boot (boot is kernel only, ramdisk_size 0; header v4).
 # TODO: TARGET_RECOVERY_FSTAB and UI settings need kansas values (none captured).
 BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
@@ -126,9 +127,19 @@ BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE)
 BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
-# Recovery: TWRP lives in the vendor_boot recovery ramdisk. A Lineage-built
-# vendor_boot.img would overwrite it. Do not flash Lineage's vendor_boot.
-# TODO: decide how the build's vendor_boot is kept from replacing TWRP.
+# Recovery: TWRP in vendor_boot_a is the default. The build's vendor_boot.img (Lineage
+# Recovery) is the opt-in and overwrites it (README.md).
+# The stock vendor_boot ramdisk carries 195 early-boot .ko (docs/stock-layout.md); a
+# vendor_boot has them; whether Lineage's needs them is unverified (the TWRP vendor_boot
+# carries none, yet the phone appears to boot with it). Kept to match stock. Committed in
+# vendor_ramdisk_modules/ with the stock modules.load (174, first-stage order) and
+# modules.load.recovery (189). All 195 declare a GPL license; see that directory's README.md.
+# Not booted. Built image: the platform ramdisk has the modules but no init, sepolicy or
+# prop.default (the stock one does), so it likely fails to mount root.
+KANSAS_VR_MODULES := $(DEVICE_PATH)/vendor_ramdisk_modules
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(KANSAS_VR_MODULES)/*.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(shell cat $(KANSAS_VR_MODULES)/modules.load)
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(shell cat $(KANSAS_VR_MODULES)/modules.load.recovery)
 
 # Kernel
 # Stock kernel is 5.15.189-android13-8-00018-... See kernel/README.md.
@@ -141,7 +152,6 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilts
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
-# TODO: vendor module list for first boot.
 
 # Verified boot
 # Stock chain (vbmeta_a/_b, vbmeta_system_a/_b dumped 11/30/2026): SHA256_RSA2048,

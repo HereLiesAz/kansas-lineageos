@@ -12,3 +12,10 @@ out/
 # proinfo and protect* hold IMEI and radio calibration data.
 *.img
 *.bin
+
+# dtbo.img is a committed prebuilt (GPL dtb overlay), not a partition dump.
+!device/motorola/kansas/prebuilts/dtbo.img
+
+# twrp_vendor_boot.img is a committed prebuilt: RomLord's TWRP, byte-identical to the
+# published download, not a dump of this phone (no IMEI or calibration data).
+!device/motorola/kansas/prebuilts/twrp_vendor_boot.img

@@ -92,8 +92,9 @@ by RomLord14495. It is installed in `vendor_boot_a`: recovery lives in the
 dumped `vendor_boot_a_1.img` contains TWRP strings in that ramdisk.
 
 - Dump SHA-256: `10fbe44a410c7f073c69f4520350619eeeebd3af57fde2f2c07bdf2877e6a9d8`.
-- Lineage's own recovery is not used. The TWRP `vendor_boot` is a prebuilt flash
-  step, not a build output.
+- Default recovery is TWRP, already in `vendor_boot_a` (a prebuilt flash, not a build
+  output). Lineage's own, built into `vendor_boot.img`, is the opt-in. Flashing it
+  replaces this dump.
 - No clean stock `vendor_boot` exists in this repo's inputs. Extract one from
   factory firmware for `W1VK36H.9-12-12-2`.
 
@@ -181,7 +182,7 @@ Not committed (`.gitignore:13-14`). Pre-unlock firmware per the owner.
 - Footer fingerprint `motorola/kansas_g_hal/kansas:13/W1VKS36H.9-12-12/29757`, patch 2026-07-01. Phone is `W1VK36H.9-12-12-2/9e129`, patch 2026-09-01.
 - `vendor_boot`, `init_boot`, `dtbo`: `sha256(salt ‖ first N bytes)` does NOT match the `vbmeta_a` descriptors. Different build, so not verified stock for the phone. `boot.img` differs from `boot_a` only in the AVB footer and padding: the first 21569536 bytes (the kernel region hashed by both vbmeta files) are byte-identical, so the kernel is the same in both builds.
 - Its `vendor_boot` is a real stock image: header v4, `dtb_size` 183159 (dtb byte-identical to TWRP's), lz4-legacy ramdisk 27593771 B.
-- Its ramdisk cpio has `modules.load`, `modules.load.recovery` and about 196 `.ko` names (regex count, approximate). TWRP's platform ramdisk entry has zero. So the stock `vendor_boot` carries early modules; a Lineage `vendor_boot` build needs them, and the TWRP image cannot supply them.
+- Its ramdisk cpio has `modules.load`, `modules.load.recovery` and about 196 `.ko` names (regex count, approximate). TWRP's platform ramdisk entry has zero. So the stock `vendor_boot` carries early modules; a Lineage `vendor_boot` build may need them (unverified: the TWRP image has none and the phone appears to boot with it).
 - Usable as a module-list and layout reference. Not usable as a flash image.
 
 ## Boot state and slot `_b` (11/30/2026)

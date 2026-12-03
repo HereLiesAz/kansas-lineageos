@@ -50,7 +50,9 @@ dump's AVB footer, which is stale stock metadata.
   It does not stop a person flashing by hand with `fastboot` or `dd`.
 - `init_boot` is not in that list, so an OTA keeps Magisk and the autoboot script.
   Whether Lineage boots on the stock `init_boot` ramdisk is untested.
-- `vendor_boot` holds TWRP. Do not flash a Lineage-built `vendor_boot.img`.
+- `vendor_boot` holds TWRP and stays that way by default. The Lineage-built
+  `vendor_boot.img` (Lineage Recovery) is the opt-in and likely fails to mount root
+  (README Blockers, item 3). Back up `vendor_boot_a` before any flash.
 
 ## Slot switch
 
