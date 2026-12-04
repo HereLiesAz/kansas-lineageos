@@ -46,13 +46,14 @@ and their init rc / vintf files inside `system_ext.img` (erofs mounted and liste
 `scripts/patch-system-ext-hidl.sh` is therefore only a fallback for trees without that block.
 The rebuilt images have not been booted yet; the booted image was the hand-patched one.
 
-## ext4 system partitions (12/04/2026)
+## ext4 system_ext and product (12/04/2026)
 
-`system`, `system_ext` and `product` were erofs, copied from stock's format
-(`BoardConfig.mk`), which is read-only whatever the partition size. They are now ext4
-with reserved free space (build exit 0, 1:31:14; images mount read-only and show
-about 520 MB, 254 MB, 520 MB free). The ext4 images have not been booted yet.
-No Google apps are part of this build.
+`system`, `system_ext` and `product` were erofs, copied from stock's format; erofs is
+read-only whatever the partition size. `system_ext` and `product` are now ext4 with
+reserved free space (192 MiB, 224 MiB); `system` stays erofs. A first attempt with ext4
+`system` and 256-512 MiB reserves did not fit in `super` (slot A's stock `product` takes
+3.8 GB). Images built with the reserves above mount read-only with about 188 MB and
+220 MB free. They have not been booted yet. No Google apps are part of this build.
 
 ## Factory reset protection after `fastboot -w`
 

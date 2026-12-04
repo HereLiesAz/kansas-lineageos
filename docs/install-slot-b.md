@@ -48,11 +48,14 @@ Read the warnings first.
    fastboot resize-logical-partition system_ext_b <size of the image in bytes>
    fastboot flash system_ext_b system_ext.img
    ~~~
-   `system`, `system_ext` and `product` are ext4 with reserved free space (about
-   500 MB, 250 MB, 500 MB; `BoardConfig.mk`), so zips flashed from recovery can write
-   to them. They are Android sparse images: the partition size is the unsparsed size
-   (`simg2img image.img raw.img`, then the byte size of `raw.img`), not the file size.
-   Build of 12/04/2026: system 1423441920, system_ext 724201472, product 1039069184.
+   `system` is erofs. `system_ext` and `product` are ext4 with reserved free space (192 MiB
+   and 224 MiB, `BoardConfig.mk`), so zips flashed from recovery can write to them. Slot B
+   has 2636902400 bytes in `super` (`lpdump` in TWRP); larger reserves do not fit and
+   `create-logical-partition` fails with "Not enough space for partition". ext4 images are
+   Android sparse images: the partition size is the unsparsed size (`simg2img image.img
+   raw.img`, then the byte size of `raw.img`). Sizes of the 12/04/2026 layout: system
+   588861440 (erofs), system_ext 657092608, product 737034240. Flash `system_b` first (it
+   shrinks and frees room), then create `system_ext_b` and `product_b`.
    vendor, vendor_dlkm and system_dlkm stay erofs (copied from slot A).
    If a flash fails with `remote: 'No such file or directory'` (seen on `system_ext_b`
    after a resize, also after rebooting fastbootd), the partition was left read-only in

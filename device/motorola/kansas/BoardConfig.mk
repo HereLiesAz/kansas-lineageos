@@ -52,19 +52,20 @@ BOARD_USES_SYSTEM_DLKMIMAGE := true
 BOARD_USES_VENDOR_DLKMIMAGE := true
 TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
-# fstab lists erofs and ext4, but `mount` (11/30/2026) shows all six logical
-# partitions mounted as erofs.
-# system, system_ext and product are ext4 with reserved free space so that
-# zips flashed from recovery (e.g. user-chosen add-ons) can write to them; erofs
-# is read-only whatever its size. vendor and the dlkm images stay erofs (they are
-# copied from stock slot A). Sizes are a starting point, not measured needs.
-BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+# The vendor fstab lists erofs and ext4 for system, system_ext and product, so the
+# formats can differ per partition. Stock mounts all six as erofs (`mount`, 11/30/2026).
+# system stays erofs (compressed). system_ext and product are ext4 with reserved free
+# space so zips flashed from recovery can write to them; erofs is read-only whatever its
+# size. vendor and the dlkm images stay erofs (copied from slot A).
+# Slot B has 2636902400 bytes in super (lpdump, 12/04/2026): vendor set 567750656 +
+# system 588861440 + system_ext 657092608 + product 737034240 = 2550738944. Larger
+# reserves do not fit; the build before these values failed with "Not enough space".
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 536870912
-BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 268435456
-BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 536870912
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 201326592
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 234881024
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 # No odm partition. /vendor/odm exists as a directory inside vendor (contains etc).
