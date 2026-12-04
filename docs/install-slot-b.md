@@ -101,12 +101,16 @@ unverified: see `docs/known-issues.md`.
 
 ## GApps (optional, not part of the build)
 
-The ROM ships no Google apps. If you want them, use **LiteGapps superlite** (arm64, 16.0) and
-the script, from the phone in TWRP on slot B:
+The ROM ships no Google apps. If you want them, use **LiteGapps superlite** (arm64, 16.0).
+The script runs on the phone, in TWRP on slot B. Push it and the zip, then run it:
 
 ~~~
-.\scripts\install-gapps.ps1 -Zip C:\path\LiteGapps-superlite-arm64-16.0-YYYYMMDD-official.zip
+adb push scripts/install-gapps.sh /tmp/
+adb push LiteGapps-superlite-arm64-16.0-YYYYMMDD-official.zip /tmp/
+adb shell sh /tmp/install-gapps.sh /tmp/LiteGapps-superlite-arm64-16.0-YYYYMMDD-official.zip
 ~~~
+
+`/tmp` is RAM and works when `/sdcard` is not decrypted.
 
 Superlite only. Its payload is about 271 MB into `/product` (GmsCore 176.6 MB, Phonesky
 88.9 MB, two sync adapters) plus about 1 MB into `/system_ext`. The other variants (user,
