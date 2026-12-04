@@ -54,10 +54,17 @@ TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 # fstab lists erofs and ext4, but `mount` (11/30/2026) shows all six logical
 # partitions mounted as erofs.
-BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
-BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
+# system, system_ext and product are ext4 with reserved free space so that
+# zips flashed from recovery (e.g. user-chosen add-ons) can write to them; erofs
+# is read-only whatever its size. vendor and the dlkm images stay erofs (they are
+# copied from stock slot A). Sizes are a starting point, not measured needs.
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
-BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 536870912
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 268435456
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 536870912
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 # No odm partition. /vendor/odm exists as a directory inside vendor (contains etc).

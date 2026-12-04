@@ -48,6 +48,12 @@ Read the warnings first.
    fastboot resize-logical-partition system_ext_b <size of the image in bytes>
    fastboot flash system_ext_b system_ext.img
    ~~~
+   `system`, `system_ext` and `product` are ext4 with reserved free space (about
+   500 MB, 250 MB, 500 MB; `BoardConfig.mk`), so zips flashed from recovery can write
+   to them. They are Android sparse images: the partition size is the unsparsed size
+   (`simg2img image.img raw.img`, then the byte size of `raw.img`), not the file size.
+   Build of 12/04/2026: system 1423441920, system_ext 724201472, product 1039069184.
+   vendor, vendor_dlkm and system_dlkm stay erofs (copied from slot A).
    If a flash fails with `remote: 'No such file or directory'` (seen on `system_ext_b`
    after a resize, also after rebooting fastbootd), the partition was left read-only in
    group `main_b`. Recreate it, then flash. This deletes only that partition:

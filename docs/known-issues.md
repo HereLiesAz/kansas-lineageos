@@ -45,3 +45,21 @@ exit 0, 1:57:58) with the `device.mk` HIDL block produces
 and their init rc / vintf files inside `system_ext.img` (erofs mounted and listed).
 `scripts/patch-system-ext-hidl.sh` is therefore only a fallback for trees without that block.
 The rebuilt images have not been booted yet; the booted image was the hand-patched one.
+
+## ext4 system partitions (12/04/2026)
+
+`system`, `system_ext` and `product` were erofs, copied from stock's format
+(`BoardConfig.mk`), which is read-only whatever the partition size. They are now ext4
+with reserved free space (build exit 0, 1:31:14; images mount read-only and show
+about 520 MB, 254 MB, 520 MB free). The ext4 images have not been booted yet.
+No Google apps are part of this build.
+
+## Factory reset protection after `fastboot -w`
+
+`fastboot -w` leaves the `frp` partition alone. If it holds an account lock from the
+stock slot, the package installer refuses every install ("Can't install packages while
+in secure FRP"; `PackageInstallerSession.java:2579` reads
+`PersistentDataBlockManager.isFactoryResetProtectionActive()`). The global setting
+`secure_frp_mode` is not what it checks. Bootloader `fastboot erase frp` was refused
+on this device ("erase permission denied"); zeroing the 1 MiB partition from TWRP is the
+route to try. Whether the PIN failure shares this cause is untested.
