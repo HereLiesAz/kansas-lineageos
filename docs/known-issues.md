@@ -1,0 +1,47 @@
+# Known issues and unverified hardware
+
+State on 12/04/2026, build `lineage_kansas-userdebug` 23.2, slot B.
+
+## Verified working
+
+Boot to setup wizard, Wi-Fi, Bluetooth (owner, 12/04/2026).
+
+## Not working or failing
+
+- **A new screen-lock PIN does not save.** Cause unknown. No log yet. Candidates, none
+  checked: the Trustonic gatekeeper/keymint path, SELinux denials. Next step: logcat
+  during a PIN attempt (USB debugging) or pstore after a reboot.
+- **eSIM does not work.** Lineage ships no eSIM profile manager (LPA), so nothing on the
+  phone can add or manage a profile. Inferred, not checked in a log. The decided direction:
+  no Google apps in this build. An open-source LPA installed as a privileged app is the
+  option (not done, not decided).
+- **Telephony beyond that, camera, audio, NFC, fingerprint, sensors:** not tested.
+
+## Seen in the boot log, impact unknown
+
+- `servicemanager`: "Could not find android.hardware.boot.IBootControl/default in the
+  VINTF manifest" (caller `vold`).
+- SELinux denials with no device policy: `batt_health` reading `default_prop`,
+  `system_suspend` reading sysfs, `vold_prepare_subdirs` `relabelfrom` on
+  `checkin_data_file`. Expect more until a device sepolicy exists.
+- `connsys` firmware is identical in both slots; nothing to flash for Wi-Fi/BT.
+
+## Build
+
+- **Proper HIDL build.** `device.mk` sets `PRODUCT_HIDL_ENABLED` and adds
+  `hwservicemanager`, `android.hidl.allocator@1.0-service`, `android.hidl.memory@1.0-impl`.
+  State: see the note at the end of this file; until it is confirmed, use
+  `scripts/patch-system-ext-hidl.sh`.
+- **Shared Lineage edit.** `patches/device_lineage_sepolicy-drop-duplicate-camera-aux-packagelist.patch`
+  edits a repository outside this one and is lost by `repo sync`. Rerun
+  `scripts/apply-patches.sh`.
+- Soong analysis of this tree needs more than 12 GB of RAM at times; a second run with
+  other WSL processes stopped finished where the first stalled for two hours.
+## HIDL build status (verified 12/04/2026)
+
+A full build of this tree (`lunch lineage_kansas-bp4a-userdebug`, `m systemimage systemextimage`,
+exit 0, 1:57:58) with the `device.mk` HIDL block produces
+`system_ext/bin/hwservicemanager`, `system_ext/bin/hw/android.hidl.allocator@1.0-service`
+and their init rc / vintf files inside `system_ext.img` (erofs mounted and listed).
+`scripts/patch-system-ext-hidl.sh` is therefore only a fallback for trees without that block.
+The rebuilt images have not been booted yet; the booted image was the hand-patched one.

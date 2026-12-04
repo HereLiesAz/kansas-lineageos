@@ -15,6 +15,17 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_ven
 # ro.product.first_api_level = 35
 PRODUCT_SHIPPING_API_LEVEL := 35
 
+# Stock vendor is Android 13 and HIDL-only. With shipping API level > 34 the build
+# omits hwservicemanager and the HIDL allocator/memory services, so every vendor HAL
+# blocks on hwservicemanager.ready (pstore 12/04/2026; docs/bringup-log.md, finding 3).
+# Declares android.hidl.manager in the framework manifest.
+# build/make/core/product.mk:325-330, build/make/core/soong_config.mk:684-689.
+PRODUCT_HIDL_ENABLED := true
+PRODUCT_PACKAGES += \
+    hwservicemanager \
+    android.hidl.allocator@1.0-service \
+    android.hidl.memory@1.0-impl
+
 # Stock vendor is vendor-ndk 33 (BoardConfig.mk:78; device compatibility matrix).
 # Lineage's framework manifest lists no vendor-ndk version unless it is requested,
 # so the OTA's VINTF check fails with "Vndk version 33 is not supported".

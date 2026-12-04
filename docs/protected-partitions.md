@@ -63,6 +63,11 @@ older build: `vbmeta_b` records boot patch level 2024-05-05, vendor and product
 2026-09-01 and `W1VK36H.9-12-12-2` in slot `_a`. Its rollback indexes are 9, against 22.
 Whether an install lands on `_b`, and with which `boot`, `vendor_boot` and `vendor`,
 is unverified on the owner's TWRP and Lineage install path.
+Update 12/04/2026: the slot-B install (`docs/install-slot-b.md`) copies this phone's
+slot-A firmware set into `_b` (including `lk`, `tee`, `md1img`, `connsys_*`; `_a` is never
+written), flashes the Lineage `init_boot` to `init_boot_b`, and flashes stock `vbmeta_a`
+into `vbmeta_b` with verity disabled (flags 1), which departs from keeping the vbmeta
+chain stock. That is what booted. It does not change the list above for `_a`.
 Before installing, check these on both slots, and keep the stock `md1img_a`
 backup and the patched `patched.padded.img` off the repository. `*.img` is ignored by
 `.gitignore:13`.

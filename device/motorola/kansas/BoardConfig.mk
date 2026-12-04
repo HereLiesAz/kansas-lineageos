@@ -90,6 +90,12 @@ BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
 # userdata and metadata are f2fs (fstab, 11/30/2026)
 TARGET_USERIMAGES_USE_F2FS := true
 
+# /metadata mount point in the system root. Without it first-stage init's SwitchRoot
+# cannot move the /metadata mount into the read-only erofs root and aborts
+# (pstore 12/04/2026: "Unable to move mount at '/metadata'").
+# system/core/rootdir/create_root_structure.mk:72. docs/bringup-log.md, finding 1.
+BOARD_USES_METADATA_PARTITION := true
+
 # Wi-Fi: MediaTek gen4m, /dev/wmtWifi present on the phone (11/30/2026).
 # Paths and WPA version mirror nevada (same SoC). TODO: nevada's
 # WIFI_FEATURE_*_11AX and WIFI_HAL_INTERFACE_COMBINATIONS are unverified on kansas.
