@@ -4,7 +4,7 @@
  Usage:  .\install-gapps.ps1 -Zip C:\path\LiteGapps-superlite-arm64-16.0-YYYYMMDD-official.zip
  Use superlite only. Other variants (user, pixel) and other packages (NikGapps core,
  MindTheGapps) need more room than slot B has and either abort or skip Google Play services
- (GmsCore), which leaves a Play Store that hangs the boot. Get the zip from
+ (GmsCore), which leaves a Play Store without Play services. Get the zip from
  https://litegapps.github.io . Writes nothing outside slot B.
  The ROM must have about 270 MB free in /product (see docs/install-slot-b.md); the script
  checks and stops before touching anything if it does not.
@@ -76,6 +76,6 @@ $play = Has 'product'    'priv-app/Phonesky/Phonesky.apk'
 $gsf  = Has 'system_ext' 'priv-app/GoogleServicesFramework/GoogleServicesFramework.apk'
 "GmsCore: $gms   Phonesky: $play   GoogleServicesFramework: $gsf"
 if (-not ($gms -and $play -and $gsf)) {
-  throw "Incomplete install. Do NOT boot: Play Store without Play services hangs the boot. Re-flash the slot B system set (docs/install-slot-b.md) to clear it."
+  throw "Incomplete install. Do NOT boot: Play Store without Play services may hang the boot. Re-flash the slot B system set (docs/install-slot-b.md) to clear it."
 }
 "Installed. Reboot to system from TWRP."

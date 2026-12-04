@@ -111,7 +111,7 @@ the script, from the phone in TWRP on slot B:
 Superlite only. Its payload is about 271 MB into `/product` (GmsCore 176.6 MB, Phonesky
 88.9 MB, two sync adapters) plus about 1 MB into `/system_ext`. The other variants (user,
 pixel) are larger. NikGapps core skipped GmsCore for lack of space (12/04/2026) and left a Play
-Store without Play services, which hangs the boot. The script stops before changing anything if
+Store without Play services; the boot then hung (cause not confirmed, no log of the hang). The script stops before changing anything if
 `/product` has less than about 270 MB free, and after installing it checks that GmsCore,
 Phonesky and GoogleServicesFramework are all present.
 
