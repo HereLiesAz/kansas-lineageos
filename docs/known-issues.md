@@ -65,3 +65,21 @@ in secure FRP"; `PackageInstallerSession.java:2579` reads
 `secure_frp_mode` is not what it checks. Bootloader `fastboot erase frp` was refused
 on this device ("erase permission denied"); zeroing the 1 MiB partition from TWRP is the
 route to try. Whether the PIN failure shares this cause is untested.
+
+## GApps on slot B (12/04/2026)
+
+Not part of the build; user-installed from TWRP. Findings:
+
+- NikGapps core (20250716) skipped GmsCore ("no space is left") but installed Phonesky
+  and GoogleServicesFramework, leaving Play Store without Play services. A boot with
+  that state hung; no log of the hang exists, so the cause is not confirmed.
+- An earlier boot logged system_server `Unknown source permission
+  com.google.android.gms.permission.ACTIVITY_RECOGNITION in static permissions` and
+  duplicate permission declarations.
+- LiteGapps superlite needs about 271 MB in `/product` and about 1.1 MB in `/system_ext`
+  and aborts with "Insufficient space on product" otherwise. `product` has about 16 MB
+  free. Fitting it takes about 290 MB free in `product` (about 125 MB of apps removed
+  from the build); not done, not decided.
+- A leftover `/system/addon.d/27-litegapps.sh` may remain on `system_b` from a failed run.
+- `scripts/install-gapps.sh` checks slot, name and free space before `twrp install`, and
+  verifies GmsCore, Phonesky and GoogleServicesFramework after.

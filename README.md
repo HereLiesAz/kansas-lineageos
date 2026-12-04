@@ -10,7 +10,7 @@ device, personal build. NetHunter is out of scope.
 | Device facts captured | Done: [docs/stock-layout.md](docs/stock-layout.md) |
 | Recovery | Default: TWRP (XDA, RomLord14495), in `vendor_boot`: see [docs/stock-layout.md](docs/stock-layout.md#recovery). Opt-in: Lineage Recovery, built into `vendor_boot.img` (likely fails to mount root as built: Blockers, item 3) |
 | Partition backup script | Written, not yet confirmed run: [scripts/backup-partitions.sh](scripts/backup-partitions.sh) |
-| Device tree | Builds system, system_ext and product images: [device/motorola/kansas](device/motorola/kansas). **Boots on slot B** (12/04/2026): [docs/install-slot-b.md](docs/install-slot-b.md), [docs/bringup-log.md](docs/bringup-log.md) |
+| Device tree | Builds ext4 system, system_ext and product images (erofs vendor set): [device/motorola/kansas](device/motorola/kansas). **Boots on slot B** (12/04/2026): [docs/install-slot-b.md](docs/install-slot-b.md), [docs/bringup-log.md](docs/bringup-log.md) |
 | Hardware | Wi-Fi and Bluetooth verified. Everything else unverified; PIN save and eSIM fail: [docs/known-issues.md](docs/known-issues.md) |
 | Kernel | Reuse the stock kernel from `boot_a` (verified): [kernel/README.md](kernel/README.md) |
 
@@ -77,7 +77,9 @@ for rollback, current platform-tools.
   ([docs/vintf.md](docs/vintf.md)).
 - Images are signed with the AOSP test keys.
 - Expect SELinux denials: there is no device sepolicy.
-- No Google apps, and none planned.
+- No Google apps ship in the build, and none are planned. Optional, user-run: LiteGapps
+  superlite via `scripts/install-gapps.sh` on the phone in TWRP. Space-limited; read
+  "GApps" in [docs/install-slot-b.md](docs/install-slot-b.md) first.
 
 ## Building
 
@@ -112,6 +114,7 @@ scripts/apply-patches.sh       apply patches/ to the shared Lineage tree
 scripts/pull-stock-hidl.sh     pull hwservicemanager pieces from your slot A (TWRP)
 scripts/patch-system-ext-hidl.sh  add them to the built system_ext
 scripts/pull-pstore.sh         read the last boot's log from TWRP
+scripts/install-gapps.sh       optional, runs on the phone in TWRP: LiteGapps superlite with space checks
 patches/                       edits to repositories outside this one
 device/motorola/kansas/        Lineage device tree skeleton
 kernel/                        stock-kernel reuse plan

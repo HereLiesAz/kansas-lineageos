@@ -64,6 +64,11 @@ previous boot, so pull it before booting again.
    `vold_prepare_subdirs` denied `relabelfrom` on `checkin_data_file`, a Motorola type
    Lineage's policy does not know. Fix: `fastboot -w` before first boot. `userdata` is
    shared with slot A, so this wipes A's data too.
+5. **erofs `system` blocked GApps installers.** LiteGapps aborted "Could not mount
+   /system R/W": erofs is read-only whatever the partition size. Fix: ext4 `system`,
+   `system_ext`, `product` with reserved free space (`BoardConfig.mk`; sizes fixed by
+   slot A's 3.8 GB stock `product`, which leaves 2,069,151,744 B for the three in slot
+   B's `super` room). See `docs/known-issues.md`.
 
 ## Not part of the fix
 
