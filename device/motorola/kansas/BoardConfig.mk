@@ -54,18 +54,20 @@ TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 # The vendor fstab lists erofs and ext4 for system, system_ext and product, so the
 # formats can differ per partition. Stock mounts all six as erofs (`mount`, 11/30/2026).
-# system stays erofs (compressed). system_ext and product are ext4 with reserved free
-# space so zips flashed from recovery can write to them; erofs is read-only whatever its
-# size. vendor and the dlkm images stay erofs (copied from slot A).
+# system, system_ext and product are ext4 with reserved free space so zips flashed from
+# recovery can write to them; erofs is read-only whatever its size, and GApps installers
+# abort when /system will not mount read-write (LiteGapps, 12/04/2026). vendor and the dlkm
+# images stay erofs (copied from slot A).
 # Slot B has 2636902400 bytes in super (lpdump, 12/04/2026): vendor set 567750656 +
-# system 588861440 + system_ext 657092608 + product 737034240 = 2550738944. Larger
-# reserves do not fit; the build before these values failed with "Not enough space".
-BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
+# system 1058496512 + system_ext 472518656 + product 518905856 = 2617671680 (19230720
+# spare). Larger reserves do not fit; an earlier build failed with "Not enough space".
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 201326592
-BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 234881024
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 171966464
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 16777216
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 16777216
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 # No odm partition. /vendor/odm exists as a directory inside vendor (contains etc).

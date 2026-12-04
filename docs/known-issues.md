@@ -49,11 +49,12 @@ The rebuilt images have not been booted yet; the booted image was the hand-patch
 ## ext4 system_ext and product (12/04/2026)
 
 `system`, `system_ext` and `product` were erofs, copied from stock's format; erofs is
-read-only whatever the partition size. `system_ext` and `product` are now ext4 with
-reserved free space (192 MiB, 224 MiB); `system` stays erofs. A first attempt with ext4
-`system` and 256-512 MiB reserves did not fit in `super` (slot A's stock `product` takes
-3.8 GB). Images built with the reserves above mount read-only with about 188 MB and
-220 MB free. They have not been booted yet. No Google apps are part of this build.
+read-only whatever the partition size. All three are now ext4 with reserved free space
+(164 MiB, 16 MiB, 16 MiB). `system` must be ext4 because GApps installers (LiteGapps,
+12/04/2026) abort when `/system` will not mount read-write. A first attempt with 256-512 MiB
+reserves did not fit in `super` (slot A's stock `product` takes 3.8 GB). About 150 MB is free
+in `system` and about 16 MB in each of the others. Not booted yet. No Google apps are part
+of this build.
 
 ## Factory reset protection after `fastboot -w`
 
