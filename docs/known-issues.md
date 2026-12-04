@@ -1,6 +1,6 @@
 # Known issues and unverified hardware
 
-State on 12/04/2026, build `lineage_kansas-userdebug` 23.2, slot B.
+State on 12/04/2026, build `lineage_kansas-userdebug` 23.2. Observed on slot B with the earlier layout.
 
 ## Verified working
 
@@ -30,8 +30,7 @@ Boot to setup wizard, Wi-Fi, Bluetooth (owner, 12/04/2026).
 
 - **Proper HIDL build.** `device.mk` sets `PRODUCT_HIDL_ENABLED` and adds
   `hwservicemanager`, `android.hidl.allocator@1.0-service`, `android.hidl.memory@1.0-impl`.
-  State: see the note at the end of this file; until it is confirmed, use
-  `scripts/patch-system-ext-hidl.sh`.
+  State: verified, see "HIDL build status" below.
 - **Shared Lineage edit.** `patches/device_lineage_sepolicy-drop-duplicate-camera-aux-packagelist.patch`
   edits a repository outside this one and is lost by `repo sync`. Rerun
   `scripts/apply-patches.sh`.
@@ -43,18 +42,17 @@ A full build of this tree (`lunch lineage_kansas-bp4a-userdebug`, `m systemimage
 exit 0, 1:57:58) with the `device.mk` HIDL block produces
 `system_ext/bin/hwservicemanager`, `system_ext/bin/hw/android.hidl.allocator@1.0-service`
 and their init rc / vintf files inside `system_ext.img` (erofs mounted and listed).
-`scripts/patch-system-ext-hidl.sh` is therefore only a fallback for trees without that block.
 The rebuilt images have not been booted yet; the booted image was the hand-patched one.
 
-## ext4 system_ext and product (12/04/2026)
+## ext4 system, system_ext and product (12/04/2026)
 
 `system`, `system_ext` and `product` were erofs, copied from stock's format; erofs is
 read-only whatever the partition size. All three are now ext4 with reserved free space
-(164 MiB, 16 MiB, 16 MiB). `system` must be ext4 because GApps installers (LiteGapps,
-12/04/2026) abort when `/system` will not mount read-write. A first attempt with 256-512 MiB
-reserves did not fit in `super` (slot A's stock `product` takes 3.8 GB). About 150 MB is free
-in `system` and about 16 MB in each of the others. Not booted yet. No Google apps are part
-of this build.
+(512 MiB, 128 MiB, 512 MiB). `system` must be ext4 because GApps installers (LiteGapps,
+12/04/2026) abort when `/system` will not mount read-write. The first layout (164, 16, 16
+MiB) fit slot B alone. The both-slot install needs the other slot's stock `product` gone,
+so slot A's stock system set is erased. Sizes: `docs/install-general.md`. Not booted in this
+layout yet. No Google apps are part of this build.
 
 ## Factory reset protection after `fastboot -w`
 
@@ -66,7 +64,7 @@ in secure FRP"; `PackageInstallerSession.java:2579` reads
 on this device ("erase permission denied"); zeroing the 1 MiB partition from TWRP is the
 route to try. Whether the PIN failure shares this cause is untested.
 
-## GApps on slot B (12/04/2026)
+## GApps (12/04/2026)
 
 Not part of the build; user-installed from TWRP. Findings:
 
@@ -77,9 +75,8 @@ Not part of the build; user-installed from TWRP. Findings:
   com.google.android.gms.permission.ACTIVITY_RECOGNITION in static permissions` and
   duplicate permission declarations.
 - LiteGapps superlite needs about 271 MB in `/product` and about 1.1 MB in `/system_ext`
-  and aborts with "Insufficient space on product" otherwise. `product` has about 16 MB
-  free. Fitting it takes about 290 MB free in `product` (about 125 MB of apps removed
-  from the build); not done, not decided.
+  and aborts with "Insufficient space on product" otherwise. The old layout left about
+  16 MB free in `product`; the both-slot layout leaves 512 MiB. Not yet tried on it.
 - A leftover `/system/addon.d/27-litegapps.sh` may remain on `system_b` from a failed run.
 - `scripts/install-gapps.sh` checks slot, name and free space before `twrp install`, and
   verifies GmsCore, Phonesky and GoogleServicesFramework after.

@@ -23,7 +23,7 @@ previous boot, so pull it before booting again.
   a hashtree descriptor for stock `product`; Lineage's images have no AVB footers, so
   init logged dm-verity "Hash device is too small". Flags 1 (`--disable-verity`) make
   init skip hashtree setup and mount plain. That is why the install flashes `vbmeta_b`
-  with verity disabled (`docs/install-slot-b.md`). It is necessary, not sufficient.
+  with verity disabled (`docs/install-general.md`). It is necessary, not sufficient.
 - Missing vendor libraries: a scan of every vendor ELF's NEEDED entries found no real gap
   against Lineage's system plus the vndk v33 APEX (162 libraries, identical in A and B).
 - SELinux policy compilation: init compiled and loaded the policy on slot B.
@@ -54,9 +54,8 @@ previous boot, so pull it before booting again.
    `hwservicemanager`, `android.hidl.allocator@1.0-service`,
    `android.hidl.memory@1.0-impl` in `PRODUCT_PACKAGES` (`device.mk`;
    `build/make/core/product.mk:325-330`, `soong_config.mk:684-689`). The first boot that got
-   past this used stock's own binaries injected into `system_ext`
-   (`scripts/patch-system-ext-hidl.sh`); see `docs/known-issues.md` for whether the build
-   now produces them.
+   past this used stock's own binaries injected into `system_ext`; the
+   build now produces them (`docs/known-issues.md`, HIDL build status).
 4. **Dirty `/data` triggered a factory-reset reboot.** With slot A's old `/data` still in
    place the system booted fully, then `com.android.phone` crashed repeatedly
    (`/data/user_de/0/com.android.providers.telephony/databases` missing, "mkdir failed:
