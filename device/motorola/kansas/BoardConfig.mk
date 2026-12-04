@@ -58,16 +58,21 @@ TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 # recovery can write to them; erofs is read-only whatever its size, and GApps installers
 # abort when /system will not mount read-write (LiteGapps, 12/04/2026). vendor and the dlkm
 # images stay erofs (copied from slot A).
-# Slot B has 2636902400 bytes in super (lpdump, 12/04/2026): vendor set 567750656 +
-# system 1058496512 + system_ext 472518656 + product 518905856 = 2617671680 (19230720
-# spare). Larger reserves do not fit; an earlier build failed with "Not enough space".
+# General install (docs/install-general.md): the build goes into the active slot and keeps
+# the phone's own vendor set (567750656 B). Room for the three images = group max
+# 8352956416 - 567750656 = 7785205760 B (7203442688 B if stock system_b, 581763072 B, is
+# kept). Reserves below give system 1423400960 + system_ext 589959168 + product 1575870464
+# = 3589230592 B; spare 4195975168 B (3614212096 B with system_b kept). Free space after a fresh flash:
+# system 512 MiB, system_ext 128 MiB, product 1 GiB (LiteGapps superlite needs ~271 MB in
+# product). Not natively built or booted yet. The slot B layout (2636902400 B of room) does
+# not fit these sizes; see docs/install-slot-b.md.
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 171966464
-BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 16777216
-BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 16777216
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 536870912
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 134217728
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 1073741824
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 # No odm partition. /vendor/odm exists as a directory inside vendor (contains etc).

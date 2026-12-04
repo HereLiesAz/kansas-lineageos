@@ -1,5 +1,9 @@
 # Install on slot B (verified on hardware, 12/04/2026)
 
+Legacy dual-boot flow. For a normal install see `docs/install-general.md`. The current
+`BoardConfig.mk` layout (3.59 GB of images) does not fit slot B's 2.64 GB of room in
+`super`; this flow needs the old reserves (164 MiB, 16 MiB, 16 MiB).
+
 This is the procedure that booted Lineage 23.2 on the owner's XT2513-1 (stock
 `W1VKS36H.9-12-12`, patched `lk`). It installs into slot `_b` and leaves slot `_a` stock.
 Read the warnings first.

@@ -103,13 +103,15 @@ step is being finished.
 ~~~
 docs/stock-layout.md           device facts, each marked verified or TODO
 docs/protected-partitions.md   partitions carrying owner patches; never flash list
-docs/install-slot-b.md         the install that booted, with warnings
+docs/install-general.md        general install on the active slot (not yet run end to end)
+docs/install-slot-b.md         legacy dual-boot install that booted, with warnings
 docs/bringup-log.md            why it looped and what fixed each stage
 docs/known-issues.md           what works, what fails, what is unverified
 scripts/backup-partitions.sh   Termux (root) backup of identity and boot partitions
 scripts/extract-prebuilts.sh     regenerate kernel, dtb and dtbo from stock firmware
 scripts/dump-slot-a.ps1        dump slot A over adb with root (install step 2)
-scripts/flash-slot-b.ps1       flash slot B only, from the dump and the build
+scripts/flash-slot-b.ps1       legacy: flash slot B only, from the dump and the build
+scripts/flash-general.ps1      flash the active slot (system, system_ext, product, init_boot, vbmeta)
 scripts/apply-patches.sh       apply patches/ to the shared Lineage tree
 scripts/pull-stock-hidl.sh     pull hwservicemanager pieces from your slot A (TWRP)
 scripts/patch-system-ext-hidl.sh  add them to the built system_ext
