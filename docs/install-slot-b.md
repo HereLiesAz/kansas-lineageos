@@ -98,3 +98,24 @@ Add `printk.devkmsg=on` to the `vendor_boot` header cmdline to see init's error 
 
 Boots to the Lineage setup wizard on slot B. Wi-Fi and Bluetooth work. Everything else is
 unverified: see `docs/known-issues.md`.
+
+## GApps (optional, not part of the build)
+
+The ROM ships no Google apps. If you want them, use **LiteGapps superlite** (arm64, 16.0) and
+the script, from the phone in TWRP on slot B:
+
+~~~
+.\scripts\install-gapps.ps1 -Zip C:\path\LiteGapps-superlite-arm64-16.0-YYYYMMDD-official.zip
+~~~
+
+Superlite only. Its payload is about 271 MB into `/product` (GmsCore 176.6 MB, Phonesky
+88.9 MB, two sync adapters) plus about 1 MB into `/system_ext`. The other variants (user,
+pixel) are larger. NikGapps core skipped GmsCore for lack of space (12/04/2026) and left a Play
+Store without Play services, which hangs the boot. The script stops before changing anything if
+`/product` has less than about 270 MB free, and after installing it checks that GmsCore,
+Phonesky and GoogleServicesFramework are all present.
+
+The layout in this document leaves 16 MB free in `/product`, so the script stops there until the
+build is resized (about 290 MB free in `/product`, which needs about 125 MB of apps removed from
+the build). Open item: that resize has not been done.
+
