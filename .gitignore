@@ -19,3 +19,14 @@ out/
 # twrp_vendor_boot.img is a committed prebuilt: RomLord's TWRP, byte-identical to the
 # published download, not a dump of this phone (no IMEI or calibration data).
 !device/motorola/kansas/prebuilts/twrp_vendor_boot.img
+
+# release/ holds the four built images a user flashes (system, system_ext, product,
+# init_boot) plus SHA256SUMS.txt. They are build outputs, not dumps: nothing from a phone.
+# Anything else in release/ stays ignored.
+!release/
+release/*
+!release/SHA256SUMS.txt
+!release/system.img
+!release/system_ext.img
+!release/product.img
+!release/init_boot.img
