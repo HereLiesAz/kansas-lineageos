@@ -50,8 +50,8 @@ The rebuilt images have not been booted yet; the booted image was the hand-patch
 read-only whatever the partition size. All three are now ext4 with reserved free space
 (512 MiB, 128 MiB, 512 MiB). `system` must be ext4 because GApps installers (LiteGapps,
 12/04/2026) abort when `/system` will not mount read-write. The first layout (164, 16, 16
-MiB) fit slot B alone. The both-slot install needs the other slot's stock `product` gone,
-so slot A's stock system set is erased. Sizes: `docs/install-general.md`. Not booted in this
+MiB) fit slot B alone. The install writes one fresh `super` for both slots, so no stock
+`product` is left in it. Sizes: `docs/install-general.md`. Not booted in this
 layout yet. No Google apps are part of this build.
 
 ## Factory reset protection after `fastboot -w`

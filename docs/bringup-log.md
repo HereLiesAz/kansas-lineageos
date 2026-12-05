@@ -22,8 +22,8 @@ previous boot, so pull it before booting again.
   failure point moved as other faults were fixed. With flags 0, stock `vbmeta_a` carries
   a hashtree descriptor for stock `product`; Lineage's images have no AVB footers, so
   init logged dm-verity "Hash device is too small". Flags 1 (`--disable-verity`) make
-  init skip hashtree setup and mount plain. That is why the install flashes `vbmeta_b`
-  with verity disabled (`docs/install-general.md`). It is necessary, not sufficient.
+  init skip hashtree setup and mount plain. That is why the install flashes `vbmeta`
+  with verity disabled on both slots (`docs/install-general.md`). It is necessary, not sufficient.
 - Missing vendor libraries: a scan of every vendor ELF's NEEDED entries found no real gap
   against Lineage's system plus the vndk v33 APEX (162 libraries, identical in A and B).
 - SELinux policy compilation: init compiled and loaded the policy on slot B.

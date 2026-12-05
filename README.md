@@ -10,7 +10,7 @@ device, personal build. NetHunter is out of scope.
 | Device facts captured | Done: [docs/stock-layout.md](docs/stock-layout.md) |
 | Recovery | Default: TWRP (XDA, RomLord14495), in `vendor_boot`: see [docs/stock-layout.md](docs/stock-layout.md#recovery). Opt-in: Lineage Recovery, built into `vendor_boot.img` (likely fails to mount root as built: Blockers, item 3) |
 | Partition backup script | Written, not yet confirmed run: [scripts/backup-partitions.sh](scripts/backup-partitions.sh) |
-| Device tree | Builds ext4 system, system_ext and product images (erofs vendor set): [device/motorola/kansas](device/motorola/kansas). Booted on slot B (12/04/2026, earlier layout). The both-slot install is written, not yet run end to end: [docs/install-general.md](docs/install-general.md), [docs/bringup-log.md](docs/bringup-log.md) |
+| Device tree | Builds ext4 system, system_ext and product images (erofs vendor set): [device/motorola/kansas](device/motorola/kansas). Booted on slot B (12/04/2026, earlier layout). The full-firmware install is written, not yet run on a phone: [docs/install-general.md](docs/install-general.md), [docs/bringup-log.md](docs/bringup-log.md) |
 | Hardware | Wi-Fi and Bluetooth verified. Everything else unverified; PIN save and eSIM fail: [docs/known-issues.md](docs/known-issues.md) |
 | Kernel | Reuse the stock kernel from `boot_a` (verified): [kernel/README.md](kernel/README.md) |
 
@@ -30,9 +30,8 @@ device, personal build. NetHunter is out of scope.
    likely fails to mount root. Not booted. A fix needs the stock platform ramdisk.
 4. Slot switch: an A/B install flips to the other slot. Slot `_b` was an older build
    (patch levels 2024-05-05 and 2025-08-01, rollback index 9 against 22). The install
-   replaces its firmware set with copies of slot `_a`'s from your own dump (so `md1img_b`
-   is a copy of the patched `md1img_a`) and flashes the Lineage `init_boot` to both slots
-   ([docs/install-general.md](docs/install-general.md)). See
+   flashes the stock firmware set to both slots, builds one `super` for both, and flashes
+   the Lineage `init_boot` to both ([docs/install-general.md](docs/install-general.md)). See
    [docs/protected-partitions.md](docs/protected-partitions.md).
 
 ## Install model
@@ -48,14 +47,13 @@ default; replacing it with Lineage Recovery is opt-in (see below).
 
 ## Install
 
-[docs/install-general.md](docs/install-general.md): dump your own slot A
-(`scripts/dump-slot-a.sh` or `.bat`), then flash both slots
-(`scripts/flash-general.sh` or `.bat`). Not yet run end to end. It erases slot A's stock
-system set and, with `--wipe`, `userdata`. Read the warnings there first; one step copies
-protected partitions from your own slot A into `_b`. Needs an already-unlocked XT2513-1 on
-stock `W1VKS36H.9-12-12`, a partition backup
-([scripts/backup-partitions.sh](scripts/backup-partitions.sh)), the stock firmware zip
-for rollback, current platform-tools.
+[docs/install-general.md](docs/install-general.md): `scripts/flash-firmware.sh` takes the
+official Motorola firmware zip for your XT2513 and the release images, builds a `super`
+for both slots and flashes everything from the bootloader. Not yet run on a phone. It
+erases `userdata`, `metadata` and `frp`, and leaves `lk`, the modem and all identity and
+calibration partitions alone. Needs an unlocked XT2513-1, a partition backup
+([scripts/backup-partitions.sh](scripts/backup-partitions.sh)), current platform-tools,
+`lpmake`, `lpunpack`, `simg2img` and `img2simg`.
 
 - Rollback to slot A at any time: `fastboot --set-active=a`.
 - The `lineage_kansas-ota.zip` is not the install path. Its A/B payload targets the
@@ -105,13 +103,12 @@ step is being finished.
 ~~~
 docs/stock-layout.md           device facts, each marked verified or TODO
 docs/protected-partitions.md   partitions carrying owner patches; never flash list
-docs/install-general.md        install on both slots (written, not yet run end to end)
+docs/install-general.md        full firmware + Lineage install (written, not run on a phone)
 docs/bringup-log.md            why it looped and what fixed each stage
 docs/known-issues.md           what works, what fails, what is unverified
 scripts/backup-partitions.sh   Termux (root) backup of identity and boot partitions
 scripts/extract-prebuilts.sh     regenerate kernel, dtb and dtbo from stock firmware
-scripts/dump-slot-a.sh|.bat    dump your own slot A over adb (TWRP or root)
-scripts/flash-general.sh|.bat  flash Lineage into both slots from the images and your dump
+scripts/flash-firmware.sh       stock firmware + Lineage into both slots, from the bootloader
 scripts/apply-patches.sh       apply patches/ to the shared Lineage tree
 scripts/pull-pstore.sh         read the last boot's log from TWRP
 scripts/install-gapps.sh       optional, runs on the phone in TWRP: LiteGapps superlite with space checks
