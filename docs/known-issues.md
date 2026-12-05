@@ -62,7 +62,17 @@ in secure FRP"; `PackageInstallerSession.java:2579` reads
 `PersistentDataBlockManager.isFactoryResetProtectionActive()`). The global setting
 `secure_frp_mode` is not what it checks. Bootloader `fastboot erase frp` was refused
 on this device ("erase permission denied"); zeroing the 1 MiB partition from TWRP is the
-route to try. Whether the PIN failure shares this cause is untested.
+route to try. The PIN failure does not share this cause.
+
+## Screen lock refused (12/04/2026)
+
+`locksettings set-pin` failed because the Trustonic gatekeeper could not persist its
+storage: `mobicore` (TeeMcDaemon) has only read on `mnt_vendor_trustlet_file`
+(`/mnt/vendor/tzapp`, partition `tzapp_a`) and the stock image has no `TbStorage` there.
+Fix: create `/mnt/vendor/tzapp/TbStorage` from TWRP, labelled `mobicore_data_file`
+(rights granted in stock `vendor_sepolicy.cil`). Verified on slot a: set-pin succeeded and the
+SID became non-zero, label intact after reboot. Slot b and a full reflash are untested.
+`tzapp` is never written by the flash script. Steps in `install-general.md`.
 
 ## GApps (12/04/2026)
 

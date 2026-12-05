@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Full firmware + Lineage flash for Moto G 2025 (kansas, MT6835). Run with phone in bootloader (fastboot).
 # usage: flash-firmware.sh --firmware <official zip|extracted dir> --release <dir> [--work <dir>] [--yes]
-# Needs: fastboot unzip simg2img img2simg lpunpack lpmake
-# Always erased: userdata metadata frp debug_token.
+# Needs: adb fastboot unzip simg2img img2simg lpunpack lpmake
+# Always erased: userdata metadata debug_token, and frp (erase, else zero-write; may need dd in TWRP).
 # Never touched: lk md1img preloader gpt efuse nvdata nvcfg nvram protect1 protect2 persist proinfo prodpersist seccfg expdb.
 set -euo pipefail
 FW=; REL=; WORK=; YES=0
@@ -11,7 +11,7 @@ while [ $# -gt 0 ]; do case "$1" in
   --work) WORK=$2; shift 2;; --yes) YES=1; shift;;
   *) echo "unknown arg $1" >&2; exit 2;; esac; done
 [ -n "$FW" ] && [ -n "$REL" ] || { echo "usage: $0 --firmware <zip|dir> --release <dir> [--work <dir>] [--yes]" >&2; exit 2; }
-for t in fastboot unzip simg2img img2simg lpunpack lpmake sha256sum; do
+for t in adb fastboot unzip simg2img img2simg lpunpack lpmake sha256sum; do
   command -v "$t" >/dev/null || { echo "missing tool: $t" >&2; exit 1; }; done
 WORK=${WORK:-$(pwd)/fw-work}; mkdir -p "$WORK"; FWD=$WORK/fw; mkdir -p "$FWD"
 SUPER_SIZE=8355053568; GROUP_MAX=8352956416
@@ -60,6 +60,15 @@ for s in a b; do
   fastboot --disable-verity --disable-verification flash vbmeta_$s "$FWD/vbmeta.img"
 done
 fastboot flash super "$WORK/super.img"
-for p in userdata metadata frp debug_token; do fastboot erase $p || echo "note: erase $p failed"; done
+for p in userdata metadata debug_token; do fastboot erase $p || echo "note: erase $p failed"; done
+# frp: erase is refused on this device ("erase permission denied"); try writing zeros.
+head -c 1048576 /dev/zero > "$WORK/frp.zero"
+fastboot erase frp || fastboot flash frp "$WORK/frp.zero" || \
+  echo "FRP NOT CLEARED. In TWRP run: adb shell dd if=/dev/zero of=/dev/block/by-name/frp bs=1M count=1"
 fastboot set_active a
-fastboot reboot
+fastboot reboot recovery
+# TWRP: TEE storage dir for the screen lock (mobicore is denied write on tzapp otherwise), clear frp, back to recovery.
+adb wait-for-recovery
+adb shell "mount /dev/block/by-name/tzapp_a /mnt/vendor/tzapp 2>/dev/null; mkdir -p /mnt/vendor/tzapp/TbStorage && chown system:system /mnt/vendor/tzapp/TbStorage && chmod 0770 /mnt/vendor/tzapp/TbStorage && chcon u:object_r:mobicore_data_file:s0 /mnt/vendor/tzapp/TbStorage; sync; umount /mnt/vendor/tzapp"
+adb shell dd if=/dev/zero of=/dev/block/by-name/frp bs=1M count=1
+adb reboot recovery

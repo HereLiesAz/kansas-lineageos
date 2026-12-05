@@ -44,7 +44,18 @@ the new layout.
    ~~~
    It checks hashes, unpacks the firmware, builds `super.img` (about 4.8 GB sparse, in
    `./fw-work`), asks for YES, writes both slots' firmware, `vendor_boot`, `init_boot` and
-   `vbmeta`, flashes `super`, erases the partitions above, sets slot A active and reboots.
+   `vbmeta`, flashes `super`, erases the partitions above, sets slot A active and reboots to TWRP.
+5. **TWRP, automatic.** After the reboot to TWRP the script creates `TbStorage` on `tzapp_a`
+   (needed for a screen lock; the PIN is refused without it), zeroes `frp`, and reboots to TWRP
+   again. Needs adb. By hand:
+   ~~~
+   adb shell mount /dev/block/by-name/tzapp_a /mnt/vendor/tzapp
+   adb shell "mkdir -p /mnt/vendor/tzapp/TbStorage && chown system:system /mnt/vendor/tzapp/TbStorage && chmod 0770 /mnt/vendor/tzapp/TbStorage && chcon u:object_r:mobicore_data_file:s0 /mnt/vendor/tzapp/TbStorage"
+   adb shell sync
+   adb shell umount /mnt/vendor/tzapp
+   adb shell dd if=/dev/zero of=/dev/block/by-name/frp bs=1M count=1
+   ~~~
+   Install GApps (below) now if you want them, then reboot to system.
    First boot takes 3 to 5 minutes.
 
 ## Space
