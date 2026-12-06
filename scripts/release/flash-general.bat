@@ -24,7 +24,7 @@ for %%A in (%2 %3) do (
 if "%DUMP%"=="" (echo usage: %~nx0 ^<dump folder^> [--wipe] [--yes] & exit /b 2)
 if not exist "%DUMP%\" (echo ERROR: dump folder not found & exit /b 2)
 
-set "PHYS=boot vendor_boot dtbo vbmeta_system md1img lk tee tzapp scp sspm mcupm spmfw gz dpm pi_img mcf_ota vcp connsys_bt connsys_gnss connsys_wifi logo"
+set "PHYS=boot vendor_boot dtbo vbmeta_system md1img lk tee scp sspm mcupm spmfw gz dpm pi_img mcf_ota vcp connsys_bt connsys_gnss connsys_wifi logo"
 set "VEND=vendor vendor_dlkm system_dlkm"
 for %%N in (%PHYS% %VEND% vbmeta) do if not exist "%DUMP%\%%N_a.img" (echo ERROR: missing %DUMP%\%%N_a.img & exit /b 2)
 

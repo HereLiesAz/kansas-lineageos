@@ -7,7 +7,7 @@
 #
 # Run from the folder holding SHA256SUMS.txt, system.img, system_ext.img, product.img,
 # init_boot.img. Needs YOUR OWN dump of slot A (the *_a.img files: boot, init_boot,
-# vendor_boot, dtbo, vbmeta, vbmeta_system, md1img, lk, tee, tzapp, scp, sspm, mcupm, spmfw,
+# vendor_boot, dtbo, vbmeta, vbmeta_system, md1img, lk, tee, scp, sspm, mcupm, spmfw,
 # gz, dpm, pi_img, mcf_ota, vcp, connsys_bt, connsys_gnss, connsys_wifi, logo, vendor,
 # vendor_dlkm, system_dlkm). Never use a dump from another phone.
 #
@@ -33,14 +33,14 @@ while [ $# -gt 0 ]; do
 done
 [ -d "$DUMP" ] || { echo "ERROR: --dump <folder> required" >&2; exit 2; }
 
-PHYS="boot vendor_boot dtbo vbmeta_system md1img lk tee tzapp scp sspm mcupm spmfw gz dpm pi_img mcf_ota vcp connsys_bt connsys_gnss connsys_wifi logo"
+PHYS="boot vendor_boot dtbo vbmeta_system md1img lk tee scp sspm mcupm spmfw gz dpm pi_img mcf_ota vcp connsys_bt connsys_gnss connsys_wifi logo"
 VEND="vendor vendor_dlkm system_dlkm"
 for n in $PHYS $VEND vbmeta; do
   [ -f "$DUMP/${n}_a.img" ] || { echo "ERROR: missing $DUMP/${n}_a.img" >&2; exit 2; }
 done
 sha256sum -c SHA256SUMS.txt
 
-ALLOW='^((system|system_ext|product|init_boot|vbmeta)_[ab]|(vendor|vendor_dlkm|system_dlkm|boot|vendor_boot|dtbo|vbmeta_system|md1img|lk|tee|tzapp|scp|sspm|mcupm|spmfw|gz|dpm|pi_img|mcf_ota|vcp|connsys_bt|connsys_gnss|connsys_wifi|logo)_b)$'
+ALLOW='^((system|system_ext|product|init_boot|vbmeta)_[ab]|(vendor|vendor_dlkm|system_dlkm|boot|vendor_boot|dtbo|vbmeta_system|md1img|lk|tee|scp|sspm|mcupm|spmfw|gz|dpm|pi_img|mcf_ota|vcp|connsys_bt|connsys_gnss|connsys_wifi|logo)_b)$'
 fb() {
   local i n=$#; local -a a=("$@")
   for ((i = 0; i < n - 1; i++)); do
