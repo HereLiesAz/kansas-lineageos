@@ -20,7 +20,7 @@ the new layout.
 ## Warnings
 
 - **Erases** `userdata`, `metadata`, `frp` and `debug_token`: all data and the Google
-  account lock. The script asks you to type YES.
+  account lock. The script asks y/n.
 - **Overwrites** both slots' firmware set, `boot`, `vendor_boot` (TWRP), `init_boot`
   (Lineage's), `vbmeta` (stock, verity and verification disabled) and `super`.
 - **Never writes** `lk`, `md1img` (modem), `preloader`, `efuse`, `gpt`, `seccfg`,
@@ -43,7 +43,7 @@ the new layout.
    scripts/flash-firmware.sh --firmware <firmware.zip> --release <release folder>
    ~~~
    It checks hashes, unpacks the firmware, builds `super.img` (about 4.8 GB sparse, in
-   `./fw-work`), asks for YES, writes both slots' firmware, `vendor_boot`, `init_boot` and
+   `./fw-work`), asks y/n, writes both slots' firmware, `vendor_boot`, `init_boot` and
    `vbmeta`, flashes `super`, erases the partitions above, sets slot A active and reboots to TWRP.
 5. **TWRP, automatic.** After the reboot to TWRP the script creates `TbStorage` on `tzapp_a`
    (needed for a screen lock; the PIN is refused without it), zeroes `frp`, and reboots to TWRP

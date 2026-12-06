@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Values from stock product overlay SystemUI__kansas_g_sys__auto_generated_rro_product: lets System UI draw its
+     protection around the punch-hole (centre 360,42 r 24) and keep content clear of the rounded corners. -->
+<resources>
+    <bool name="config_enableDisplayCutoutProtection">true</bool>
+    <string name="config_frontBuiltInDisplayCutoutProtection" translatable="false">M 336,42 a 24,24 0 1 0 48,0 a 24,24 0 1 0 -48,0 Z</string>
+    <dimen name="rounded_corner_content_padding">24px</dimen>
+</resources>

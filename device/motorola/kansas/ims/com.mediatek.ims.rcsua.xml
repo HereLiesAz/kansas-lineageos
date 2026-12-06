@@ -1,0 +1,6 @@
+<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<!-- Same declaration as stock system_ext/etc/permissions/com.mediatek.ims.rcsua.xml; the jar lives in /system/framework here. -->
+<permissions>
+    <library name=\"com.mediatek.ims.rcsua\"
+            file=\"/system/framework/com.mediatek.ims.rcsua.jar\" />
+</permissions>

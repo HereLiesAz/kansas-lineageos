@@ -1,0 +1,5 @@
+# The MediaTek IMS packages (com.mediatek.ims etc.) run as shared uid phone, so they get domain radio.
+# They read MediaTek properties that stock vendor property_contexts label vendor_default_prop;
+# private/domain.te grants that to non-core domains only. Observed as avc denials (open, getattr, map)
+# against vendor_default_prop with scontext=radio on the Lineage build, 12/05/2026.
+get_prop(radio, vendor_default_prop)

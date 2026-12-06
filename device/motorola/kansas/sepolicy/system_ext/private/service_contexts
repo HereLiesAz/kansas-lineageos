@@ -1,0 +1,6 @@
+# ImsService registers "mwis"; without a context it falls to default_android_service, which radio may not add.
+# radio_service is the type radio is already allowed to add (public/radio.te: add_service(radio, radio_service)).
+mwis u:object_r:radio_service:s0
+mtkIms u:object_r:radio_service:s0
+motoextims u:object_r:radio_service:s0
+capctrl u:object_r:radio_service:s0

@@ -120,6 +120,14 @@ kernel/                        stock-kernel reuse plan
 Never commit partition dumps. `nvram`, `nvdata`, `nvcfg`, `persist`, `proinfo`
 and `protect*` hold IMEI and calibration data.
 
+## Credits
+
+- TWRP for kansas: RomLord14495 (XDA).
+- SIM-lock modem patch: [Articfox291/kansas-modem-unlock](https://github.com/Articfox291/kansas-modem-unlock) (MIT). This project never writes `md1img`.
+- Bootloader unlocking (patched lk): [s0meguy1/kansas-unlock](https://github.com/s0meguy1/kansas-unlock) (MIT). This project never writes lk.
+- Optional GApps: LiteGapps.
+- LineageOS.
+
 ## Repository automation
 
 Automation comes from the central `HereLiesAz/workflows` catalog. See

@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "KansasPhoneOverlay",
+    theme: "KansasPhone",
+    product_specific: true,
+    sdk_version: "current",
+}

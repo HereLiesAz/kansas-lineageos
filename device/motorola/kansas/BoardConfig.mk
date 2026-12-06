@@ -190,3 +190,11 @@ BOOT_SECURITY_PATCH := 2026-09-01
 VENDOR_SECURITY_PATCH := 2026-09-01
 
 # No proprietary vendor tree: the stock vendor stays on the phone (README.md).
+
+# Policy for the MediaTek IMS stack (ims/ims.mk). Stock vendor policy is untouched.
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/motorola/kansas/sepolicy/system_ext/private
+
+# Stock vendor is Android 13 and its MediaTek props are labeled vendor_default_prop. The IMS packages run in domain
+# radio (coredomain) and must read them; Treble forbids that (private/property.te:164, public/property.te:353).
+# Disables the Treble sysprop neverallow compile check only; the allow lives in sepolicy/system_ext/private/radio_ims.te.
+BUILD_BROKEN_TREBLE_SYSPROP_NEVERALLOW := true

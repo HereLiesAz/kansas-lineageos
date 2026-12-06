@@ -27,7 +27,7 @@ for f in $PHYS; do [ -f "$FWD/$f.img" ] || echo "note: $f.img not in firmware, s
 
 echo "ERASES all user data, FRP and the Google account lock. Flashes both slots."
 echo "Keeps lk, modem (md1img), IMEI/calibration/persist and bootloader-unlock state."
-[ $YES = 1 ] || { read -rp "Type YES: " a; [ "$a" = YES ] || exit 1; }
+[ $YES = 1 ] || { read -r -n1 -p "Continue? (y/n) " a; echo; [ "${a,,}" = y ] || exit 1; }
 
 [ -f "$WORK/super.img" ] || {
   P=$WORK/parts; mkdir -p "$P"

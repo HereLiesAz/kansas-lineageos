@@ -1,0 +1,191 @@
+// MediaTek IMS stack from the phone's own stock firmware. The binaries are not in this repo:
+// scripts/extract-ims.sh pulls them from a stock-booted phone into ims/blobs/ (gitignored).
+// Stock puts mediatek-{carrier-config-manager,common,framework,ims-base} and moto-echolocateapi on
+// BOOTCLASSPATH (stock /system/etc/classpaths/bootclasspath.pb, dump 12/05/2026); the rest are added
+// the same way (installed in /system/framework: the generic system image rejects system_ext modules on the platform bootclasspath)
+// so every process that loads ImsService classes resolves them.
+
+java_library {
+    name: "kansas-ims-stubs",
+    srcs: ["stubs/**/*.java"],
+    sdk_version: "system_current",
+    installable: true,
+}
+
+dex_import {
+    name: "mediatek-carrier-config-manager",
+    jars: ["blobs/framework/mediatek-carrier-config-manager.jar"],
+}
+
+dex_import {
+    name: "mediatek-common",
+    jars: ["blobs/framework/mediatek-common.jar"],
+}
+
+dex_import {
+    name: "mediatek-framework",
+    jars: ["blobs/framework/mediatek-framework.jar"],
+}
+
+dex_import {
+    name: "mediatek-ims-base",
+    jars: ["blobs/framework/mediatek-ims-base.jar"],
+}
+
+dex_import {
+    name: "mediatek-ims-oem-plugin",
+    jars: ["blobs/framework/mediatek-ims-oem-plugin.jar"],
+}
+
+dex_import {
+    name: "mtk-telephony-common",
+    jars: ["blobs/framework/mtk-telephony-common.jar"],
+}
+
+dex_import {
+    name: "mtk-moto-ims-ext",
+    jars: ["blobs/framework/mtk-moto-ims-ext.jar"],
+}
+
+dex_import {
+    name: "mtk-moto-telephony-ext",
+    jars: ["blobs/framework/mtk-moto-telephony-ext.jar"],
+}
+
+// Stock declares this one as a <library> (system_ext/etc/permissions/com.mediatek.ims.rcsua.xml).
+dex_import {
+    name: "com.mediatek.ims.rcsua",
+    jars: ["blobs/framework/com.mediatek.ims.rcsua.jar"],
+}
+
+prebuilt_etc {
+    name: "com.mediatek.ims.rcsua.xml",
+    src: "com.mediatek.ims.rcsua.xml",
+    sub_dir: "permissions",
+}
+
+prebuilt_etc {
+    name: "com.mediatek.ims.config.xml",
+    src: "blobs/etc/sysconfig/com.mediatek.ims.config.xml",
+    sub_dir: "sysconfig",
+    system_ext_specific: true,
+}
+
+// Only the permission grants for the IMS packages are needed; stock's file also lists unrelated packages.
+prebuilt_etc {
+    name: "privapp-permissions-kansas-ims.xml",
+    src: "privapp-permissions-kansas-ims.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libimsma",
+    srcs: ["blobs/lib64/libimsma.so"],
+    system_ext_specific: true,
+    strip: { none: true },
+    check_elf_files: false,
+    shared_libs: [],
+}
+
+cc_prebuilt_library_shared {
+    name: "libimsma_adapt",
+    srcs: ["blobs/lib64/libimsma_adapt.so"],
+    system_ext_specific: true,
+    strip: { none: true },
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libimsma_rtp",
+    srcs: ["blobs/lib64/libimsma_rtp.so"],
+    system_ext_specific: true,
+    strip: { none: true },
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libimsma_socketwrapper",
+    srcs: ["blobs/lib64/libimsma_socketwrapper.so"],
+    system_ext_specific: true,
+    strip: { none: true },
+    check_elf_files: false,
+}
+
+// IMS packages run as shared uid android.uid.phone (1001), so they must carry Lineage's platform key.
+android_app_import {
+    name: "ImsService",
+    apk: "blobs/priv-app/ImsService/ImsService.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "ApmService",
+    apk: "blobs/priv-app/ApmService/ApmService.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "MtkCapCtrl",
+    apk: "blobs/priv-app/MtkCapCtrl/MtkCapCtrl.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "MtkGbaService",
+    apk: "blobs/priv-app/MtkGbaService/MtkGbaService.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "MtkTelephonyAssist",
+    apk: "blobs/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "RcsUaService",
+    apk: "blobs/priv-app/RcsUaService/RcsUaService.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "OP12Ims",
+    apk: "blobs/app/OP12Ims/OP12Ims.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "mediatek-res",
+    apk: "blobs/app/mediatek-res/mediatek-res.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+// Stub for the stock video-call JNI library; see ims/vt/vt_wrapper_stub.c.
+cc_library_shared {
+    name: "libmtk_vt_wrapper",
+    srcs: ["vt/vt_wrapper_stub.c"],
+    system_ext_specific: true,
+    cflags: ["-Wno-unused-parameter"],
+}

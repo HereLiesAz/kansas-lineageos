@@ -30,3 +30,6 @@ release/*
 !release/system_ext.img
 !release/product.img
 !release/init_boot.img
+
+# Stock MediaTek IMS blobs pulled by scripts/extract-ims.sh (Motorola/MediaTek property).
+device/motorola/kansas/ims/blobs/

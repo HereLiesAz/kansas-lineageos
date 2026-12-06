@@ -24,7 +24,13 @@ PRODUCT_HIDL_ENABLED := true
 PRODUCT_PACKAGES += \
     hwservicemanager \
     android.hidl.allocator@1.0-service \
-    android.hidl.memory@1.0-impl
+    android.hidl.memory@1.0-impl \
+    KansasFrameworksOverlay \
+    KansasPhoneOverlay \
+    KansasSystemUIOverlay \
+    OpenEUICC \
+    privapp_whitelist_im.angry.openeuicc.xml \
+    android.hardware.telephony.euicc.xml
 
 # Stock vendor is vendor-ndk 33 (BoardConfig.mk:78; device compatibility matrix).
 # Lineage's framework manifest lists no vendor-ndk version unless it is requested,
@@ -36,3 +42,12 @@ PRODUCT_EXTRA_VNDK_VERSIONS := 33
 
 # No proprietary vendor tree. Lineage's system, system_ext and product run on the
 # stock vendor already on the phone (README.md, Install model).
+
+# Telephony props the stock product build.prop sets and Lineage lacks (stock dump 12/04/2026).
+# default_network 26,26 enables NR (5G) in both slots; esim_slot_id 1 marks the eSIM slot.
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.telephony.default_network=26,26 \
+    ro.telephony.esim_slot_id=1
+
+# Stock MediaTek IMS stack (VoLTE/IMS PDN, needed for data on the eSIM).
+$(call inherit-product, device/motorola/kansas/ims/ims.mk)

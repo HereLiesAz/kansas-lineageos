@@ -1,0 +1,25 @@
+// OpenEUICC (im.angry.openeuicc, GPLv3, https://gitea.angry.im/PeterCxy/OpenEUICC) privileged build, so the eSIM profile
+// manager can add/enable/delete profiles. Prebuilt apk is the unsigned "divested" variant; re-signed here with the platform key
+// (the privileged euicc/carrier-privilege permissions need it). Native lib liblpac-jni.so is extracted from the apk.
+android_app_import {
+    name: "OpenEUICC",
+    apk: "OpenEUICC.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_im.angry.openeuicc.xml",
+    src: "privapp_whitelist_im.angry.openeuicc.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "android.hardware.telephony.euicc.xml",
+    src: "android.hardware.telephony.euicc.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

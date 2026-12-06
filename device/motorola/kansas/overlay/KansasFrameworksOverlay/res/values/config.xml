@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Center punch-hole, display 720x1604 px. The stock vendor overlay
+     (MotoFrameworkResOverlayDeviceConfigKansas) blanks config_mainBuiltInDisplayCutout,
+     so System UI drew under the camera. This product overlay outranks it.
+     Geometry (hole centre 360,42 r 24), status bar heights and the 65 px corner radius
+     are the values in the stock product overlays framework-res__kansas_g_sys and
+     SystemUI__kansas_g_sys (config_frontBuiltInDisplayCutoutProtection, status_bar_height*,
+     real_rounded_corner_radius, rounded_corner_content_padding). -->
+<resources>
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 336,42 a 24,24 0 1,0 48,0 a 24,24 0 1,0 -48,0 Z</string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">M 336,18 h 48 v 48 h -48 Z</string>
+    <dimen name="status_bar_height">35dp</dimen>
+    <dimen name="status_bar_height_portrait">35dp</dimen>
+    <dimen name="status_bar_height_landscape">28dp</dimen>
+    <dimen name="rounded_corner_radius">65px</dimen>
+    <dimen name="rounded_corner_radius_top">65px</dimen>
+    <dimen name="rounded_corner_radius_bottom">65px</dimen>
+    <dimen name="rounded_corner_content_padding">24px</dimen>
+
+    <!-- Telephony: stock product overlay MotoFrameworkResOverlayMTKCommon (priority 7) sets the three service
+         pairs below and Lineage lacks it; com.mediatek.telephony is MtkTelephonyAssist.
+         -->
+    <string name="config_qualified_networks_service_class" translatable="false">com.mediatek.telephony.MtkQualifiedNetworksService</string>
+    <string name="config_qualified_networks_service_package" translatable="false">com.mediatek.telephony</string>
+    <string name="config_wlan_data_service_class" translatable="false">com.mediatek.telephony.IwlanDataService</string>
+    <string name="config_wlan_data_service_package" translatable="false">com.mediatek.telephony</string>
+    <string name="config_wlan_network_service_class" translatable="false">com.mediatek.telephony.IWlanNetworkService</string>
+    <string name="config_wlan_network_service_package" translatable="false">com.mediatek.telephony</string>
+
+    <!-- IMS: stock sets these (framework-res__kansas_g_sys); without them ImsManager reports available=false,
+         MMTEL has no capabilities and the data call is rejected. config_device_vt_available stays false (VT lib is a stub). -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+</resources>
