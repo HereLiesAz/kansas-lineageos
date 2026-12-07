@@ -26,8 +26,8 @@ file is changed and verified. Newest decisions at the bottom of each section.
 - Results: release-new fails (2816/3680/640 inodes); rel3 passes (16544/8240/8192; free 13739/4630/7597); rel4 = script validation.
 - GApps (NikGapps omni, user-supplied, never shipped) failed ENOSPC on release-new; installed on rel3 with 8 packages set to 0.
 - Gboard: Settings activity crashes; setup-wizard absence unexplained; PixelBoard 1.3.9 installed and shows.
-- Release: `D:\kansas-personal-b\release-final\kansas-lineage-23.2-20261206-UNOFFICIAL.zip`, 955,330,895 B,
-  SHA-256 67d4db7c80a32821ab85512014751ee1d3f1dbff5804012827fe08e1cb441d0b. Images are rel3. No GApps inside.
+- Release: `D:\kansas-personal-b\release-final\kansas-lineage-23.2-20261206-UNOFFICIAL.zip`, 955,893,885 B,
+  SHA-256 760eb55d082e33814bff2158de34046540e453bc0f75d9dcded02f09dd148dc2. Images are rel3. No GApps inside.
 - XDA post mentions no GApps (user instruction). Not posted.
 
 ## Done

@@ -48,11 +48,11 @@ The rebuilt images have not been booted yet; the booted image was the hand-patch
 
 `system`, `system_ext` and `product` were erofs, copied from stock's format; erofs is
 read-only whatever the partition size. All three are now ext4 with reserved free space
-(512 MiB, 128 MiB, 512 MiB). `system` must be ext4 because GApps installers (LiteGapps,
-12/04/2026) abort when `/system` will not mount read-write. The first layout (164, 16, 16
+(512 MiB, 128 MiB, 512 MiB). `system` must be ext4 because zip installers
+abort when `/system` will not mount read-write. The first layout (164, 16, 16
 MiB) fit slot B alone. The install writes one fresh `super` for both slots, so no stock
 `product` is left in it. Sizes: `docs/install-general.md`. Not booted in this
-layout yet. No Google apps are part of this build.
+layout yet.
 
 ## Factory reset protection after `fastboot -w`
 
@@ -89,19 +89,3 @@ provider registered, after a reboot. Enrollment itself not yet verified. Done by
 `scripts/release/flash.sh` (`twrp-phase.device.sh`). The module `goodix_fps_tee` can be loaded once per boot (its remove path
 leaks a sysfs group), so manual retests need a reboot.
 
-## GApps (12/04/2026)
-
-Not part of the build; user-installed from TWRP. Findings:
-
-- NikGapps core (20250716) skipped GmsCore ("no space is left") but installed Phonesky
-  and GoogleServicesFramework, leaving Play Store without Play services. A boot with
-  that state hung; no log of the hang exists, so the cause is not confirmed.
-- An earlier boot logged system_server `Unknown source permission
-  com.google.android.gms.permission.ACTIVITY_RECOGNITION in static permissions` and
-  duplicate permission declarations.
-- LiteGapps superlite needs about 271 MB in `/product` and about 1.1 MB in `/system_ext`
-  and aborts with "Insufficient space on product" otherwise. The old layout left about
-  16 MB free in `product`; the both-slot layout leaves 512 MiB. Not yet tried on it.
-- A leftover `/system/addon.d/27-litegapps.sh` may remain on `system_b` from a failed run.
-- `scripts/install-gapps.sh` checks slot, name and free space before `twrp install`, and
-  verifies GmsCore, Phonesky and GoogleServicesFramework after.

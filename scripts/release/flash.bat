@@ -1,5 +1,5 @@
 @echo off
-rem Full install for Moto G 2025 (kansas, XT2513-1), both slots. Ends in TWRP so you can flash GApps.
+rem Full install for Moto G 2025 (kansas, XT2513-1), both slots. Ends in TWRP.
 rem   flash.bat --firmware <official firmware zip or folder> [--tools <WSL path to LineageOS host bin>] [--work <dir>] [--yes]
 rem Run from the unzipped release folder. Needs adb, fastboot, and WSL with unzip simg2img lpunpack lpmake
 rem sha256sum (they build super.img; see build-super.sh). Phone: USB debugging on, or in the bootloader.
@@ -56,7 +56,7 @@ type "%WORK%\twrp-phase.log"
 findstr /c:"TWRP-PHASE-OK" "%WORK%\twrp-phase.log" >nul || (echo TWRP phase failed & exit /b 1)
 adb reboot recovery
 adb wait-for-recovery
-echo DONE. Phone is in TWRP (slot A). Flash GApps now if you want them, then Reboot ^> System.
+echo DONE. Phone is in TWRP (slot A). Reboot ^> System.
 exit /b 0
 
 :F

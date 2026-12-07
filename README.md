@@ -53,7 +53,7 @@ for both slots, asks y/n once, flashes everything from the bootloader and leaves
 Run end to end once on one phone (12/06/2026, Windows). It erases `userdata`, `metadata` and `frp`, and leaves `lk`, the modem and all identity and
 calibration partitions alone. Needs an unlocked XT2513-1, a partition backup
 ([scripts/backup-partitions.sh](scripts/backup-partitions.sh)), current platform-tools,
-`lpmake`, `lpunpack`, `simg2img` and `img2simg`. No Google apps are included.
+`lpmake`, `lpunpack`, `simg2img` and `img2simg`.
 
 - Rollback to slot A at any time: `fastboot --set-active=a`.
 - The `lineage_kansas-ota.zip` is not the install path. Its A/B payload targets the
@@ -77,9 +77,6 @@ calibration partitions alone. Needs an unlocked XT2513-1, a partition backup
   ([docs/vintf.md](docs/vintf.md)).
 - Images are signed with the AOSP test keys.
 - Expect SELinux denials: there is no device sepolicy.
-- No Google apps ship in the build, and none are planned. Optional, user-run: LiteGapps
-  superlite via `scripts/install-gapps.sh` on the phone in TWRP. Space-limited; read
-  "GApps" in [docs/install-general.md](docs/install-general.md) first.
 
 ## Building
 
@@ -112,7 +109,6 @@ scripts/release/flash.sh|.bat  stock firmware + Lineage into both slots, ends in
 scripts/release/build-images.sh   system, system_ext, product with fixed inode counts; verify-images.sh checks them
 scripts/apply-patches.sh       apply patches/ to the shared Lineage tree
 scripts/pull-pstore.sh         read the last boot's log from TWRP
-scripts/install-gapps.sh       optional, runs on the phone in TWRP: LiteGapps superlite with space checks
 patches/                       edits to repositories outside this one
 device/motorola/kansas/        Lineage device tree skeleton
 kernel/                        stock-kernel reuse plan
@@ -126,7 +122,6 @@ and `protect*` hold IMEI and calibration data.
 - TWRP for kansas: RomLord14495 (XDA).
 - SIM-lock modem patch: [Articfox291/kansas-modem-unlock](https://github.com/Articfox291/kansas-modem-unlock) (MIT). This project never writes `md1img`.
 - Bootloader unlocking (patched lk): [s0meguy1/kansas-unlock](https://github.com/s0meguy1/kansas-unlock) (MIT). This project never writes lk.
-- Optional GApps: LiteGapps.
 - LineageOS.
 
 ## Repository automation

@@ -9,7 +9,7 @@ phone. Nothing has been tried on another unit.
 One `super` is built for both slots, from the firmware's own `vendor`, `vendor_dlkm` and
 `system_dlkm` plus this release's `system`, `system_ext` and `product`. Everything is
 written from the bootloader and fastbootd is not used for the flash, so no stock `product`
-can crowd out the new layout. No Google apps are included.
+can crowd out the new layout.
 
 ## What this does not cover
 
@@ -67,8 +67,7 @@ can crowd out the new layout. No Google apps are included.
    adb shell umount /mnt/vendor/tzapp
    adb shell dd if=/dev/zero of=/dev/block/by-name/frp bs=1M count=1
    ~~~
-6. **GApps (optional, yours to supply).** The phone is left in TWRP so you can flash a Google apps
-   zip. None is included or linked. See Space below, then reboot to system. First boot takes 3 to 5 minutes.
+6. Reboot to system. First boot takes 3 to 5 minutes.
 
 ## Space
 
@@ -87,18 +86,8 @@ Spare 1,039,851,520 against the group maximum.
 The images are ext4 so zips can be flashed from recovery (erofs is read-only whatever its size).
 They carry fixed inode counts (system 16,384, system_ext 8,192, product 8,192; `build-images.sh`).
 With the default the tables were sized to the files present (product: 640 inodes, all used) and a
-GApps zip failed with "No space left on device" while 233 MB were free. `scripts/release/verify-images.sh`
+zip flashed from recovery failed with "No space left on device" while 233 MB were free. `scripts/release/verify-images.sh`
 checks the counts.
-
-## GApps notes (12/06/2026, one test, not a recommendation)
-
-Space is the limit: all three partitions together have about 1.1 GB free, `/product` and `/system`
-512 MiB each, `/system_ext` 128 MiB. NikGapps "omni" (arm64, Android 16, 20260222) wants 1.25 GB and does not
-fit whole. With `/sdcard/NikGapps/nikgapps.config` setting these to `0` it installed and booted:
-DigitalWellbeing, GoogleClock, GoogleCalculator, Drive, GoogleMaps, DeviceHealthServices,
-GoogleCalendar, GoogleKeep (Play Store gets them later). `/product` was then 96% full.
-A GApps zip that wants a Pixel launcher or other Pixel packages needs a bigger variant than the
-layout holds. `scripts/install-gapps.sh` is written for LiteGapps superlite only.
 
 ## If it does not boot
 

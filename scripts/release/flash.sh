@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full install for Moto G 2025 (kansas, XT2513-1, MT6835), both slots, from Linux or WSL-with-USB.
-# Ends in TWRP so you can flash GApps; then reboot to system (slot A).
+# Ends in TWRP; then reboot to system (slot A).
 #   ./flash.sh --firmware <official firmware zip|dir> [--tools <host bin dir>] [--work <dir>] [--yes]
 # Run from the unzipped release folder. Phone: USB debugging on (Android) or in the bootloader.
 # Needs adb fastboot unzip sha256sum simg2img img2simg lpunpack lpmake (see build-super.sh).
@@ -48,4 +48,4 @@ adb shell sh /tmp/twrp-phase.sh | tee "$WORK/twrp-phase.log"
 grep -q TWRP-PHASE-OK "$WORK/twrp-phase.log" || { echo "TWRP phase failed, see above" >&2; exit 1; }
 adb reboot recovery
 adb wait-for-recovery
-echo "DONE. Phone is in TWRP (slot A). Flash GApps now if you want them, then Reboot > System."
+echo "DONE. Phone is in TWRP (slot A). Reboot > System."

@@ -4,7 +4,7 @@
 # usage: build-images.sh --tree <lineage tree> --out <dir> --init-boot <init_boot.img> [--product kansas]
 # Why not plain `build_image`: after its first pass it shrinks the inode count to "used + 0.2 %",
 # discarding BOARD_*IMAGE_EXTFS_INODE_COUNT. The result was 640 inodes in product, all used, so any
-# file added from recovery (a GApps zip) failed with "No space left on device" at 233 MB free
+# file added from recovery (a zip) failed with "No space left on device" at 233 MB free
 # (12/06/2026). This builds with a copy of build_image.py that never goes below the configured
 # count. The host `build_image` is a zipapp; the copy is run with python3 directly.
 # Reserved free space per partition (bytes) can be overridden: S_RES, SE_RES, PR_RES.
