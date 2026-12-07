@@ -7,11 +7,9 @@
 
 [B]What I have checked (one unit)[/B]
 [LIST]
-[*]Boots, screen lock, wifi.
-[*]Mint Mobile eSIM (T-Mobile): LTE data works and IMS registers.
-[*]Fingerprint: enrols and works with the fingerprint fix (see below). The fix was run on a booted phone only; its TWRP path (mounting vendor_a read-only) is not tested.
-[*]OpenEUICC is built in as the eSIM manager.
-[*]Camera cutout, corner radius and status bar insets are correct.
+[*]The installer in this post, run start to finish once (Windows): both slots flashed, phone left in TWRP, slot A booted and got through the setup wizard.
+[*]Fingerprint: the HAL starts and stays up (status ok) after the install. [B]Enrolling a finger is not verified on this install.[/B]
+[*]Checked on an earlier install of the same build, not re-checked on this one: screen lock, wifi, Mint Mobile eSIM (T-Mobile) LTE data and IMS, OpenEUICC as the eSIM manager, camera cutout and corner radius.
 [/LIST]
 
 [B]Known issues / not checked[/B]
@@ -19,55 +17,48 @@
 [*]5G, VoLTE calls, VoWiFi and NFC: not verified.
 [*]Adding or switching an eSIM profile in OpenEUICC: not tested (the app is present and existing profiles show).
 [*]SELinux is enforcing, but I have not reviewed every denial. One known: MtkCapCtrlReceiver cannot set vendor.ril.capctrl_loaded.
-[*]No Google apps. Install your own if you want them.
 [*]Firmware: tested only on Motorola W1VKS36H.9-12-12 (kansas_g_sys). The ROM uses your own phone's vendor, so other firmware versions are untested.
-[*]flash-general was assembled for this release. I flashed the same partitions by hand with the same fastboot calls, but have not run the script start to finish on a second phone. Slot B is the least tested part.
+[*]Slot B is flashed but has never been booted. Use slot A.
+[*]Linux/macOS: flash.sh is the same flow but has not been run on a phone.
 [*]Single unit, single carrier. Treat it as a test build, not a daily driver.
 [/LIST]
 
-[B]Why a fingerprint fix is needed[/B]
-Moto's trustlet backup fills the 10 MB tzapp partition with copies of the vendor trustlets, leaving about 0.5 MB for the TEE secure store. The last enrolment step then fails to save the template (a second fingerprint, or any one, fails at the final scan). The fix deletes backup files from tzapp, largest first, and only a file that is byte-identical to the same-named file in your own vendor_a, until about 4 MB are free. On the stock firmware that is a single 6 MB file. It works on any firmware because it compares against your own vendor, mounted read-only in TWRP; if vendor_a cannot be read it deletes nothing and says so. flash-all applies it from TWRP before flashing, so there is nothing to do afterwards. Removing the ext4 journal instead breaks boot (decryption fails and the phone falls into recovery), so do not try that.
 [B]Requirements[/B]
 [LIST]
 [*]Moto G 2025, XT2513-1 (kansas), MT6835. Not any other model.
 [*]Unlocked bootloader.
-[*][B]TWRP already installed on your phone, before you start[/B] (RomLord14495's, link in Credits). The installer uses it for a root shell: to dump your slot A and to apply the fingerprint fix.
-[*]A PC with USB, adb and fastboot.
+[*]The official Motorola firmware zip for your phone (its patch level must not be older than the phone's). It is not in my zip.
+[*]A PC with USB, adb and fastboot (current platform-tools). To build the super image the installer needs unzip, sha256sum, simg2img, img2simg, lpunpack and lpmake on Linux or in WSL; they come from a LineageOS host build (out/host/linux-x86/bin). On Windows that means WSL.
+[*]TWRP is flashed by the installer itself (RomLord14495's, in the zip). You do not install it first.
 [/LIST]
 
-[B]Why the dump, and why TWRP[/B]
-Stock slot B firmware is a mismatched set and will not boot, so the installer gives slot B a copy of your slot A firmware, vendor, vendor_dlkm and system_dlkm. The zip ships no Motorola firmware, and a copy has to be your own phone's, so you dump it. Reading raw partitions needs root, and fastboot on this phone cannot read them (fastboot fetch is not supported). A stock build has no root; TWRP provides adb root, which is why it has to be installed first. The dump never writes to the phone. Slot A's firmware is not overwritten by the installer; the dump is also your backup of it.
-
 [B]What the installer does[/B]
-Run from the zip folder, phone in the bootloader. It checks SHA256SUMS, copies your slot A firmware set to slot B, flashes Lineage init_boot and vbmeta on both slots, then in fastbootd deletes and recreates system, system_ext and product on both slots and flashes them. Slot A keeps your own vendor, kernel and firmware. Stock slot A system, system_ext and product are erased. With --wipe it also erases userdata.
+One super image is built for both slots from your firmware's own vendor, vendor_dlkm and system_dlkm plus this release's system, system_ext and product. The installer flashes both slots' firmware set, boot, TWRP as vendor_boot, Lineage init_boot and a verity-disabled copy of your stock vbmeta, then super, erases userdata, metadata, debug_token and frp, sets slot A active and reboots to TWRP. In TWRP it creates the TEE secure-store folder (a screen lock needs it), links the two large Goodix trustlets into tzapp (the fingerprint needs them) and zeroes frp. It asks y/n once and ends in TWRP.
 
 [B]It never writes[/B]
-lk, md1img (on slot A), preloader, efuse, gpt, seccfg, nvdata, nvcfg, nvram, protect1, protect2, persist, proinfo, prodpersist, expdb. The script refuses any other partition. IMEI, radio calibration, SIM-unlock state and bootloader-unlock state stay where they are.
+lk, md1img, preloader, efuse, gpt, seccfg, nvdata, nvcfg, nvram, protect1, protect2, persist, proinfo, prodpersist, expdb, tzapp_b. IMEI, radio calibration, SIM-unlock state and bootloader-unlock state stay where they are.
 
 [B]Install[/B]
 [LIST=1]
 [*]Back up everything. [B]All data is erased.[/B]
-[*]Download the zip: [TODO release link] ([B]SHA-256 of the zip:[/B] 4539bf82151233bf3c9ab6b2e7ddf62c06ae8e41581a70151e9f42c2da7643b1). Unzip it.
-[*]Boot into TWRP and connect USB.
-[*]Run flash-all.bat (Windows) or ./flash-all.sh (Linux/macOS), with adb and fastboot on PATH. It dumps your slot A, applies the fingerprint fix from TWRP, flashes both slots, sets slot A active and reboots. First boot takes 3 to 5 minutes.
-[*]Enrol your fingerprints.
+[*]Download the zip: [TODO release link] ([B]SHA-256 of the zip:[/B] 67d4db7c80a32821ab85512014751ee1d3f1dbff5804012827fe08e1cb441d0b). Unzip it.
+[*]Phone on with USB debugging, or in the bootloader. Connect USB.
+[*]Windows: flash.bat --firmware <firmware zip or folder> --tools <WSL path to the host bin folder>. Linux: ./flash.sh --firmware <firmware zip or folder> --tools <host bin folder>. Building the super image is slow on a Windows drive. Answer y when asked.
+[*]The phone ends in TWRP. Reboot > System. First boot takes 3 to 5 minutes.
+[*]Boot slot A. If you unlocked with s0meguy1's lk or Articfox291's modem patch, those patches live on slot A: do not switch to slot B (fastboot set_active a if the phone is on B).
 [/LIST]
-flash-all just runs dump-slot-a and flash-general, with the fingerprint fix between them; you can run those by hand instead. fix-fingerprint.bat/.sh is the same fix for a phone that is already booted (USB debugging on).
-The installer flashes both slots, but [B]boot slot A[/B]. If you unlocked with s0meguy1's lk or Articfox291's modem patch, those patches live on slot A: do not switch to slot B (fastboot set_active a if the phone is on B).
-
-Do not use fastboot flash super on this phone; it fails (bootloader: preflash validation failed, fastbootd: no such file). That is why the installer flashes the logical partitions one by one.
 
 [B]Files in the zip (SHA256SUMS.txt)[/B]
 [CODE]
-b44fe0ff7c04d1bdb61160305dbe9b3be5cb54fa568bd166e6cda377f11cb81c  system.img
-1a1bc011b8e84f16e4718a72db794d0529419d5902f8df18048c79fcf0f50df4  system_ext.img
-69c73603c852ce26e499a36b723d0362ac44816a52aee2375d2095c5588a5caa  product.img
+6ceda0756a8df84fe357df6b66c811da8bbdf3efdee04e984989ac8905aab564  system.img
+a95f3fdafbb388092f6902c852fbad980bbf4f71e29df464bb95be0ce6c1369e  system_ext.img
+c7c7e4bec8df83c4b00c70206cfec1b687af7f31a1ac1fbb30481774ca3ac481  product.img
 8cbc8d6cdd206d5a2def01838d3010b791af872d90183a9870838e19a5985951  init_boot.img
 [/CODE]
 
 [B]Source and docs[/B]
 [URL]https://github.com/HereLiesAz/kansas-lineageos[/URL]
-Device tree, scripts, bring-up log and known issues. (Repo update pending: the overlays, IMS and eUICC changes are not pushed yet.)
+Device tree, scripts, bring-up log and known issues.
 
 [B]Credits[/B]
 [LIST]
@@ -76,7 +67,7 @@ Device tree, scripts, bring-up log and known issues. (Repo update pending: the o
 [*]TWRP for kansas: RomLord14495, [URL]https://xdaforums.com/t/recovery-moto-g-5g-2025-kansas-twrp.4803953/[/URL]
 [*]eSIM manager: OpenEUICC (GPLv3), estkme-group and contributors, [URL]https://github.com/estkme-group/openeuicc[/URL]
 [*]LineageOS and its contributors, [URL]https://lineageos.org[/URL] ([URL]https://github.com/LineageOS[/URL]), built on the Android Open Source Project, [URL]https://source.android.com[/URL]
-[*]Firmware, vendor image and kernel: Motorola. Not in the zip; the installer uses the copy you dump from your own phone.
+[*]Firmware, vendor image and kernel: Motorola. Not in the zip; you supply your own firmware zip.
 [/LIST]
 Device tree, scripts and bring-up: HereLiesAz, [URL]https://github.com/HereLiesAz/kansas-lineageos[/URL]. This project writes neither lk nor md1img on slot A. None of the people above has endorsed it or is responsible for it.
 [B]Disclaimer[/B]

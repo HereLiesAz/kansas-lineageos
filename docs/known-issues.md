@@ -74,6 +74,21 @@ Fix: create `/mnt/vendor/tzapp/TbStorage` from TWRP, labelled `mobicore_data_fil
 SID became non-zero, label intact after reboot. Slot b and a full reflash are untested.
 `tzapp` is never written by the flash script. Steps in `install-general.md`.
 
+## Fingerprint: Goodix trustlet missing (12/06/2026)
+
+Enrollment failed because the Goodix HAL could not open its trustlet:
+`TeeMcDaemon: Cannot open trustlet mnt/vendor/tzapp/05060000000000000000000000000000.tabin`,
+then `TEEC_OpenSession returned ITEM_NOT_FOUND (0xffff0008)`, "open goodix hal failed", and
+`init.oem.fingerprint2.sh` set `vendor.hw.fingerprint.status` to `fail` and killed the HAL
+after about 190 ms. The daemon only searches `/mnt/vendor/tzapp`. On this phone that filesystem is
+about 10 MB and lacks the two large `.tabin` files (6.2 MB and 1.7 MB) that the dump's
+16 MiB `tzapp` has. Identical copies are in `/vendor/app/mcRegistry`.
+Fix: symlink both from `tzapp_a` (no space used), owner `system`, label
+`mnt_vendor_trustlet_file`. Verified on slot a: status `ok`, HAL alive, 0 HAL deaths, sensor
+provider registered, after a reboot. Enrollment itself not yet verified. Done by the TWRP step in
+`scripts/release/flash.sh` (`twrp-phase.device.sh`). The module `goodix_fps_tee` can be loaded once per boot (its remove path
+leaks a sysfs group), so manual retests need a reboot.
+
 ## GApps (12/04/2026)
 
 Not part of the build; user-installed from TWRP. Findings:

@@ -47,13 +47,13 @@ default; replacing it with Lineage Recovery is opt-in (see below).
 
 ## Install
 
-[docs/install-general.md](docs/install-general.md): `scripts/flash-firmware.sh` takes the
+[docs/install-general.md](docs/install-general.md): `scripts/release/flash.bat` (Windows, WSL builds `super`) or `flash.sh` takes the
 official Motorola firmware zip for your XT2513 and the release images, builds a `super`
-for both slots and flashes everything from the bootloader. Not yet run on a phone. It
-erases `userdata`, `metadata` and `frp`, and leaves `lk`, the modem and all identity and
+for both slots, asks y/n once, flashes everything from the bootloader and leaves the phone in TWRP.
+Run end to end once on one phone (12/06/2026, Windows). It erases `userdata`, `metadata` and `frp`, and leaves `lk`, the modem and all identity and
 calibration partitions alone. Needs an unlocked XT2513-1, a partition backup
 ([scripts/backup-partitions.sh](scripts/backup-partitions.sh)), current platform-tools,
-`lpmake`, `lpunpack`, `simg2img` and `img2simg`.
+`lpmake`, `lpunpack`, `simg2img` and `img2simg`. No Google apps are included.
 
 - Rollback to slot A at any time: `fastboot --set-active=a`.
 - The `lineage_kansas-ota.zip` is not the install path. Its A/B payload targets the
@@ -103,12 +103,13 @@ step is being finished.
 ~~~
 docs/stock-layout.md           device facts, each marked verified or TODO
 docs/protected-partitions.md   partitions carrying owner patches; never flash list
-docs/install-general.md        full firmware + Lineage install (written, not run on a phone)
+docs/install-general.md        full firmware + Lineage install (run once on one phone)
 docs/bringup-log.md            why it looped and what fixed each stage
 docs/known-issues.md           what works, what fails, what is unverified
 scripts/backup-partitions.sh   Termux (root) backup of identity and boot partitions
 scripts/extract-prebuilts.sh     regenerate kernel, dtb and dtbo from stock firmware
-scripts/flash-firmware.sh       stock firmware + Lineage into both slots, from the bootloader
+scripts/release/flash.sh|.bat  stock firmware + Lineage into both slots, ends in TWRP (build-super.sh, twrp-phase.device.sh)
+scripts/release/build-images.sh   system, system_ext, product with fixed inode counts; verify-images.sh checks them
 scripts/apply-patches.sh       apply patches/ to the shared Lineage tree
 scripts/pull-pstore.sh         read the last boot's log from TWRP
 scripts/install-gapps.sh       optional, runs on the phone in TWRP: LiteGapps superlite with space checks

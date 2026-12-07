@@ -72,6 +72,14 @@ BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 536870912
 BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 134217728
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 536870912
+# Fixed inode counts. The default (-1) sizes the table to the files present, so the image had 640
+# inodes, all used: GApps zips flashed from recovery failed with "No space left on device" with
+# 233 MB free (12/06/2026, product_a). 1 inode costs 256 B on disk.
+# These are lower bounds only when built via scripts/release/build-images.sh: the stock build_image
+# shrinks the count to used+0.2% after its first pass and discards these values. verify-images.sh checks.
+BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := 16384
+BOARD_SYSTEM_EXTIMAGE_EXTFS_INODE_COUNT := 8192
+BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT := 8192
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 # No odm partition. /vendor/odm exists as a directory inside vendor (contains etc).
