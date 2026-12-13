@@ -49,5 +49,29 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.telephony.default_network=26,26 \
     ro.telephony.esim_slot_id=1
 
+# Bluetooth profile enables. Android 16's AdapterServiceConfig reads one
+# bluetooth.profile.* property per profile and treats a missing one as disabled.
+# Stock product build.prop sets them; Lineage's product partition does not. Without
+# them every classic profile (A2DP, HFP, AVRCP, HID, PAN, ...) is off: devices pair
+# and connect at the ACL level, then drop because no profile accepts the link
+# (phone log 12/13/2026: "AdapterServiceConfig: init: profile= A2DP, enabled=false").
+# List follows other Lineage device trees' vendor.prop. A2DP offload props are left
+# out: the MT6631 reports A2dpOffloadEnabled false and the Qualcomm props do not apply.
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.profile.a2dp.source.enabled=true \
+    bluetooth.profile.asha.central.enabled=true \
+    bluetooth.profile.avrcp.target.enabled=true \
+    bluetooth.profile.bas.client.enabled=true \
+    bluetooth.profile.gatt.enabled=true \
+    bluetooth.profile.hfp.ag.enabled=true \
+    bluetooth.profile.hid.device.enabled=true \
+    bluetooth.profile.hid.host.enabled=true \
+    bluetooth.profile.map.server.enabled=true \
+    bluetooth.profile.opp.enabled=true \
+    bluetooth.profile.pan.nap.enabled=true \
+    bluetooth.profile.pan.panu.enabled=true \
+    bluetooth.profile.pbap.server.enabled=true \
+    bluetooth.profile.sap.server.enabled=true
+
 # Stock MediaTek IMS stack (VoLTE/IMS PDN, needed for data on the eSIM).
 $(call inherit-product, device/motorola/kansas/ims/ims.mk)
