@@ -1,0 +1,19 @@
+# Stock vendor only starts its NFC HAL when persist.vendor.nfc.config_file_name is
+# set. Nothing on this system sets it, so com.android.nfc waits for INfc forever
+# and is killed and restarted every 15 seconds. Start the HAL directly. Waiting for
+# boot_completed lets the vendor script load nxp_i2c and set up /dev/nq-nci first.
+# ro.vendor.hw.nfc values are the ones the vendor script accepts.
+on property:sys.boot_completed=1 && property:ro.vendor.hw.nfc=nq
+    start vendor.nfc_hal_service
+
+on property:sys.boot_completed=1 && property:ro.vendor.hw.nfc=ese_nq
+    start vendor.nfc_hal_service
+
+on property:sys.boot_completed=1 && property:ro.vendor.hw.nfc=nxp
+    start vendor.nfc_hal_service
+
+on property:sys.boot_completed=1 && property:ro.vendor.hw.nfc=ese_nxp
+    start vendor.nfc_hal_service
+
+on property:sys.boot_completed=1 && property:ro.vendor.hw.nfc=true
+    start vendor.nfc_hal_service
