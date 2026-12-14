@@ -73,5 +73,9 @@ PRODUCT_PRODUCT_PROPERTIES += \
     bluetooth.profile.pbap.server.enabled=true \
     bluetooth.profile.sap.server.enabled=true
 
+# Start the stock NFC HAL, which the vendor script never does on this system.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init/kansas-nfc.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/kansas-nfc.rc
+
 # Stock MediaTek IMS stack (VoLTE/IMS PDN, needed for data on the eSIM).
 $(call inherit-product, device/motorola/kansas/ims/ims.mk)
