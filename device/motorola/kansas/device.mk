@@ -77,5 +77,11 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/kansas-nfc.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/kansas-nfc.rc
 
+# Stock vendor Bluetooth audio HAL is silent with this stack. Mount a fixed one over
+# it at boot (bluetooth-audio/README.md). Rebuild the library with link-single.py.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/bluetooth/audio.bluetooth.default.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/kansas-bt/audio.bluetooth.default.so \
+    $(LOCAL_PATH)/init/kansas-bt-audio.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/kansas-bt-audio.rc
+
 # Stock MediaTek IMS stack (VoLTE/IMS PDN, needed for data on the eSIM).
 $(call inherit-product, device/motorola/kansas/ims/ims.mk)
