@@ -1,0 +1,6 @@
+id=kansas_bt_audio
+name=kansas Bluetooth audio HAL
+version=@VERSION@
+versionCode=@VERSION@
+author=HereLiesAz
+description=Replaces the vendor audio.bluetooth.default with one that reads the standard Bluetooth audio session.

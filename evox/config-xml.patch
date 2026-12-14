@@ -1,0 +1,13 @@
+--- a/device/motorola/kansas/overlay/KansasFrameworksOverlay/res/values/config.xml
++++ b/device/motorola/kansas/overlay/KansasFrameworksOverlay/res/values/config.xml
+@@ -7,8 +7,8 @@
+      SystemUI__kansas_g_sys (config_frontBuiltInDisplayCutoutProtection, status_bar_height*,
+      real_rounded_corner_radius, rounded_corner_content_padding). -->
+ <resources>
+-    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 336,42 a 24,24 0 1,0 48,0 a 24,24 0 1,0 -48,0 Z</string>
+-    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">M 336,18 h 48 v 48 h -48 Z</string>
++    <string name="config_mainBuiltInDisplayCutout" translatable="false">M -24,42 a 24,24 0 1,0 48,0 a 24,24 0 1,0 -48,0 Z</string>
++    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">M -24,18 h 48 v 48 h -48 Z</string>
+     <dimen name="status_bar_height">35dp</dimen>
+     <dimen name="status_bar_height_portrait">35dp</dimen>
+     <dimen name="status_bar_height_landscape">28dp</dimen>

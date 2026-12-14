@@ -1,20 +1,34 @@
 #!/bin/bash
-# Apply patches that belong to repositories outside this one (the shared Lineage tree).
-# Idempotent: a patch that is already applied is skipped.
-# Usage: scripts/apply-patches.sh <lineage_tree>
+# Apply edits to repositories outside this one (the shared LineageOS or Evolution X tree).
+# Idempotent. Edited by content, not by patch, because the two trees differ in context.
+# Usage: scripts/apply-patches.sh <android_tree>
 #
 # These edits are lost by `repo sync`; rerun this after every sync.
 set -euo pipefail
-TREE=${1:?usage: apply-patches.sh <lineage_tree>}
-HERE=$(cd "$(dirname "$0")/.." && pwd)
-apply() {  # <repo dir relative to tree> <patch file>
-  local dir="$TREE/$1" p="$HERE/patches/$2"
-  if git -C "$dir" apply --check "$p" 2>/dev/null; then
-    git -C "$dir" apply "$p" && echo "applied   $2"
-  elif git -C "$dir" apply --check -R "$p" 2>/dev/null; then
-    echo "already   $2"
-  else
-    echo "CONFLICT  $2 (does not apply forwards or backwards in $1)"; return 1
-  fi
-}
-apply device/lineage/sepolicy device_lineage_sepolicy-drop-duplicate-camera-aux-packagelist.patch
+TREE=${1:?usage: apply-patches.sh <android_tree>}
+
+# device/lineage/sepolicy: drop the duplicate camera aux packagelist context.
+f="$TREE/device/lineage/sepolicy/common/private/property_contexts"
+[ -f "$f" ] || { echo "missing $f" >&2; exit 1; }
+if grep -q '^vendor\.camera\.aux\.packagelist[[:space:]]' "$f"; then
+  sed -i '/^vendor\.camera\.aux\.packagelist[[:space:]]/d' "$f"
+  echo "applied   sepolicy: duplicate camera aux packagelist removed"
+else
+  echo "already   sepolicy"
+fi
+
+# build/soong: allow the Motorola packages in the IMS boot jars.
+f="$TREE/build/soong/scripts/check_boot_jars/package_allowed_list.txt"
+[ -f "$f" ] || { echo "missing $f" >&2; exit 1; }
+if grep -qF 'com\.motorola\.android\..*' "$f"; then
+  echo "already   soong boot jar allow-list"
+else
+  [ -z "$(tail -c1 "$f")" ] || echo >> "$f"
+  cat >> "$f" <<'EOF'
+# kansas ims
+com\.motorola\.android\.telephony
+com\.motorola\.android\.internal\.telephony
+com\.motorola\.android\..*
+EOF
+  echo "applied   soong boot jar allow-list"
+fi

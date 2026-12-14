@@ -1,0 +1,13 @@
+diff --git a/bluetooth/audio/utils/aidl_session/BluetoothAudioSession.h b/bluetooth/audio/utils/aidl_session/BluetoothAudioSession.h
+index 023fc4d..329fe40 100644
+--- a/bluetooth/audio/utils/aidl_session/BluetoothAudioSession.h
++++ b/bluetooth/audio/utils/aidl_session/BluetoothAudioSession.h
+@@ -106,6 +106,8 @@ struct PortStatusCallbacks {
+    ***/
+   std::function<void(uint16_t cookie, bool allowed)>
+       low_latency_mode_allowed_cb_;
++  // The Android 13 vendor session library copies a fifth callback.
++  std::function<void(uint16_t cookie)> vendor_pad_cb_;
+ };
+ 
+ class BluetoothAudioSession {

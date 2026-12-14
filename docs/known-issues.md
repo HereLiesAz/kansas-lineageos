@@ -31,7 +31,7 @@ Boot to setup wizard, Wi-Fi, Bluetooth (owner, 12/04/2026).
 - **Proper HIDL build.** `device.mk` sets `PRODUCT_HIDL_ENABLED` and adds
   `hwservicemanager`, `android.hidl.allocator@1.0-service`, `android.hidl.memory@1.0-impl`.
   State: verified, see "HIDL build status" below.
-- **Shared Lineage edit.** `patches/device_lineage_sepolicy-drop-duplicate-camera-aux-packagelist.patch`
+- **Shared Lineage edit.** `scripts/apply-patches.sh`
   edits a repository outside this one and is lost by `repo sync`. Rerun
   `scripts/apply-patches.sh`.
 - Soong analysis of this tree needs more than 12 GB of RAM at times; a second run with

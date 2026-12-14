@@ -40,7 +40,7 @@ previous boot, so pull it before booting again.
    property contexts: Duplicate prefix match detected for 'vendor.camera.aux.packagelist'".
    Lineage's `device/lineage/sepolicy/common/private/property_contexts` defines
    `vendor.camera.aux.packagelist`, and the stock vendor defines it too. Fix: drop
-   Lineage's line (`patches/device_lineage_sepolicy-drop-duplicate-camera-aux-packagelist.patch`,
+   Lineage's line (`scripts/apply-patches.sh`,
    `scripts/apply-patches.sh`). A scan of plat, system_ext, product and the stock vendor
    property_contexts found no other duplicate after the fix.
 3. **No `hwservicemanager`.** `PRODUCT_SHIPPING_API_LEVEL := 35` makes the build skip
