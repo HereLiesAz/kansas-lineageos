@@ -18,3 +18,4 @@ apply() {  # <repo dir relative to tree> <patch file>
   fi
 }
 apply device/lineage/sepolicy device_lineage_sepolicy-drop-duplicate-camera-aux-packagelist.patch
+apply build/soong build_soong-allow-kansas-ims-boot-jar-packages.patch

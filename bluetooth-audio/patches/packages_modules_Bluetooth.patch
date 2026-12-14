@@ -1,0 +1,115 @@
+diff --git a/system/audio_bluetooth_hw/Android.bp b/system/audio_bluetooth_hw/Android.bp
+index 1b8e850..910709f 100644
+--- a/system/audio_bluetooth_hw/Android.bp
++++ b/system/audio_bluetooth_hw/Android.bp
+@@ -33,6 +33,7 @@ cc_library_shared {
+         "device_port_proxy_hidl.cc",
+         "stream_apis.cc",
+         "utils.cc",
++        "vendor_shim.cc",
+     ],
+     header_libs: ["libhardware_headers"],
+     shared_libs: [
+diff --git a/system/audio_bluetooth_hw/device_port_proxy.cc b/system/audio_bluetooth_hw/device_port_proxy.cc
+index 57c205e..74f2cba 100644
+--- a/system/audio_bluetooth_hw/device_port_proxy.cc
++++ b/system/audio_bluetooth_hw/device_port_proxy.cc
+@@ -50,6 +50,24 @@ using ControlResultCallback =
+         std::function<void(uint16_t cookie, bool start_resp, const BluetoothAudioStatus& status)>;
+ using SessionChangedCallback = std::function<void(uint16_t cookie)>;
+ 
++
++// The Android 13 session library returns its own, differently laid out
++// AudioConfiguration. Receive it as raw bytes; PcmConfiguration is at offset 0
++// and identical in both versions.
++struct VendorAudioConfig { VendorAudioConfig() {} ~VendorAudioConfig() {} alignas(16) unsigned char b[2048]; };
++VendorAudioConfig VendorGetAudioConfig(void* session)
++    __asm__("_ZN4aidl7android8hardware9bluetooth5audio21BluetoothAudioSession14GetAudioConfigEv");
++
++static PcmConfiguration VendorPcmConfig(const SessionType& type) {
++  PcmConfiguration pcm{};
++  auto session = ::aidl::android::hardware::bluetooth::audio::BluetoothAudioSessionInstance::GetSessionInstance(type);
++  if (session != nullptr) {
++    VendorAudioConfig raw = VendorGetAudioConfig(session.get());
++    pcm = *reinterpret_cast<const PcmConfiguration*>(raw.b);
++  }
++  return pcm;
++}
++
+ namespace {
+ 
+ audio_channel_mask_t OutputChannelModeToAudioFormat(ChannelMode channel_mode) {
+@@ -355,13 +373,10 @@ bool BluetoothAudioPortAidl::GetPreferredDataIntervalUs(size_t* interval_us) con
+     return false;
+   }
+ 
+-  const AudioConfiguration& hal_audio_cfg =
+-          BluetoothAudioSessionControl::GetAudioConfig(session_type_);
+-  if (hal_audio_cfg.getTag() != AudioConfiguration::pcmConfig) {
++  const PcmConfiguration pcm_cfg = VendorPcmConfig(session_type_);
++  if (pcm_cfg.sampleRateHz <= 0) {
+     return false;
+   }
+-
+-  const PcmConfiguration& pcm_cfg = hal_audio_cfg.get<AudioConfiguration::pcmConfig>();
+   *interval_us = pcm_cfg.dataIntervalUs;
+   return true;
+ }
+@@ -375,15 +390,10 @@ bool BluetoothAudioPortAidlOut::LoadAudioConfig(audio_config_t* audio_cfg) const
+     return false;
+   }
+ 
+-  const AudioConfiguration& hal_audio_cfg =
+-          BluetoothAudioSessionControl::GetAudioConfig(session_type_);
+-  if (hal_audio_cfg.getTag() != AudioConfiguration::pcmConfig) {
+-    audio_cfg->sample_rate = kBluetoothDefaultSampleRate;
+-    audio_cfg->channel_mask = kBluetoothDefaultOutputChannelModeMask;
+-    audio_cfg->format = kBluetoothDefaultAudioFormatBitsPerSample;
++  const PcmConfiguration pcm_cfg = VendorPcmConfig(session_type_);
++  if (pcm_cfg.sampleRateHz <= 0) {
+     return false;
+   }
+-  const PcmConfiguration& pcm_cfg = hal_audio_cfg.get<AudioConfiguration::pcmConfig>();
+   LOG(VERBOSE) << __func__ << ": session_type=" << toString(session_type_)
+                << ", cookie=" << StringPrintf("%#hx", cookie_) << ", state=" << state_
+                << ", PcmConfig=[" << pcm_cfg.toString() << "]";
+@@ -407,15 +417,10 @@ bool BluetoothAudioPortAidlIn::LoadAudioConfig(audio_config_t* audio_cfg) const
+     return false;
+   }
+ 
+-  const AudioConfiguration& hal_audio_cfg =
+-          BluetoothAudioSessionControl::GetAudioConfig(session_type_);
+-  if (hal_audio_cfg.getTag() != AudioConfiguration::pcmConfig) {
+-    audio_cfg->sample_rate = kBluetoothDefaultSampleRate;
+-    audio_cfg->channel_mask = kBluetoothDefaultInputChannelModeMask;
+-    audio_cfg->format = kBluetoothDefaultAudioFormatBitsPerSample;
++  const PcmConfiguration pcm_cfg = VendorPcmConfig(session_type_);
++  if (pcm_cfg.sampleRateHz <= 0) {
+     return false;
+   }
+-  const PcmConfiguration& pcm_cfg = hal_audio_cfg.get<AudioConfiguration::pcmConfig>();
+   LOG(VERBOSE) << __func__ << ": session_type=" << toString(session_type_)
+                << ", cookie=" << StringPrintf("%#hx", cookie_) << ", state=" << state_
+                << ", PcmConfig=[" << pcm_cfg.toString() << "]";
+diff --git a/system/audio_bluetooth_hw/vendor_shim.cc b/system/audio_bluetooth_hw/vendor_shim.cc
+new file mode 100644
+index 0000000..de932ff
+--- /dev/null
++++ b/system/audio_bluetooth_hw/vendor_shim.cc
+@@ -0,0 +1,16 @@
++// Adapts this tree's session API to the older vendor libbluetooth_audio_session_aidl.
++extern "C" bool vendor_is_session_ready(void* self) __asm__("_ZN4aidl7android8hardware9bluetooth5audio21BluetoothAudioSession14IsSessionReadyEv") __attribute__((weak));
++extern "C" bool shim_is_session_ready(void* self, bool) __asm__("_ZN4aidl7android8hardware9bluetooth5audio21BluetoothAudioSession14IsSessionReadyEb");
++extern "C" bool shim_is_session_ready(void* self, bool) {
++  return vendor_is_session_ready != nullptr && vendor_is_session_ready(self);
++}
++extern "C" bool shim_metadata_0(void*, const void*) __asm__("_ZN4aidl7android8hardware9bluetooth5audio21BluetoothAudioSession18UpdateSinkMetadataERKNS1_5audio6common12SinkMetadataE");
++extern "C" bool shim_metadata_0(void*, const void*) { return false; }
++extern "C" bool shim_metadata_1(void*, const void*) __asm__("_ZN4aidl7android8hardware9bluetooth5audio21BluetoothAudioSession20UpdateSourceMetadataERKNS1_5audio6common14SourceMetadataE");
++extern "C" bool shim_metadata_1(void*, const void*) { return false; }
++
++// The Android 13 vendor libc++ lacks this; the module's libraries need it.
++extern "C" [[noreturn]] void abort();
++extern "C" __attribute__((visibility("default"), used, noreturn)) void
++vendor_verbose_abort(const char*, ...) __asm__("_ZNSt3__122__libcpp_verbose_abortEPKcz");
++extern "C" void vendor_verbose_abort(const char*, ...) { abort(); }
