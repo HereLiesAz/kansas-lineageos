@@ -88,12 +88,29 @@ firmware: `scripts/extract-prebuilts.sh <firmware.zip> device/motorola/kansas/pr
 (needs `unpack_bootimg.py` via `ANDROID_BUILD_TOP` or `UNPACK_BOOTIMG`; it reports whether
 the result matches the verified firmware). The early modules must match the kernel.
 
-Before building, run `scripts/apply-patches.sh <tree>` (an edit to the shared Lineage
-sepolicy repository, lost by `repo sync`). Then `breakfast kansas` and `m otapackage`. The device tree carries a `recovery.fstab`
+Get the tree (LineageOS 23.2):
+
+    repo init -u https://github.com/LineageOS/android.git -b lineage-23.2
+    repo sync
+
+Copy `device/motorola/kansas/` into it, then pull the IMS blobs. They are
+Motorola/MediaTek property and are **not** in this repository, and the build needs
+them. With the phone booted on **stock** firmware and reachable over adb, run from
+this repository (under WSL prefix with `ADB=adb.exe`):
+
+    scripts/extract-ims.sh
+    cp -r device/motorola/kansas/ims/blobs <tree>/device/motorola/kansas/ims/
+
+Before building, run `scripts/apply-patches.sh <tree>` (edits to shared repositories,
+lost by `repo sync`). Then `breakfast kansas` and `m otapackage`. The device tree carries a `recovery.fstab`
 (needed for the OTA graph to exist), a VINTF manifest taken from the phone, and a
 framework compatibility matrix for the stock vendor's HALs (`docs/vintf.md`). Build
 state: the system, system_ext and product images build and booted on slot B with the earlier layout; the OTA package
 step is being finished.
+
+For Evolution X see [evox/README.md](evox/README.md). Bluetooth audio needs the
+separate Magisk module in [bluetooth-audio/](bluetooth-audio/README.md). Neither
+build has been tried from a fresh clone.
 
 ## Layout
 
@@ -107,9 +124,8 @@ scripts/backup-partitions.sh   Termux (root) backup of identity and boot partiti
 scripts/extract-prebuilts.sh     regenerate kernel, dtb and dtbo from stock firmware
 scripts/release/flash.sh|.bat  stock firmware + Lineage into both slots, ends in TWRP (build-super.sh, twrp-phase.device.sh)
 scripts/release/build-images.sh   system, system_ext, product with fixed inode counts; verify-images.sh checks them
-scripts/apply-patches.sh       apply patches/ to the shared Lineage tree
+scripts/apply-patches.sh       edits to shared Android repositories
 scripts/pull-pstore.sh         read the last boot's log from TWRP
-patches/                       edits to repositories outside this one
 device/motorola/kansas/        Lineage device tree skeleton
 kernel/                        stock-kernel reuse plan
 ~~~
