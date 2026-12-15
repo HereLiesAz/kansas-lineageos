@@ -1,0 +1,2 @@
+# Lets init mount the fixed Bluetooth audio HAL over the stock vendor copy.
+allow init vendor_file:file mounton;

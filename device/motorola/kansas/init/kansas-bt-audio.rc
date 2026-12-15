@@ -1,0 +1,2 @@
+on post-fs
+    mount none /system_ext/etc/kansas-bt/audio.bluetooth.default.so /vendor/lib64/hw/audio.bluetooth.default.so bind
